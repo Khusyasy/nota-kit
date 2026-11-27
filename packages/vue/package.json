@@ -1,0 +1,31 @@
+{
+  "name": "@receipt-kit/vue",
+  "version": "0.1.0",
+  "description": "Vue 3 component and composable for receipt-kit: read Indonesian receipts on the user's device.",
+  "license": "Apache-2.0",
+  "homepage": "https://receipt-kit.khusyasy.my.id",
+  "repository": {"type": "git", "url": "git+https://github.com/Khusyasy/receipt-kit.git", "directory": "packages/vue"},
+  "author": "Muhammad Luthfi Khusyasy",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "dependencies": {
+    "receipt-kit": "0.1.0"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3"
+  },
+  "types": "./index.d.ts",
+  "keywords": ["receipt", "receipt-ocr", "ocr", "indonesia", "invoice", "on-device", "client-side", "offline", "browser", "javascript", "wasm", "scanner", "vue", "vue3"]
+}

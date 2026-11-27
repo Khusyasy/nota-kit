@@ -1,0 +1,12 @@
+node_modules/
+packages/models/*.onnx
+packages/models/ort/
+apps/demo/receipt-kit/
+apps/demo/dist/
+benchmark/preds_*.jsonl
+benchmark/raw_*.jsonl
+benchmark/cord_images/
+benchmark/cord_*.jsonl
+eng.traineddata
+.DS_Store
+*.log

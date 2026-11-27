@@ -1,0 +1,18 @@
+{
+  "name": "@receipt-kit/models",
+  "version": "0.1.0",
+  "description": "ONNX int8 models for receipt-kit: text detection (PP-OCRv6 small), synthetic + CORD receipt line reader, and MobileBiGRU structure tagger.",
+  "license": "Apache-2.0",
+  "author": "Muhammad Luthfi Khusyasy",
+  "files": [
+    "det.onnx",
+    "rec.onnx",
+    "l4.onnx",
+    "l4_meta.json",
+    "ort",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "keywords": ["receipt", "ocr", "indonesia", "pos", "invoice", "on-device", "offline", "onnx"]
+}

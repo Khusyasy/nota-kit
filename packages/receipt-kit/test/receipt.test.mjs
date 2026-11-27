@@ -1,0 +1,64 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {dirname, resolve} from "node:path";
+import {fileURLToPath} from "node:url";
+import jpeg from "jpeg-js";
+import {computeL5, createReceiptReader, parseMoney} from "../src/index.js";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+
+test("parseMoney parses Indonesian, English, negative, and invalid strings", () => {
+  assert.equal(parseMoney("126,500"), 126500);
+  assert.equal(parseMoney("Rp 75.000"), 75000);
+  assert.equal(parseMoney("12.50"), 12.5);
+  assert.equal(parseMoney("-5,000"), -5000);
+  assert.equal(parseMoney("12■00"), null);
+  assert.equal(parseMoney(null), null);
+});
+
+test("computeL5 returns boolean|null checks and per-field perlu_dicek", () => {
+  const ok = computeL5(
+    {subtotal: "126,500", discount: null, total: "126,500", paid: "150,000", change: "23,500"},
+    [{name: "A", qty: "1", unit_price: "75,000", discount: null, price: "75,000"},
+     {name: "B", qty: "1", unit_price: "51,500", discount: null, price: "51,500"}]
+  );
+  assert.deepEqual(ok.checks, {items_sum: true, subtotal_discount: null, paid_change: true});
+  assert.equal(ok.receipt_score, 1);
+  assert.deepEqual(ok.perlu_dicek, {});
+
+  const bad = computeL5(
+    {subtotal: "53,000", discount: null, total: "53,000", paid: "100,000", change: "47,000"},
+    [{name: "KOPI", qty: "2", unit_price: "18,000", discount: null, price: "36,000"},
+     {name: "ROTI", qty: "1", unit_price: "22,000", discount: null, price: "22,000"}]
+  );
+  assert.deepEqual(bad.checks, {items_sum: false, subtotal_discount: null, paid_change: true});
+  assert.equal(bad.receipt_score, 0.5);
+  assert.deepEqual(bad.perlu_dicek, {total: ["arithmetic_items_sum"]});
+
+  const missing = computeL5({subtotal: null, discount: null, total: null, paid: null, change: null}, []);
+  assert.deepEqual(missing.perlu_dicek, {total: ["missing_total"]});
+});
+
+test("createReceiptReader extracts sample receipt cleanly and supports debug mode", async () => {
+  const raw = jpeg.decode(readFileSync(resolve(root, "apps/demo/sample-receipt.jpg")), {useTArray: true});
+  const reader = await createReceiptReader();
+  try {
+    const res = await reader.readImage({w: raw.width, h: raw.height, data: raw.data});
+    assert.ok(res);
+    assert.equal(res.merchant, "TOKO NUSANTARA JAYA");
+    assert.equal(res.invoice, "NOTA: INV-2026-0842");
+    assert.equal(res.total, "126,500");
+    assert.equal(res.items.length, 3);
+    assert.deepEqual(res.perlu_dicek, {});
+    assert.equal(res.info.receipt_score, 1);
+    assert.deepEqual(res.info.checks, {items_sum: true, subtotal_discount: null, paid_change: true});
+    assert.equal(res.debug, undefined);
+    assert.equal(res.card.w, raw.width);
+
+    const dbg = await reader.readImage({w: raw.width, h: raw.height, data: raw.data}, {debug: true});
+    assert.ok(Array.isArray(dbg.debug?.lines) && dbg.debug.lines.length > 0);
+  } finally {
+    await reader.dispose();
+  }
+});

@@ -1,0 +1,90 @@
+{
+  "name": "receipt-kit",
+  "version": "0.1.0",
+  "description": "Offline Indonesian receipt OCR in the browser and Node (JavaScript/WebAssembly). Line items, totals, payment fields, and arithmetic checks, no upload.",
+  "keywords": [
+    "receipt",
+    "receipt-ocr",
+    "ocr",
+    "indonesia",
+    "invoice",
+    "pos",
+    "offline",
+    "on-device",
+    "client-side",
+    "browser",
+    "javascript",
+    "wasm",
+    "webassembly",
+    "onnx"
+  ],
+  "license": "Apache-2.0",
+  "author": "Muhammad Luthfi Khusyasy",
+  "type": "module",
+  "imports": {
+    "#ort": {
+      "browser": "./src/ort.js",
+      "node": "./src/ort.server.js",
+      "default": "./src/ort.js"
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./element": {
+      "types": "./types/element.d.ts",
+      "default": "./src/element.js"
+    },
+    "./capture": {
+      "types": "./types/capture.d.ts",
+      "default": "./src/capture.js"
+    },
+    "./engine": {
+      "types": "./types/engine.d.ts",
+      "default": "./src/engine.js"
+    },
+    "./reader": {
+      "types": "./types/reader.d.ts",
+      "default": "./src/reader.js"
+    },
+    "./l4": {
+      "types": "./types/l4.d.ts",
+      "default": "./src/l4.js"
+    },
+    "./l5": {
+      "types": "./types/l5.d.ts",
+      "default": "./src/l5.js"
+    },
+    "./ort": {
+      "types": "./types/ort.d.ts",
+      "browser": "./src/ort.js",
+      "node": "./src/ort.server.js",
+      "default": "./src/ort.js"
+    }
+  },
+  "bin": {
+    "receipt-kit": "./bin/cli.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "types",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "PRIVACY.md",
+    "README.md"
+  ],
+  "dependencies": {
+    "@receipt-kit/models": "0.1.0",
+    "brotli-dec-wasm": "^2.3.2",
+    "jpeg-js": "0.4.4",
+    "onnxruntime-web": "1.20.1"
+  },
+  "scripts": {
+    "prepack": "npm run types --prefix ../.. && cp ../../LICENSE ../../NOTICE ../../THIRD_PARTY_NOTICES.md ../../PRIVACY.md ../../README.md ."
+  },
+  "types": "./types/index.d.ts"
+}
