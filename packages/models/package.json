@@ -1,18 +1,25 @@
 {
   "name": "@receipt-kit/models",
   "version": "0.1.0",
-  "description": "ONNX int8 models for receipt-kit: text detection (PP-OCRv6 small), synthetic + CORD receipt line reader, and MobileBiGRU structure tagger.",
+  "description": "Model files for receipt-kit: page corners (DocAligner, Apache-2.0), text lines (PP-OCRv6 small det, Apache-2.0), receipt line reader (PP-OCRv6 small fine-tuned on synthetic + CORD v2 lines), and MobileBiGRU structure tagger.",
   "license": "Apache-2.0",
+  "homepage": "https://receipt-kit.khusyasy.my.id",
+  "repository": {"type": "git", "url": "git+https://github.com/Khusyasy/receipt-kit.git", "directory": "packages/models"},
   "author": "Muhammad Luthfi Khusyasy",
   "files": [
+    "corners.onnx",
     "det.onnx",
     "rec.onnx",
     "l4.onnx",
     "l4_meta.json",
-    "ort",
     "LICENSE",
     "NOTICE",
-    "THIRD_PARTY_NOTICES.md"
+    "LICENSES",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md"
   ],
+  "scripts": {
+    "prepack": "node check.mjs && cp ../../LICENSE ../../NOTICE ../../THIRD_PARTY_NOTICES.md . && rm -rf LICENSES && cp -r ../../LICENSES ."
+  },
   "keywords": ["receipt", "ocr", "indonesia", "pos", "invoice", "on-device", "offline", "onnx"]
 }

@@ -73,7 +73,7 @@ if (cmd === "assets") {
   const csv = args.includes("--csv");
   const ortDist = pathToFileURL(dirname(req.resolve("onnxruntime-web"))).href + "/";
   const reader = await createReceiptReader({modelsDir, wasmPaths: ortDist});
-  const cols = ["file", "merchant", "invoice", "datetime", "subtotal", "discount", "tax", "total", "paid", "change", "perlu_dicek", "receipt_score"];
+  const cols = ["file", "merchant", "invoice", "datetime", "subtotal", "discount", "tax", "total", "paid", "change", "perlu_dicek", "receipt_score", "error"];
   const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   if (csv) console.log(cols.join(","));
   for (const file of files) {

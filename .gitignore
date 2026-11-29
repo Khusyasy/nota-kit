@@ -1,6 +1,16 @@
 node_modules/
 packages/models/*.onnx
 packages/models/ort/
+# copied from the repo root by each package's prepack script
+packages/*/LICENSE
+packages/*/NOTICE
+packages/receipt-kit/LICENSES/
+packages/models/LICENSES/
+packages/models/THIRD_PARTY_NOTICES.md
+packages/receipt-kit/THIRD_PARTY_NOTICES.md
+packages/receipt-kit/README.md
+packages/receipt-kit/types/
+packages/receipt-kit/PRIVACY.md
 apps/demo/receipt-kit/
 apps/demo/dist/
 benchmark/preds_*.jsonl

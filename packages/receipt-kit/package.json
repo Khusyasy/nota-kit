@@ -19,6 +19,8 @@
     "onnx"
   ],
   "license": "Apache-2.0",
+  "homepage": "https://receipt-kit.khusyasy.my.id",
+  "repository": {"type": "git", "url": "git+https://github.com/Khusyasy/receipt-kit.git", "directory": "packages/receipt-kit"},
   "author": "Muhammad Luthfi Khusyasy",
   "type": "module",
   "imports": {
@@ -73,6 +75,7 @@
     "types",
     "LICENSE",
     "NOTICE",
+    "LICENSES",
     "THIRD_PARTY_NOTICES.md",
     "PRIVACY.md",
     "README.md"
@@ -83,8 +86,11 @@
     "jpeg-js": "0.4.4",
     "onnxruntime-web": "1.20.1"
   },
+  "sideEffects": [
+    "./src/element.js"
+  ],
   "scripts": {
-    "prepack": "npm run types --prefix ../.. && cp ../../LICENSE ../../NOTICE ../../THIRD_PARTY_NOTICES.md ../../PRIVACY.md ../../README.md ."
+    "prepack": "npm run types --prefix ../.. && cp ../../LICENSE ../../NOTICE ../../THIRD_PARTY_NOTICES.md ../../PRIVACY.md ../../README.md . && rm -rf LICENSES && cp -r ../../LICENSES ."
   },
   "types": "./types/index.d.ts"
 }
