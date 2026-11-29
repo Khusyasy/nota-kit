@@ -15,14 +15,14 @@ const reader = await createReceiptReader({wasmPaths: ortDist});
 const out = [];
 for (const r of rows) {
   const raw = jpeg.decode(readFileSync(join(benchDir, r.image)), {useTArray: true});
-  const res = await reader.readImage({w: raw.width, h: raw.height, data: raw.data});
+  const res = await reader.readImage({w: raw.width, h: raw.height, data: raw.data}, {debug: true});
   out.push({
     id: r.id,
-    text: res.lines.map(l => l.text).join("\n"),
-    total: res.total,
-    items: res.items,
-    receipt_score: res.receipt_score,
-    ms: res.timing_ms,
+    text: res ? res.debug.lines.map(l => l.text).join("\n") : "",
+    total: res ? res.total : null,
+    items: res ? res.items : [],
+    receipt_score: res ? res.info.receipt_score : null,
+    ms: res ? res.info.ms : 0,
   });
 }
 await reader.dispose();

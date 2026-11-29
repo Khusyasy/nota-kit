@@ -37,3 +37,13 @@ export function tagAndAssemble(lines: any, { l4, l4Meta, ort }: {
     };
     tagged: any;
 }>;
+/**
+ * Suppress phantom items on footer and summary rows, and remap the amount on
+ * a "Total Belanja" row to total.value. The structure model tags these rows
+ * as items on real Indonesian layouts (for example "Total Item 0 65,500",
+ * "OL Payment 65,000", "- QRIS 65,000"). Pure function, no ONNX needed.
+ */
+export function postprocessRoles(lines: any, roles: any, starts: any): {
+    roles: any[];
+    starts: any[];
+};

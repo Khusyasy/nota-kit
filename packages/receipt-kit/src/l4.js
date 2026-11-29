@@ -290,9 +290,71 @@ export async function tagAndAssemble(lines, {l4, l4Meta, ort}) {
     roles.push(l4Meta.labels[best]);
     starts.push(startData[i] > 0);
   }
+  const post = postprocessRoles(typed, roles, starts);
   return {
-    items: assembleItems(typed, roles, starts),
-    fields: assembleFields(typed, roles),
-    tagged: typed.map((l, i) => ({text: l.text, row: l.row, conf: l.conf, role: roles[i], start: starts[i]})),
+    items: assembleItems(typed, post.roles, post.starts),
+    fields: assembleFields(typed, post.roles),
+    tagged: typed.map((l, i) => ({text: l.text, row: l.row, conf: l.conf, role: post.roles[i], start: post.starts[i]})),
   };
+}
+
+const FOOTER_LABEL_RES = [
+  /^total item\b/i,
+  /^total disc/i,
+  /^jumlah item\b/i,
+  /^ol payment\b/i,
+  /^cara bayar\b/i,
+  /^bayar online\b/i,
+  /^kartu (kredit|debit)\b/i,
+  /^powered by\b/i,
+  /^-?\s*qris\s*$/i,
+  /^member\b/i,
+  /^kritik/i,
+  /^(pengirim|penerima|referensi|no\.?\s*order)\b/i,
+  /^(terima kasih|thank you|lunas)\b/i,
+  /^whatsapp\b/i,
+  /^alamat\s*:/i,
+  /^tgl\.?\s*kirim\b/i,
+];
+const TOTAL_BELANJA_RE = /^(grand total|total belanja|total bayar)\b/i;
+
+/**
+ * Suppress phantom items on footer and summary rows, and remap the amount on
+ * a "Total Belanja" row to total.value. The structure model tags these rows
+ * as items on real Indonesian layouts (for example "Total Item 0 65,500",
+ * "OL Payment 65,000", "- QRIS 65,000"). Pure function, no ONNX needed.
+ */
+export function postprocessRoles(lines, roles, starts) {
+  const outRoles = [...roles];
+  const outStarts = [...starts];
+  const rows = new Map();
+  lines.forEach((l, i) => {
+    const r = l.row ?? i;
+    if (!rows.has(r)) rows.set(r, []);
+    rows.get(r).push(i);
+  });
+  for (const idxs of rows.values()) {
+    const texts = idxs.map((i) => lines[i].text.trim());
+    const isTotal = texts.some((t) => TOTAL_BELANJA_RE.test(t));
+    const isFooter = texts.some((t) => FOOTER_LABEL_RES.some((re) => re.test(t)));
+    if (isTotal) {
+      for (const i of idxs) {
+        if (outRoles[i] === "item.price" || outRoles[i] === "item.unit_price") {
+          outRoles[i] = "total.value";
+          outStarts[i] = false;
+        } else if (outRoles[i].startsWith("item.")) {
+          outRoles[i] = "other";
+          outStarts[i] = false;
+        }
+      }
+    } else if (isFooter) {
+      for (const i of idxs) {
+        if (outRoles[i].startsWith("item.")) {
+          outRoles[i] = "other";
+          outStarts[i] = false;
+        }
+      }
+    }
+  }
+  return {roles: outRoles, starts: outStarts};
 }
