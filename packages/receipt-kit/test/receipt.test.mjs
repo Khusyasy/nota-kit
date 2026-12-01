@@ -114,6 +114,7 @@ test("splitMergedBoxes splits fused money/qty boxes with proportional bbox and r
     {text: "WA 0812-3456-7890 12,000", row: 6},
     {text: "JL. MERDEKA RT 01/RW 02 10,000", row: 7},
     {text: "27-11-2026 14:15 10,000", row: 8},
+    {text: "2 pcs", row: 9},
   ]);
-  assert.equal(s3.length, 6);
+  assert.equal(s3.length, 7);
 });
