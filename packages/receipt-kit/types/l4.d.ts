@@ -12,7 +12,7 @@ export function assembleItems(L: any, roles: any, starts: any): {
 }[];
 export function assembleFields(L: any, roles: any): {
     merchant: any;
-    datetime: any;
+    datetime: string;
     invoice: any;
 };
 /**
@@ -32,7 +32,7 @@ export function tagAndAssemble(lines: any, { l4, l4Meta, ort }: {
     }[];
     fields: {
         merchant: any;
-        datetime: any;
+        datetime: string;
         invoice: any;
     };
     tagged: any;

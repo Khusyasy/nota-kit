@@ -37,7 +37,7 @@ export class ReceiptCapture extends ReceiptCapture_base {
             };
             merchant: any;
             invoice: any;
-            datetime: any;
+            datetime: string;
             items: {
                 name: string;
                 qty: any;

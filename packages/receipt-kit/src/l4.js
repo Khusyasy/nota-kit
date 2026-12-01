@@ -228,6 +228,33 @@ export function assembleItems(L, roles, starts) {
   }));
 }
 
+const _DATE_PAT = /(?<!\d)(?:\d{1,2}\s+(?:jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct|nov|des|dec)[a-z!|]*\s+\d{2,4}|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}|\d{1,2}[- ]?(?:jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct|nov|des|dec)[a-z!|]*[- ]?\d{2,4})(?!\d)/i;
+const _TIME_PAT = /(?<!\d)(\d{1,2}:\d{2}(?::\d{2})?)(?!\d)/;
+const _TIME_FULL_PAT = /^\d{1,2}:\d{2}(?::\d{2})?$/;
+
+function extractDatetime(dtLines) {
+  if (!dtLines.length) return null;
+  let bestPair = null;
+  let firstD = null;
+  let firstT = null;
+  for (const l of dtLines) {
+    const txt = l.text;
+    const md = _DATE_PAT.exec(txt);
+    const mt = _TIME_PAT.exec(txt);
+    const dStr = md ? md[0].replace(/^[\[\](),]+|[\[\](),]+$/g, "") : null;
+    const tStr = mt ? mt[1] : null;
+    if (dStr && firstD === null) firstD = dStr;
+    if (tStr && firstT === null) firstT = tStr;
+    if (dStr && tStr) {
+      if (bestPair === null || tStr.length > bestPair[1].length) bestPair = [dStr, tStr];
+    }
+  }
+  if (bestPair) return `${bestPair[0]} ${bestPair[1]}`;
+  if (firstD !== null) return firstD;
+  if (firstT !== null) return firstT;
+  return null;
+}
+
 export function assembleFields(L, roles) {
   const pick = (r) => L.filter((_, i) => roles[i] === r);
   const out = {};
@@ -249,10 +276,16 @@ export function assembleFields(L, roles) {
   } else {
     out.merchant = null;
   }
-  const dt = pick("datetime");
-  out.datetime = dt.length ? dt.slice(0, 2).map((l) => l.text).join(" ") : null;
+  out.datetime = extractDatetime(pick("datetime"));
   const inv = pick("invoice");
-  out.invoice = inv.length ? inv[0].text : null;
+  const cand = [];
+  for (const l of inv) {
+    for (const rawT of l.text.trim().split(/\s+/)) {
+      const t = rawT.replace(/^[:=#]+/, "").replace(/[.,;]+$/, "");
+      if (/\d/.test(t) && !_TIME_FULL_PAT.test(t)) cand.push(t);
+    }
+  }
+  out.invoice = cand.length ? cand.reduce((a, b) => (b.length > a.length ? b : a)) : null;
   return out;
 }
 

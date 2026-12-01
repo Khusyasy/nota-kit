@@ -1,10 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync, mkdtempSync, writeFileSync, rmSync} from "node:fs";
+import {execFileSync} from "node:child_process";
+import {tmpdir} from "node:os";
 import {dirname, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import jpeg from "jpeg-js";
 import {computeL5, createReceiptReader, parseMoney} from "../src/index.js";
+import {assembleFields} from "../src/l4.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -47,7 +50,7 @@ test("createReceiptReader extracts sample receipt cleanly and supports debug mod
     const res = await reader.readImage({w: raw.width, h: raw.height, data: raw.data});
     assert.ok(res);
     assert.equal(res.merchant, "TOKO NUSANTARA JAYA");
-    assert.equal(res.invoice, "NOTA: INV-2026-0842");
+    assert.equal(res.invoice, "INV-2026-0842");
     assert.equal(res.total, "126,500");
     assert.equal(res.items.length, 3);
     assert.deepEqual(res.perlu_dicek, {});
@@ -60,5 +63,36 @@ test("createReceiptReader extracts sample receipt cleanly and supports debug mod
     assert.ok(Array.isArray(dbg.debug?.lines) && dbg.debug.lines.length > 0);
   } finally {
     await reader.dispose();
+  }
+});
+
+test("assembleFields strips label words from invoice and datetime without raw fallbacks", () => {
+  const f1 = assembleFields(
+    [{text: "NOTA: INV-2026-0842"}, {text: "TGL: 27-11-2026 14:15"}],
+    ["invoice", "datetime"]
+  );
+  assert.equal(f1.invoice, "INV-2026-0842");
+  assert.equal(f1.datetime, "27-11-2026 14:15");
+
+  const f2 = assembleFields(
+    [{text: "NO. NOTA:"}, {text: "Jam 14:15"}, {text: "Tanggal: tidak terbaca"}],
+    ["invoice", "invoice", "datetime"]
+  );
+  assert.equal(f2.invoice, null);
+  assert.equal(f2.datetime, null);
+});
+
+test("CLI --csv includes error column and records per-file JPEG errors", () => {
+  const dir = mkdtempSync(resolve(tmpdir(), "rcp-cli-"));
+  const bad = resolve(dir, "bad.jpg");
+  writeFileSync(bad, "not a jpeg");
+  try {
+    const out = execFileSync(process.execPath, [resolve(root, "packages/receipt-kit/bin/cli.js"), "read", bad, "--csv"], {encoding: "utf8"});
+    const lines = out.trim().split(/\r?\n/);
+    assert.equal(lines.length, 2);
+    assert.ok(lines[0].endsWith(",error"));
+    assert.ok(lines[1].includes("only JPEG photos are supported"));
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
   }
 });

@@ -39,7 +39,7 @@ export function createReceiptReader(options?: {
         };
         merchant: any;
         invoice: any;
-        datetime: any;
+        datetime: string;
         items: {
             name: string;
             qty: any;

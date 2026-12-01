@@ -90,7 +90,7 @@
     "./src/element.js"
   ],
   "scripts": {
-    "prepack": "npm run types --prefix ../.. && cp ../../LICENSE ../../NOTICE ../../THIRD_PARTY_NOTICES.md ../../PRIVACY.md ../../README.md . && rm -rf LICENSES && cp -r ../../LICENSES ."
+    "prepack": "npm run types --prefix ../.. && node -e \"const fs=require('fs');for(const f of['LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','PRIVACY.md','README.md'])fs.copyFileSync('../../'+f,f);fs.cpSync('../../LICENSES','LICENSES',{recursive:true,force:true})\""
   },
   "types": "./types/index.d.ts"
 }

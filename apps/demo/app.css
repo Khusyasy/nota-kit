@@ -1,5 +1,5 @@
 /* Demo page styles: Tailwind v4. `npm run demo` rebuilds on change; `npm run build:demo` minifies.
-   Colours: dark navy, link blue #579be8. Type: IBM Plex Sans for text, Plex Mono for code and the NIK.
+   Colours: dark navy, link blue #579be8. Type: IBM Plex Sans for text, Plex Mono for code and amounts.
    Motion: one entrance on load, then only feedback (test steps ticking, copy, tabs). Off with reduced motion. */
 @import "tailwindcss" source(none);
 @source "./index.html";

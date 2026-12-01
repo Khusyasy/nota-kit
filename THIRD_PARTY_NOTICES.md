@@ -8,6 +8,6 @@
 | CORD v2 receipts | naver-clova-ix/cord-v2 | CC-BY-4.0 | Training data for `rec.onnx` and `l4.onnx` (800 train receipts for the structure tagger). No CORD images ship in the packages. |
 | onnxruntime-web | Microsoft | MIT, see [LICENSES/MIT-onnxruntime.txt](LICENSES/MIT-onnxruntime.txt) | Runtime dependency. `receipt-kit assets` copies its unmodified v1.20.1 WebAssembly files to `ort/`. |
 | brotli-dec-wasm | Yulong Ming (myl7) | MIT or Apache-2.0, see [LICENSES/MIT-brotli-dec-wasm.txt](LICENSES/MIT-brotli-dec-wasm.txt) | Brotli decoder for browsers without native brotli, shipped as `brotli-dec.js` and `brotli-dec.wasm.gz`. |
-| jpeg-js | jpeg-js contributors | BSD-3-Clause | JPEG decoding in the CLI. |
+| jpeg-js | jpeg-js contributors | BSD-3-Clause, see [LICENSES/BSD-3-Clause-jpeg-js.txt](LICENSES/BSD-3-Clause-jpeg-js.txt) | JPEG decoding in the CLI. |
 
 The Apache-2.0 text is in [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt).

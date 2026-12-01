@@ -83,7 +83,7 @@ if (cmd === "assets") {
       const r = await reader.readImage({w: raw.width, h: raw.height, data: raw.data});
       out = r ? {file, ...r, receipt_score: r.info.receipt_score, card: undefined} : {file, error: "no receipt found"};
     } catch (e) {
-      out = {file, error: e.message};
+      out = {file, error: e.message.includes("SOI") ? "only JPEG photos are supported" : e.message};
     }
     if (csv) {
       console.log(cols.map(c => cell(c === "perlu_dicek" && out[c]
