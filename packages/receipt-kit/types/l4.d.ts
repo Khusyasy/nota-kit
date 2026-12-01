@@ -16,6 +16,11 @@ export function assembleFields(L: any, roles: any): {
     invoice: any;
 };
 /**
+ * Split fused multi-token OCR boxes (e.g. item name + qty + price) before L4a tagging,
+ * interpolating x0/x1 proportionally and blocking product-unit and header/contact patterns.
+ */
+export function splitMergedBoxes(lines: any): any[];
+/**
  * Tag grouped receipt lines with the ONNX structure model and assemble items and fields.
  */
 export function tagAndAssemble(lines: any, { l4, l4Meta, ort }: {
@@ -35,7 +40,13 @@ export function tagAndAssemble(lines: any, { l4, l4Meta, ort }: {
         datetime: string;
         invoice: any;
     };
-    tagged: any;
+    tagged: {
+        text: any;
+        row: any;
+        conf: any;
+        role: any;
+        start: any;
+    }[];
 }>;
 /**
  * Suppress phantom items on footer and summary rows, and remap the amount on

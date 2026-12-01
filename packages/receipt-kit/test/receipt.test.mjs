@@ -7,7 +7,7 @@ import {dirname, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import jpeg from "jpeg-js";
 import {computeL5, createReceiptReader, parseMoney} from "../src/index.js";
-import {assembleFields} from "../src/l4.js";
+import {assembleFields, splitMergedBoxes} from "../src/l4.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -95,4 +95,25 @@ test("CLI --csv includes error column and records per-file JPEG errors", () => {
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }
+});
+
+test("splitMergedBoxes splits fused money/qty boxes with proportional bbox and respects guardrails", () => {
+  const s1 = splitMergedBoxes([{text: "KOPI SUSU 2 36,000", row: 1, box: [100, 10, 300, 30]}]);
+  assert.deepEqual(s1.map((x) => x.text), ["KOPI SUSU", "2", "36,000"]);
+  assert.equal(s1[0].box[0], 100);
+  assert.ok(s1[0].box[2] < s1[1].box[0] && s1[1].box[2] < s1[2].box[0]);
+  assert.equal(s1[2].box[2], 300);
+
+  const s2 = splitMergedBoxes([{text: "TEH BOTOL 600ML 6,000", row: 2, box: [0, 0, 210, 20]}]);
+  assert.deepEqual(s2.map((x) => x.text), ["TEH BOTOL 600ML", "6,000"]);
+
+  const s3 = splitMergedBoxes([
+    {text: "SNACK 85G", row: 3},
+    {text: "SUSU 1L", row: 4},
+    {text: "KOPI 3IN1 16S", row: 5},
+    {text: "WA 0812-3456-7890 12,000", row: 6},
+    {text: "JL. MERDEKA RT 01/RW 02 10,000", row: 7},
+    {text: "27-11-2026 14:15 10,000", row: 8},
+  ]);
+  assert.equal(s3.length, 6);
 });

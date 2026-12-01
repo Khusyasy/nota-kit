@@ -289,12 +289,112 @@ export function assembleFields(L, roles) {
   return out;
 }
 
+const _HEADER_BLOCK_RE = /(?:(?:^|\b)(?:08\d{2,}|(?:\+?62|02\d)[\s-]?\d{3,})|\b(?:telp|telepon|hp|wa|whatsapp|npwp|jl\.?|jalan|rt\.?\s*\d|rw\.?\s*\d|kel\.?|kec\.?|blok)\b|www\.|https?:\/\/|\S+@\S+|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}|\d{1,2}:\d{2})/i;
+const _UNIT_ATTACHED_RE = /^\d+(?:[.,]\d+)?(?:ml|g|gr|gram|kg|l|ltr|pcs|pc|in1|s|mm|cm|oz|pack|btl|bks|sch|box)$/i;
+const _UNIT_WORD_RE = /^(?:ml|g|gr|gram|kg|l|ltr|pcs|pc|in1|s|mm|cm|oz|pack|btl|bks|sch|box)$/i;
+const _MONEY_TOK_RE = /^(?:rp\.?)?(?:\(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?\)|-?\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?-?)$/i;
+const _RP_RE = /^rp\.?$/i;
+const _QTY_TOK_RE = /^(\d{1,3}(?:[.,]\d{1,2})?)[xX×*]?$/;
+const _X_SEP_RE = /^[xX×*@]$/;
+
+const isMoneyTok = (tok) => _MONEY_TOK_RE.test(tok);
+function isQtyTok(tok) {
+  if (_UNIT_ATTACHED_RE.test(tok)) return false;
+  const m = _QTY_TOK_RE.exec(tok);
+  if (!m) return false;
+  const v = parseFloat(m[1].replace(",", "."));
+  return Number.isFinite(v) && v <= 999;
+}
+
+function sliceLine(orig, text, cStart, cEnd, totalLen) {
+  const out = {...orig, text, types: text.trim().split(/\s+/).filter(Boolean).map(tokenType)};
+  if (Array.isArray(orig.box) && orig.box.length === 4 && totalLen > 0) {
+    const [x0, y0, x1, y1] = orig.box;
+    const w = x1 - x0;
+    out.box = [
+      Math.round((x0 + w * (cStart / totalLen)) * 100) / 100,
+      y0,
+      Math.round((x0 + w * (cEnd / totalLen)) * 100) / 100,
+      y1,
+    ];
+  }
+  return out;
+}
+
+function splitOneBox(line) {
+  const text = line.text || "";
+  if (_HEADER_BLOCK_RE.test(text)) return [line];
+  const spans = [...text.matchAll(/\S+/g)].map((m) => [m[0], m.index, m.index + m[0].length]);
+  if (spans.length < 2) return [line];
+  const toks = spans.map((s) => s[0]);
+  const L = text.length;
+
+  const groups = [];
+  for (let i = 0; i < spans.length;) {
+    if (_RP_RE.test(toks[i]) && i + 1 < spans.length && isMoneyTok(toks[i + 1])) {
+      groups.push(["money", i, i + 1]);
+      i += 2;
+    } else if (isMoneyTok(toks[i])) {
+      groups.push(["money", i, i]);
+      i += 1;
+    } else {
+      groups.push(["other", i, i]);
+      i += 1;
+    }
+  }
+  if (groups.length < 2 || groups[groups.length - 1][0] !== "money") return [line];
+
+  const sliceRange = (a, b) => sliceLine(line, text.slice(spans[a][1], spans[b][2]), spans[a][1], spans[b][2], L);
+
+  if (groups.length >= 2 && groups[groups.length - 2][0] === "money") {
+    const pG = groups[groups.length - 1];
+    const upG = groups[groups.length - 2];
+    const cut = upG[1];
+    let qStart = null;
+    if (cut >= 2 && _X_SEP_RE.test(toks[cut - 1]) && isQtyTok(toks[cut - 2])) qStart = cut - 2;
+    else if (cut >= 1 && isQtyTok(toks[cut - 1]) && !(cut >= 2 && _UNIT_WORD_RE.test(toks[cut - 1]))) qStart = cut - 1;
+    const parts = [];
+    if (qStart !== null) {
+      if (qStart > 0) parts.push([0, qStart - 1]);
+      parts.push([qStart, cut - 1]);
+    } else if (cut > 0) {
+      parts.push([0, cut - 1]);
+    }
+    parts.push([upG[1], upG[2]], [pG[1], pG[2]]);
+    return parts.map(([a, b]) => sliceRange(a, b));
+  }
+
+  const pG = groups[groups.length - 1];
+  const cut = pG[1];
+  if (cut >= 3 && _X_SEP_RE.test(toks[cut - 2]) && isQtyTok(toks[cut - 3]) && /^\d/.test(toks[cut - 1]) && !_UNIT_ATTACHED_RE.test(toks[cut - 1])) {
+    const qStart = cut - 3;
+    const parts = [];
+    if (qStart > 0) parts.push([0, qStart - 1]);
+    parts.push([qStart, cut - 1], [pG[1], pG[2]]);
+    return parts.map(([a, b]) => sliceRange(a, b));
+  }
+  if (cut >= 3 && isQtyTok(toks[cut - 1]) && !_UNIT_ATTACHED_RE.test(toks[cut - 2])) {
+    return [[0, cut - 2], [cut - 1, cut - 1], [pG[1], pG[2]]].map(([a, b]) => sliceRange(a, b));
+  }
+  return [[0, cut - 1], [pG[1], pG[2]]].map(([a, b]) => sliceRange(a, b));
+}
+
+/**
+ * Split fused multi-token OCR boxes (e.g. item name + qty + price) before L4a tagging,
+ * interpolating x0/x1 proportionally and blocking product-unit and header/contact patterns.
+ */
+export function splitMergedBoxes(lines) {
+  const out = [];
+  for (const l of lines) out.push(...splitOneBox(l));
+  return out.map((l, i) => ({...l, n: i + 1}));
+}
+
 /**
  * Tag grouped receipt lines with the ONNX structure model and assemble items and fields.
  */
 export async function tagAndAssemble(lines, {l4, l4Meta, ort}) {
   if (!lines.length) return {items: [], fields: assembleFields([], []), tagged: []};
-  const typed = lines.map((l) => ({...l, types: l.text.trim().split(/\s+/).filter(Boolean).map(tokenType)}));
+  const typed = splitMergedBoxes(lines).map((l) => ({...l, types: l.text.trim().split(/\s+/).filter(Boolean).map(tokenType)}));
   const {flat, nf} = lineDenseFeats(typed);
   const cg = padBag(typed.map((l) => charGrams(l.text)));
   const wg = padBag(typed.map((l) => wordHashes(l.text)));
