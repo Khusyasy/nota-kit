@@ -35,12 +35,18 @@ export function createReceiptReader(options?: {
         onStep?: (step: string) => void;
     }): Promise<{
         debug: {
-            lines: any;
+            lines: any[] | {
+                text: any;
+                row: any;
+                conf: any;
+                role: any;
+                start: any;
+            }[];
         };
         merchant: any;
         invoice: any;
         datetime: string;
-        items: {
+        items: any[] | {
             name: string;
             qty: any;
             unit_price: any;
