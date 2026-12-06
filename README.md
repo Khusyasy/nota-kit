@@ -21,7 +21,7 @@ Read Indonesian shop receipts **offline in the browser or Node** with JavaScript
 - **Plug and play, or headless.** A styled `<receipt-capture>` web component, React and Vue adapters, or the headless controller for your own UI.
 - **Free and open source.** Apache-2.0, commercial use included (see [License](#license)).
 
-Status **0.1.0 (pre-release, local)**. Strong on totals, payment fields, and arithmetic flagging (`perlu_dicek`); line-item parsing on real receipt photos is still experimental (20.7% exact on CORD v2). Public benchmark numbers are in [benchmark/README.md](benchmark/README.md).
+Status **0.1.0**. Strong on totals, payment fields, and arithmetic flagging (`perlu_dicek`); line-item parsing on real receipt photos is still experimental (20.7% exact on CORD v2). Public benchmark numbers are in [benchmark/README.md](benchmark/README.md).
 
 ## Install
 
@@ -176,7 +176,7 @@ All public models were trained on synthetic receipts and open CORD v2 (CC-BY-4.0
 
 ## Limitations
 
-The structure tagger (`l4.onnx`) is currently trained only on CORD v2 and synthetic receipts. On real Indonesian POS and minimarket layouts, footer, payment method, and phone lines can still leak into `items`, and some real items on long receipts are missed. Improving `l4.onnx` and post-processing on Indonesian layouts is the remaining gate before public release.
+The structure tagger (`l4.onnx`) is currently trained only on CORD v2 and synthetic receipts. On real Indonesian POS and minimarket layouts, footer, payment method, and phone lines can still leak into `items`, and some real items on long receipts are missed. Improving `l4.onnx` and post-processing on Indonesian layouts is the main focus for upcoming releases.
 
 ## License
 
