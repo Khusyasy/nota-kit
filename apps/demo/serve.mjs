@@ -1,5 +1,5 @@
-// Demo server: `npm run demo`, then open http://localhost:5173 (phones need HTTPS, e.g. a tunnel).
-// Sends COOP/COEP so WebAssembly can use several cores, serves the repo files and the assets under /ktp-kit/.
+// Demo server: `npm run demo`, then open http://127.0.0.1:38032 (phones need HTTPS, e.g. a tunnel).
+// Sends COOP/COEP so WebAssembly can use several cores, serves the repo files and the assets under /receipt-kit/.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
