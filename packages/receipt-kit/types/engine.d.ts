@@ -39,8 +39,8 @@ export function createReceiptReader(options?: {
                 text: any;
                 row: any;
                 conf: any;
-                role: any;
-                start: any;
+                role: string;
+                start: boolean;
             }[];
         };
         merchant: any;

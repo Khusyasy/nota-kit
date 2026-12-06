@@ -37,8 +37,8 @@ export class ReceiptCapture extends ReceiptCapture_base {
                     text: any;
                     row: any;
                     conf: any;
-                    role: any;
-                    start: any;
+                    role: string;
+                    start: boolean;
                 }[];
             };
             merchant: any;

@@ -1,8 +1,4 @@
 /**
- * Arithmetic and completeness checks for structured receipt output.
- * Mirrors receipt-system/scripts/eval_l5.py.
- */
-/**
  * Parse a printed Indonesian/English money string to a number (or null if unreadable).
  * @param {string|null|undefined} raw
  * @returns {number|null}

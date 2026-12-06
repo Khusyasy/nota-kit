@@ -10,7 +10,7 @@ export function assembleItems(L: any, roles: any, starts: any): {
     discount: any;
     price: any;
 }[];
-export function assembleFields(L: any, roles: any): {
+export function assembleFields(L: any, roles: any, locked?: {}): {
     merchant: any;
     datetime: string;
     invoice: any;
@@ -44,8 +44,8 @@ export function tagAndAssemble(lines: any, { l4, l4Meta, ort }: {
         text: any;
         row: any;
         conf: any;
-        role: any;
-        start: any;
+        role: string;
+        start: boolean;
     }[];
 }>;
 /**
@@ -57,4 +57,33 @@ export function tagAndAssemble(lines: any, { l4, l4Meta, ort }: {
 export function postprocessRoles(lines: any, roles: any, starts: any): {
     roles: any[];
     starts: any[];
+};
+/**
+ * Re-rank summary field candidates using L4a log-prob, L5 arithmetic consistency, and vertical position prior.
+ * @param {Array<{text: string, row?: number}>} lines
+ * @param {string[]} roles
+ * @param {boolean[]} starts
+ * @param {Array<Float32Array|number[]>} probs
+ * @param {string[]} labels
+ * @param {number} [topK=4]
+ * @param {number} [minProb=0.08]
+ */
+export function rerankWithL5(lines: Array<{
+    text: string;
+    row?: number;
+}>, roles: string[], starts: boolean[], probs: Array<Float32Array | number[]>, labels: string[], topK?: number, minProb?: number): {
+    roles: string[];
+    starts: boolean[];
+    fields: {
+        merchant: any;
+        datetime: string;
+        invoice: any;
+    };
+    items: {
+        name: string;
+        qty: any;
+        unit_price: any;
+        discount: any;
+        price: any;
+    }[];
 };
