@@ -3,7 +3,7 @@ import {readReceiptLines} from "./reader.js";
 import {tagAndAssemble} from "./l4.js";
 import {computeL5} from "./l5.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 const CACHE = `nota-kit-${VERSION}`;
 const FILES = {
   det: "det.onnx.br",
@@ -11,7 +11,8 @@ const FILES = {
   l4: "l4.onnx.br",
   corners: "corners.onnx.br",
   meta: "l4_meta.json",
-  wasm: "ort/ort-wasm-simd-threaded.jsep.wasm.br",
+  wasm: "ort/ort-wasm-simd-threaded.wasm.br",
+  mjs: "ort/ort-wasm-simd-threaded.mjs",
   brotli: "brotli-dec.wasm.gz",
 };
 const plain = f => f.replace(/\.(gz|br)$/, "");
@@ -125,15 +126,17 @@ export async function createNotaReader(options = {}) {
 
   const useNodeFs = isNode && !/^https?:\/\//i.test(modelsDir);
   if (!useNodeFs) {
+    const absUrl = (base, name) => new URL(assetUrl(base, name), globalThis.location?.href).href;
+    const ortBase = typeof options.wasmPaths === "string" ? options.wasmPaths : assetUrl(modelsDir, "ort/");
     const wasmBin = await loadAsset(modelsDir, FILES.wasm, sizes, tick("wasm"), unbrotli).catch(() => null);
     if (wasmBin) {
       ort.env.wasm.wasmBinary = wasmBin.buffer;
-      if (!options.wasmPaths) {
-        ort.env.wasm.wasmPaths = {
-          mjs: assetUrl(modelsDir, "ort/ort-wasm-simd-threaded.jsep.mjs"),
-          wasm: assetUrl(modelsDir, "ort/ort-wasm-simd-threaded.jsep.wasm"),
-        };
-      }
+      ort.env.wasm.wasmPaths = typeof options.wasmPaths === "object" && options.wasmPaths
+        ? options.wasmPaths
+        : {
+            mjs: absUrl(ortBase, "ort-wasm-simd-threaded.mjs"),
+            wasm: absUrl(ortBase, "ort-wasm-simd-threaded.wasm"),
+          };
     }
   }
 

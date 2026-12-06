@@ -1,6 +1,6 @@
 {
   "name": "nota-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline Indonesian receipt OCR in the browser and Node (JavaScript/WebAssembly). Line items, totals, payment fields, and arithmetic checks, no upload.",
   "keywords": [
     "receipt",

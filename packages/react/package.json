@@ -1,6 +1,6 @@
 {
   "name": "@nota-kit/react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React component and hook for nota-kit: read Indonesian receipts on the user's device.",
   "license": "Apache-2.0",
   "homepage": "https://nota-kit.khusyasy.my.id",
@@ -21,7 +21,7 @@
     "README.md"
   ],
   "dependencies": {
-    "nota-kit": "0.1.0"
+    "nota-kit": "0.1.1"
   },
   "peerDependencies": {
     "react": ">=18"

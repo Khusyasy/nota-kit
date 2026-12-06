@@ -34,13 +34,13 @@ if (cmd === "assets") {
   sizes["l4_meta.json"] = statSync(join(out, "l4_meta.json")).size;
   writeFileSync(join(out, "brotli-dec.wasm.gz"), zlib.gzipSync(readFileSync(brotliWasm), {level: 9}));
   sizes["brotli-dec.wasm.gz"] = statSync(join(out, "brotli-dec.wasm.gz")).size;
-  const jsepMjs = join(ortDist, "ort-wasm-simd-threaded.jsep.mjs");
-  if (existsSync(jsepMjs)) copyFileSync(jsepMjs, join(out, "ort", "ort-wasm-simd-threaded.jsep.mjs"));
-  const jsepWasmSrc = join(ortDist, "ort-wasm-simd-threaded.jsep.wasm");
-  if (existsSync(jsepWasmSrc)) {
-    const destBr = join(out, "ort", "ort-wasm-simd-threaded.jsep.wasm.br");
-    writeFileSync(destBr, packBr(readFileSync(jsepWasmSrc)));
-    sizes["ort/ort-wasm-simd-threaded.jsep.wasm.br"] = statSync(destBr).size;
+  const simdMjs = join(ortDist, "ort-wasm-simd-threaded.mjs");
+  if (existsSync(simdMjs)) copyFileSync(simdMjs, join(out, "ort", "ort-wasm-simd-threaded.mjs"));
+  const simdWasmSrc = join(ortDist, "ort-wasm-simd-threaded.wasm");
+  if (existsSync(simdWasmSrc)) {
+    const destBr = join(out, "ort", "ort-wasm-simd-threaded.wasm.br");
+    writeFileSync(destBr, packBr(readFileSync(simdWasmSrc)));
+    sizes["ort/ort-wasm-simd-threaded.wasm.br"] = statSync(destBr).size;
   }
   writeFileSync(join(out, "sizes.json"), JSON.stringify(sizes));
   console.log(`Copied nota-kit models & ORT WASM assets to ${out}`);
