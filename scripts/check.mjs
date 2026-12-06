@@ -2,12 +2,12 @@ import {execFileSync} from "node:child_process";
 import {readdirSync, statSync} from "node:fs";
 import {join} from "node:path";
 
-const roots = ["packages/receipt-kit/src", "packages/receipt-kit/bin", "packages/react", "packages/vue", "packages/models", "apps/demo"];
+const roots = ["packages/nota-kit/src", "packages/nota-kit/bin", "packages/react", "packages/vue", "packages/models", "apps/demo"];
 let count = 0;
 
 function walk(dir) {
   for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === "receipt-kit") continue;
+    if (name === "node_modules" || name === "nota-kit") continue;
     const p = join(dir, name);
     if (statSync(p).isDirectory()) {
       walk(p);

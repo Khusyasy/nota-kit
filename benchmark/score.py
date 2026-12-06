@@ -55,7 +55,7 @@ def main():
     pfx = "cord_" if CORD else ""
     rows = []
     for label, fname in [
-        ("receipt-kit (WASM)", f"{pfx}preds_receiptkit.jsonl"),
+        ("nota-kit (WASM)", f"{pfx}preds_receiptkit.jsonl"),
         ("PP-OCRv5 Mobile + L4", f"{pfx}preds_ppocrv5_l4.jsonl"),
         ("Tesseract.js + L4", f"{pfx}preds_tesseract_l4.jsonl"),
     ]:

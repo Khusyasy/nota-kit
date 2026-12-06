@@ -1,19 +1,19 @@
 /**
  * Feed raw OCR outputs (raw_ppocrv5.jsonl and raw_tesseract.jsonl) through the EXACT SAME
- * receipt-kit L3 (groupRows) + L4 (MobileBiGRU ONNX) + L5 (computeL5) pipeline for apples-to-apples comparison.
+ * nota-kit L3 (groupRows) + L4 (MobileBiGRU ONNX) + L5 (computeL5) pipeline for apples-to-apples comparison.
  */
 import {readFileSync, writeFileSync} from "node:fs";
 import {createRequire} from "node:module";
 import {dirname, join, resolve} from "node:path";
 import {pathToFileURL} from "node:url";
-import ort from "../packages/receipt-kit/src/ort.server.js";
-import {groupRows} from "../packages/receipt-kit/src/reader.js";
-import {tagAndAssemble} from "../packages/receipt-kit/src/l4.js";
-import {computeL5} from "../packages/receipt-kit/src/l5.js";
+import ort from "../packages/nota-kit/src/ort.server.js";
+import {groupRows} from "../packages/nota-kit/src/reader.js";
+import {tagAndAssemble} from "../packages/nota-kit/src/l4.js";
+import {computeL5} from "../packages/nota-kit/src/l5.js";
 
 const req = createRequire(import.meta.url);
 ort.env.wasm.wasmPaths = pathToFileURL(dirname(req.resolve("onnxruntime-web"))).href + "/";
-const modelsDir = dirname(req.resolve("@receipt-kit/models/package.json"));
+const modelsDir = dirname(req.resolve("@nota-kit/models/package.json"));
 const l4Meta = JSON.parse(readFileSync(join(modelsDir, "l4_meta.json"), "utf8"));
 const l4 = await ort.InferenceSession.create(new Uint8Array(readFileSync(join(modelsDir, "l4.onnx"))), {executionProviders: ["wasm"]});
 

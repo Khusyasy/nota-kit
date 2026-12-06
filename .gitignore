@@ -4,13 +4,13 @@ packages/models/ort/
 # copied from the repo root by each package's prepack script
 packages/*/LICENSE
 packages/*/NOTICE
-packages/receipt-kit/LICENSES/
+packages/nota-kit/LICENSES/
 packages/models/LICENSES/
 packages/models/THIRD_PARTY_NOTICES.md
-packages/receipt-kit/THIRD_PARTY_NOTICES.md
-packages/receipt-kit/README.md
-packages/receipt-kit/PRIVACY.md
-apps/demo/receipt-kit/
+packages/nota-kit/THIRD_PARTY_NOTICES.md
+packages/nota-kit/README.md
+packages/nota-kit/PRIVACY.md
+apps/demo/nota-kit/
 apps/demo/dist/
 benchmark/preds_*.jsonl
 benchmark/raw_*.jsonl

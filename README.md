@@ -1,24 +1,24 @@
-<h1><img src="https://raw.githubusercontent.com/Khusyasy/receipt-kit/main/.github/logo.svg" alt="" width="28" height="28" /> receipt-kit</h1>
+<h1><img src="https://raw.githubusercontent.com/Khusyasy/nota-kit/main/.github/logo.svg" alt="" width="28" height="28" /> nota-kit</h1>
 
-[![npm version](https://img.shields.io/npm/v/receipt-kit)](https://www.npmjs.com/package/receipt-kit)
-[![license](https://img.shields.io/npm/l/receipt-kit)](LICENSE)
-[![check](https://github.com/Khusyasy/receipt-kit/actions/workflows/check.yml/badge.svg)](https://github.com/Khusyasy/receipt-kit/actions/workflows/check.yml)
+[![npm version](https://img.shields.io/npm/v/nota-kit)](https://www.npmjs.com/package/nota-kit)
+[![license](https://img.shields.io/npm/l/nota-kit)](LICENSE)
+[![check](https://github.com/Khusyasy/nota-kit/actions/workflows/check.yml/badge.svg)](https://github.com/Khusyasy/nota-kit/actions/workflows/check.yml)
 
 Read Indonesian shop receipts **offline in the browser or Node** with JavaScript and WebAssembly. Camera guidance, line items, totals, payment fields, and arithmetic checks, all on the user's device. The photo is never uploaded, and after the first load it works without internet.
 
-> **Bahasa Indonesia.** receipt-kit adalah library JavaScript OCR struk belanja offline yang jalan langsung di browser. Ambil nama toko, nomor nota, waktu, daftar item (`name`, `qty`, `unit_price`, `discount`, `price`), subtotal, diskon, pajak, total, bayar, kembalian, serta cek aritmetika dari foto langsung di HP atau laptop user. Hasilnya JSON.
+> **Bahasa Indonesia.** nota-kit adalah library JavaScript OCR struk belanja offline yang jalan langsung di browser. Ambil nama toko, nomor nota, waktu, daftar item (`name`, `qty`, `unit_price`, `discount`, `price`), subtotal, diskon, pajak, total, bayar, kembalian, serta cek aritmetika dari foto langsung di HP atau laptop user. Hasilnya JSON.
 >
 > - **Privasi.** Foto struk tidak diupload ke server mana pun, tanpa API dan tanpa pihak ketiga. Lebih mudah sesuai UU PDP karena data tidak berpindah tangan.
 > - **Offline.** Setelah model diunduh sekali (9,6 MB), tetap jalan tanpa internet.
 > - **Gratis.** Tanpa biaya per scan, Apache-2.0, boleh untuk komersial.
 >
-> Baca [docs](https://receipt-kit.khusyasy.my.id/docs) dalam bahasa Indonesia.
+> Baca [docs](https://nota-kit.khusyasy.my.id/docs) dalam bahasa Indonesia.
 
 - **Private by design.** No API, no third party, nothing to send. Your users' receipts never leave their device, which keeps you out of cross-border transfers and processor contracts under UU PDP.
 - **Guided capture.** Live page outline detection, checks for distance, contrast, blur and glare, then auto-capture.
 - **Uploads too.** Gallery photos, including long portrait receipts.
 - **Structured items and arithmetic checks.** Merchant, invoice, datetime, line items (`name`, `qty`, `unit_price`, `discount`, `price`), subtotal, discount, tax, total, paid and change. Fields and totals worth a second look are flagged in `perlu_dicek`.
-- **Plug and play, or headless.** A styled `<receipt-capture>` web component, React and Vue adapters, or the headless controller for your own UI.
+- **Plug and play, or headless.** A styled `<nota-capture>` web component, React and Vue adapters, or the headless controller for your own UI.
 - **Free and open source.** Apache-2.0, commercial use included (see [License](#license)).
 
 Status **0.1.0**. Strong on totals, payment fields, and arithmetic flagging (`perlu_dicek`); line-item parsing on real receipt photos is still experimental (20.7% exact on CORD v2). Public benchmark numbers are in [benchmark/README.md](benchmark/README.md).
@@ -26,9 +26,9 @@ Status **0.1.0**. Strong on totals, payment fields, and arithmetic flagging (`pe
 ## Install
 
 ```bash
-npm install receipt-kit                 # web component, engine, CLI
-npm install @receipt-kit/react          # or @receipt-kit/vue
-npx receipt-kit assets public/receipt-kit   # copy the models + runtime (9.6 MB, pre-compressed) to where your app serves static files
+npm install nota-kit                 # web component, engine, CLI
+npm install @nota-kit/react          # or @nota-kit/vue
+npx nota-kit assets public/nota-kit   # copy the models + runtime (9.6 MB, pre-compressed) to where your app serves static files
 ```
 
 ## Use
@@ -36,10 +36,10 @@ npx receipt-kit assets public/receipt-kit   # copy the models + runtime (9.6 MB,
 **Any page (plain HTML, Laravel Blade, Angular, Svelte)**
 
 ```html
-<script type="module">import "receipt-kit/element";</script>
-<receipt-capture base="/receipt-kit/" lang="id"></receipt-capture>
+<script type="module">import "nota-kit/element";</script>
+<nota-capture base="/nota-kit/" lang="id"></nota-capture>
 <script>
-  document.querySelector("receipt-capture").addEventListener("receipt-result", e => {
+  document.querySelector("nota-capture").addEventListener("nota-result", e => {
     const { merchant, total, items, perlu_dicek, card } = e.detail;
   });
 </script>
@@ -48,22 +48,22 @@ npx receipt-kit assets public/receipt-kit   # copy the models + runtime (9.6 MB,
 **React**
 
 ```jsx
-import { ReceiptCapture } from "@receipt-kit/react";
-<ReceiptCapture base="/receipt-kit/" onResult={r => save(r)} />
+import { NotaCapture } from "@nota-kit/react";
+<NotaCapture base="/nota-kit/" onResult={r => save(r)} />
 ```
 
 **Vue**
 
 ```vue
-<script setup>import { ReceiptCapture } from "@receipt-kit/vue";</script>
-<template><ReceiptCapture base="/receipt-kit/" @result="save" /></template>
+<script setup>import { NotaCapture } from "@nota-kit/vue";</script>
+<template><NotaCapture base="/nota-kit/" @result="save" /></template>
 ```
 
 **Headless (your own UI)**
 
 ```jsx
-import { useReceiptCapture } from "@receipt-kit/react";   // same in @receipt-kit/vue
-const { videoRef, state, shoot, retake, readFile } = useReceiptCapture();
+import { useNotaCapture } from "@nota-kit/react";   // same in @nota-kit/vue
+const { videoRef, state, shoot, retake, readFile } = useNotaCapture();
 // state.status: searching | adjust | hold | reading | done | error
 // state.hint, state.corners, state.download {loaded, total}, state.offline {ready, bytes}, state.result
 ```
@@ -71,11 +71,11 @@ const { videoRef, state, shoot, retake, readFile } = useReceiptCapture();
 **Browser engine**
 
 ```js
-import { createReceiptReader } from "receipt-kit";
+import { createNotaReader } from "nota-kit";
 
-const reader = await createReceiptReader({
-  modelsDir: "/receipt-kit",
-  wasmPaths: "/receipt-kit/ort/",
+const reader = await createNotaReader({
+  modelsDir: "/nota-kit",
+  wasmPaths: "/nota-kit/ort/",
 });
 
 const result = await reader.readImage({
@@ -87,15 +87,15 @@ const result = await reader.readImage({
 
 `readImage` takes a last argument `{ debug: true }` to add detected lines under `debug.lines`, and `{ skip: ["l4"] }` or `{ skip: ["l5"] }` to bypass structure tagging or arithmetic checks.
 
-TypeScript types are included (`ReceiptResult`, `ReceiptItem`, `ReceiptCaptureState`).
+TypeScript types are included (`NotaResult`, `NotaItem`, `NotaCaptureState`).
 
-Server rendering (Next.js, Nuxt) works because the component renders as an empty `<receipt-capture>` and the camera and models start in the browser.
+Server rendering (Next.js, Nuxt) works because the component renders as an empty `<nota-capture>` and the camera and models start in the browser.
 
 **Node and command line**
 
 ```bash
-npx receipt-kit read photos/*.jpg          # one JSON line per JPEG photo
-npx receipt-kit read photos/*.jpg --csv > receipts.csv
+npx nota-kit read photos/*.jpg          # one JSON line per JPEG photo
+npx nota-kit read photos/*.jpg --csv > receipts.csv
 ```
 
 ## The result
@@ -137,7 +137,7 @@ Unreadable fields are `null`. Monetary values keep their printed formatting, and
 | `arithmetic_paid_change` | Paid minus total disagrees with change. |
 | `low_receipt_score` | Share of passing arithmetic checks is below `minReceiptScore`. |
 
-`info.checks` stores `true`, `false`, or `null` (when an optional field such as `discount` or `paid`/`change` is absent). `info.receipt_score` (0 to 1) is the share of applicable checks that pass. Below `min-receipt-score` (default 0.5), `<receipt-capture>` asks for a retake.
+`info.checks` stores `true`, `false`, or `null` (when an optional field such as `discount` or `paid`/`change` is absent). `info.receipt_score` (0 to 1) is the share of applicable checks that pass. Below `min-receipt-score` (default 0.5), `<nota-capture>` asks for a retake.
 
 ## Styling
 
@@ -160,13 +160,13 @@ Cross-Origin-Embedder-Policy: require-corp
 
 ## Offline
 
-`receipt-kit` stores the models and runtime on the device (Cache API, persistent storage requested) the first time. The download is 9.6 MB because the CLI compresses the files with brotli and the browser unpacks them. The element shows the download progress and then "Siap offline". `engine.clearCache()` clears stored assets.
+`nota-kit` stores the models and runtime on the device (Cache API, persistent storage requested) the first time. The download is 9.6 MB because the CLI compresses the files with brotli and the browser unpacks them. The element shows the download progress and then "Siap offline". `engine.clearCache()` clears stored assets.
 
 Reading keeps working offline while the page is open. For the page to reload offline, your app needs a service worker such as `apps/demo/sw.js`.
 
 ## Privacy
 
-Nothing about the receipt leaves the device. The only requests are downloads of receipt-kit's own files. See [PRIVACY.md](PRIVACY.md) for details.
+Nothing about the receipt leaves the device. The only requests are downloads of nota-kit's own files. See [PRIVACY.md](PRIVACY.md) for details.
 
 ## How it works
 

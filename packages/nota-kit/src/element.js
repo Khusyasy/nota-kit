@@ -1,11 +1,11 @@
 /**
- * <receipt-capture>: camera guidance, upload, and on-device receipt reading.
+ * <nota-capture>: camera guidance, upload, and on-device receipt reading.
  * Mirrors <ktp-capture> from ktp-kit with a generic capture controller.
  *
- *   <receipt-capture base="/receipt-kit/" lang="id"></receipt-capture>
- *   el.addEventListener("receipt-result", e => save(e.detail))
+ *   <nota-capture base="/nota-kit/" lang="id"></nota-capture>
+ *   el.addEventListener("nota-result", e => save(e.detail))
  */
-import {createReceiptReader} from "./engine.js";
+import {createNotaReader} from "./engine.js";
 import {createCapture, MESSAGES} from "./capture.js";
 
 const svg = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -56,7 +56,7 @@ const LAYOUT_ONLY = `:host { display: block; position: relative; } video, canvas
 .result { display: none; } :host([data-state=reading]) .result, :host([data-state=done]) .result { display: block; }
 [hidden] { display: none !important; }`;
 
-export class ReceiptCapture extends (globalThis.HTMLElement ?? class {}) {
+export class NotaCapture extends (globalThis.HTMLElement ?? class {}) {
   static get observedAttributes() { return ["lang", "upload", "sample"]; }
 
   connectedCallback() {
@@ -88,9 +88,9 @@ export class ReceiptCapture extends (globalThis.HTMLElement ?? class {}) {
       upload: $("[data-k=upload]"), shutter: $("[data-k=shutter]"), sample: $("[data-k=sample]"),
       retake: $("[data-k=retake]"), card: $(".card"), notice: $(".notice"),
     };
-    const base = this.getAttribute("base") || "/receipt-kit/";
+    const base = this.getAttribute("base") || "/nota-kit/";
     const minScore = this.getAttribute("min-receipt-score");
-    this.readerPromise = createReceiptReader({
+    this.readerPromise = createNotaReader({
       modelsDir: base.replace(/\/$/, ""),
       wasmPaths: base.endsWith("/") ? `${base}ort/` : `${base}/ort/`,
       minReceiptScore: minScore === null ? 0.5 : +minScore,
@@ -139,7 +139,7 @@ export class ReceiptCapture extends (globalThis.HTMLElement ?? class {}) {
     ui.badge.textContent = s.offline?.ready ? t.offline(mb(s.offline.bytes))
       : s.download?.total ? t.download(Math.round(100 * s.download.loaded / s.download.total), mb(s.download.total)) : "";
     this.draw(s.corners, s.status === "hold");
-    this.dispatchEvent(new CustomEvent("receipt-state", {detail: s}));
+    this.dispatchEvent(new CustomEvent("nota-state", {detail: s}));
     if (s.status === "reading") {
       if (s.preview && s.preview !== this.previewed) {
         this.previewed = s.preview;
@@ -149,7 +149,7 @@ export class ReceiptCapture extends (globalThis.HTMLElement ?? class {}) {
       ui.retake.hidden = true;
     }
     if (s.status === "error") {
-      this.dispatchEvent(new CustomEvent("receipt-error", {detail: {error: s.error, detail: s.detail}}));
+      this.dispatchEvent(new CustomEvent("nota-error", {detail: {error: s.error, detail: s.detail}}));
       if (s.error === "noDoc" || s.error === "noDocPhoto") {
         clearTimeout(this._retryTimer);
         this._retryTimer = setTimeout(() => this.capture?.state.status === "error" && this.capture.retake(), 2500);
@@ -185,7 +185,7 @@ export class ReceiptCapture extends (globalThis.HTMLElement ?? class {}) {
     ui.retake.hidden = false;
     ui.notice.textContent = this.notice(r);
     const detail = {...r, card: blob};
-    this.dispatchEvent(new CustomEvent("receipt-result", {detail}));
+    this.dispatchEvent(new CustomEvent("nota-result", {detail}));
   }
 }
 
@@ -200,6 +200,6 @@ function toCanvas({w, h, data}) {
   return c;
 }
 
-if (globalThis.customElements && !customElements.get("receipt-capture")) {
-  customElements.define("receipt-capture", ReceiptCapture);
+if (globalThis.customElements && !customElements.get("nota-capture")) {
+  customElements.define("nota-capture", NotaCapture);
 }

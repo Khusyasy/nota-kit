@@ -1,7 +1,7 @@
-# @receipt-kit/models
+# @nota-kit/models
 
-Model files used by [receipt-kit](../receipt-kit). You normally don't install this yourself: `receipt-kit` depends on
-it, and `npx receipt-kit assets public/receipt-kit` copies the files to where your app serves them.
+Model files used by [nota-kit](../nota-kit). You normally don't install this yourself: `nota-kit` depends on
+it, and `npx nota-kit assets public/nota-kit` copies the files to where your app serves them.
 
 | File | What | Source and license |
 |---|---|---|

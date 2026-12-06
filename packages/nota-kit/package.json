@@ -1,5 +1,5 @@
 {
-  "name": "receipt-kit",
+  "name": "nota-kit",
   "version": "0.1.0",
   "description": "Offline Indonesian receipt OCR in the browser and Node (JavaScript/WebAssembly). Line items, totals, payment fields, and arithmetic checks, no upload.",
   "keywords": [
@@ -19,8 +19,8 @@
     "onnx"
   ],
   "license": "Apache-2.0",
-  "homepage": "https://receipt-kit.khusyasy.my.id",
-  "repository": {"type": "git", "url": "git+https://github.com/Khusyasy/receipt-kit.git", "directory": "packages/receipt-kit"},
+  "homepage": "https://nota-kit.khusyasy.my.id",
+  "repository": {"type": "git", "url": "git+https://github.com/Khusyasy/nota-kit.git", "directory": "packages/nota-kit"},
   "author": "Muhammad Luthfi Khusyasy",
   "type": "module",
   "imports": {
@@ -67,7 +67,7 @@
     }
   },
   "bin": {
-    "receipt-kit": "./bin/cli.js"
+    "nota-kit": "bin/cli.js"
   },
   "files": [
     "src",
@@ -81,7 +81,7 @@
     "README.md"
   ],
   "dependencies": {
-    "@receipt-kit/models": "0.1.0",
+    "@nota-kit/models": "0.1.0",
     "brotli-dec-wasm": "2.3.2",
     "jpeg-js": "0.4.4",
     "onnxruntime-web": "1.20.1"

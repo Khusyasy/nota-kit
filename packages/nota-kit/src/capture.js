@@ -6,14 +6,14 @@
  */
 
 /**
- * @typedef {object} ReceiptCaptureState
+ * @typedef {object} NotaCaptureState
  * @property {"idle"|"starting"|"searching"|"adjust"|"hold"|"reading"|"done"|"error"} status
  * @property {string} [hint]
  * @property {string} [step]
  * @property {Array<[number, number]>|null} [corners]
  * @property {{loaded: number, total: number}} [download]
  * @property {{ready: boolean, bytes: number}} [offline]
- * @property {import("./engine.js").ReceiptResult} [result]
+ * @property {import("./engine.js").NotaResult} [result]
  * @property {string} [error]
  * @property {unknown} [detail]
  */
@@ -102,7 +102,7 @@ function orderCorners(pts) {
  * Create a generic headless camera & upload capture controller.
  * @param {object} o
  * @param {HTMLVideoElement} o.video
- * @param {Promise<any>|any} o.reader Promise or instance of createReceiptReader()
+ * @param {Promise<any>|any} o.reader Promise or instance of createNotaReader()
  * @param {Partial<typeof DEFAULTS>} [o.config]
  */
 export function createCapture({video, reader, config = {}}) {

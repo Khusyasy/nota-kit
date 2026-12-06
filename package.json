@@ -1,5 +1,5 @@
 {
-  "name": "receipt-kit-monorepo",
+  "name": "nota-kit-monorepo",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -8,7 +8,7 @@
   "scripts": {
     "demo": "node apps/demo/serve.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node --test packages/receipt-kit/test/*.test.mjs",
+    "test": "node --test packages/nota-kit/test/*.test.mjs",
     "types": "tsc -p tsconfig.json",
     "build:demo": "node scripts/build-demo.mjs"
   },

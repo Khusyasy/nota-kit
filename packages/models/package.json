@@ -1,10 +1,10 @@
 {
-  "name": "@receipt-kit/models",
+  "name": "@nota-kit/models",
   "version": "0.1.0",
-  "description": "Model files for receipt-kit: page corners (DocAligner, Apache-2.0), text lines (PP-OCRv6 small det, Apache-2.0), receipt line reader (PP-OCRv6 small fine-tuned on synthetic + CORD v2 lines), and MobileBiGRU structure tagger.",
+  "description": "Model files for nota-kit: page corners (DocAligner, Apache-2.0), text lines (PP-OCRv6 small det, Apache-2.0), receipt line reader (PP-OCRv6 small fine-tuned on synthetic + CORD v2 lines), and MobileBiGRU structure tagger.",
   "license": "Apache-2.0",
-  "homepage": "https://receipt-kit.khusyasy.my.id",
-  "repository": {"type": "git", "url": "git+https://github.com/Khusyasy/receipt-kit.git", "directory": "packages/models"},
+  "homepage": "https://nota-kit.khusyasy.my.id",
+  "repository": {"type": "git", "url": "git+https://github.com/Khusyasy/nota-kit.git", "directory": "packages/models"},
   "author": "Muhammad Luthfi Khusyasy",
   "files": [
     "corners.onnx",

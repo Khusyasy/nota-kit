@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-Guidance for coding agents in `receipt-kit`.
+Guidance for coding agents in `nota-kit`.
 
-`receipt-kit` reads Indonesian shop receipts on the user's device (browser WASM or Node). npm workspaces:
+`nota-kit` reads Indonesian shop receipts on the user's device (browser WASM or Node). npm workspaces:
 
-- `packages/receipt-kit`: `src/reader.js` (L1 DBNet box detection, L2 CTC line reading, L3 deskew & row grouping), `src/l4.js` (MobileBiGRU ONNX tagger + item/field assembly), `src/l5.js` (arithmetic checks & `receipt_score`), `src/engine.js` (`createReceiptReader`, `readImage`), `bin/cli.js` (`read`, `assets`).
-- `packages/models`: `@receipt-kit/models`, Apache-2.0 / MIT ONNX files added at release (gitignored).
-- `packages/react`, `packages/vue`: React and Vue wrappers (`ReceiptCapture`, `useReceiptCapture`).
+- `packages/nota-kit`: `src/reader.js` (L1 DBNet box detection, L2 CTC line reading, L3 deskew & row grouping), `src/l4.js` (MobileBiGRU ONNX tagger + item/field assembly), `src/l5.js` (arithmetic checks & `receipt_score`), `src/engine.js` (`createNotaReader`, `readImage`), `bin/cli.js` (`read`, `assets`).
+- `packages/models`: `@nota-kit/models`, Apache-2.0 / MIT ONNX files added at release (gitignored).
+- `packages/react`, `packages/vue`: React and Vue wrappers (`NotaCapture`, `useNotaCapture`).
 - `apps/demo`: `npm run demo` (local static demo on port 38032).
 
 Rules:

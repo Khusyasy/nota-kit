@@ -2,7 +2,7 @@
  * Create a generic headless camera & upload capture controller.
  * @param {object} o
  * @param {HTMLVideoElement} o.video
- * @param {Promise<any>|any} o.reader Promise or instance of createReceiptReader()
+ * @param {Promise<any>|any} o.reader Promise or instance of createNotaReader()
  * @param {Partial<typeof DEFAULTS>} [o.config]
  */
 export function createCapture({ video, reader, config }: {
@@ -108,7 +108,7 @@ export namespace MESSAGES {
         export { retake_1 as retake };
     }
 }
-export type ReceiptCaptureState = {
+export type NotaCaptureState = {
     status: "idle" | "starting" | "searching" | "adjust" | "hold" | "reading" | "done" | "error";
     hint?: string;
     step?: string;
@@ -121,7 +121,7 @@ export type ReceiptCaptureState = {
         ready: boolean;
         bytes: number;
     };
-    result?: import("./engine.js").ReceiptResult;
+    result?: import("./engine.js").NotaResult;
     error?: string;
     detail?: unknown;
 };

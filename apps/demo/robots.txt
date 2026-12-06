@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://receipt-kit.khusyasy.my.id/sitemap.xml
+Sitemap: https://nota-kit.khusyasy.my.id/sitemap.xml

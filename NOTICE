@@ -1,8 +1,8 @@
-receipt-kit
+nota-kit
 Copyright 2026 Muhammad Luthfi Khusyasy
 
 The code in this repository and the model files distributed with it (such as rec.onnx and l4.onnx in
-@receipt-kit/models) are licensed under the Apache License, Version 2.0 (see LICENSE). rec.onnx carries a hidden
+@nota-kit/models) are licensed under the Apache License, Version 2.0 (see LICENSE). rec.onnx carries a hidden
 watermark that identifies it.
 
 Third-party parts keep their own licenses: see THIRD_PARTY_NOTICES.md and the LICENSES folder.

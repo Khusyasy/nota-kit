@@ -3,7 +3,7 @@ import {createRequire} from "node:module";
 import {dirname, join, resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import jpeg from "jpeg-js";
-import {createReceiptReader} from "../packages/receipt-kit/src/index.js";
+import {createNotaReader} from "../packages/nota-kit/src/index.js";
 
 const req = createRequire(import.meta.url);
 const ortDist = pathToFileURL(dirname(req.resolve("onnxruntime-web"))).href + "/";
@@ -11,7 +11,7 @@ const benchDir = resolve("benchmark");
 const cord = process.argv.includes("--cord");
 const rows = readFileSync(join(benchDir, cord ? "cord_labels.jsonl" : "labels.jsonl"), "utf8").trim().split("\n").map(JSON.parse);
 
-const reader = await createReceiptReader({wasmPaths: ortDist});
+const reader = await createNotaReader({wasmPaths: ortDist});
 const out = [];
 for (const r of rows) {
   const raw = jpeg.decode(readFileSync(join(benchDir, r.image)), {useTArray: true});
@@ -27,4 +27,4 @@ for (const r of rows) {
 }
 await reader.dispose();
 writeFileSync(join(benchDir, cord ? "cord_preds_receiptkit.jsonl" : "preds_receiptkit.jsonl"), out.map(x => JSON.stringify(x)).join("\n") + "\n");
-console.log(`receipt-kit benchmarked ${out.length} receipts`);
+console.log(`nota-kit benchmarked ${out.length} receipts`);

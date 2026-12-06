@@ -7,7 +7,7 @@
  * @param {number} [options.threads] WebAssembly threads (default up to 4 when crossOriginIsolated, else 1)
  * @param {(p: {loaded: number, total: number}) => void} [options.onProgress]
  */
-export function createReceiptReader(options?: {
+export function createNotaReader(options?: {
     modelsDir?: string;
     wasmPaths?: string;
     minReceiptScore?: number;
@@ -25,7 +25,7 @@ export function createReceiptReader(options?: {
      * Read a receipt image ({w, h, data} RGBA Uint8Array/Uint8ClampedArray).
      * @param {{w: number, h: number, data: Uint8Array|Uint8ClampedArray}} img
      * @param {{debug?: boolean, skip?: ("l4"|"l5")[], onStep?: (step: string) => void}} [opts]
-     * @returns {Promise<ReceiptResult|null>}
+     * @returns {Promise<NotaResult|null>}
      */
     readImage(img: {
         w: number;

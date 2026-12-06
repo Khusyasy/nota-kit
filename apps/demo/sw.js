@@ -1,12 +1,12 @@
-// Keeps the demo page itself on the device, so it reloads with no internet. receipt-kit already stores its models
-// (Cache API, "receipt-kit-*"). This worker adds the page, its scripts, styles and fonts.
+// Keeps the demo page itself on the device, so it reloads with no internet. nota-kit already stores its models
+// (Cache API, "nota-kit-*"). This worker adds the page, its scripts, styles and fonts.
 // Network first, so a deploy shows at once. Cache second, so offline still works.
-const CACHE = "receipt-kit-demo-v1";
-const BIG = /(\.(onnx|wasm|csv)(\.gz|\.br)?$|\/(l4_meta|sizes)\.json$)/;  // owned by receipt-kit's engine cache
+const CACHE = "nota-kit-demo-v1";
+const BIG = /(\.(onnx|wasm|csv)(\.gz|\.br)?$|\/(l4_meta|sizes)\.json$)/;  // owned by nota-kit's engine cache
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(
-  caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("receipt-kit-demo-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
+  caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("nota-kit-demo-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
 ));
 
 // The page sends the files it already loaded (they were fetched before this worker took over).
@@ -19,7 +19,7 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   // no-store: the page's own "am I offline?" check must really reach the network
   if (req.method !== "GET" || req.cache === "no-store" || new URL(req.url).origin !== self.location.origin) return;
-  if (BIG.test(req.url)) return;  // models: receipt-kit's engine handles them (and a slow download must not be cut off)
+  if (BIG.test(req.url)) return;  // models: nota-kit's engine handles them (and a slow download must not be cut off)
   e.respondWith((async () => {
     try {
       // Wi-Fi with no internet can hang: give up after 4 s without an answer (a slow body is fine)
@@ -27,7 +27,7 @@ self.addEventListener("fetch", e => {
       if (res.ok && !BIG.test(req.url)) (await caches.open(CACHE)).put(req, res.clone());
       return res;
     } catch (err) {
-      const hit = await caches.match(req, {ignoreSearch: req.mode === "navigate"});  // also finds receipt-kit's model cache
+      const hit = await caches.match(req, {ignoreSearch: req.mode === "navigate"});  // also finds nota-kit's model cache
       if (hit) return hit;
       throw err;
     }

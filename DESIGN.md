@@ -1,6 +1,6 @@
-# receipt-kit design
+# nota-kit design
 
-How receipt-kit looks and talks, for the demo site, docs, and the default look of `<receipt-capture>`. The demo page is Tailwind v4, with tokens in the `@theme` block in `apps/demo/app.css`.
+How nota-kit looks and talks, for the demo site, docs, and the default look of `<nota-capture>`. The demo page is Tailwind v4, with tokens in the `@theme` block in `apps/demo/app.css`.
 
 ## Idea
 
@@ -19,9 +19,9 @@ Dark only, on purpose. Navy ground `#161b24`, ink `#e8edf3`, muted `#9aa5b4`, li
 ## Layout and components
 
 - Wide screens use a sticky left column (name, headline, menu, install command, icons) with content on the right. Phones place a short header and the demo first.
-- `<receipt-capture>` locks `--rcp-ratio` to `3 / 4` portrait when the camera stream is landscape, using `object-fit` contain so tall receipts stay framed cleanly.
+- `<nota-capture>` locks `--rcp-ratio` to `3 / 4` portrait when the camera stream is landscape, using `object-fit` contain so tall receipts stay framed cleanly.
 - Icons are used for actions and links, each with a label for screen readers. Text appears where an icon would be ambiguous, such as language switches and code tabs.
-- The demo page styles `<receipt-capture>` with Tailwind classes, CSS variables, `::part`, and `data-state` as a reference for developers.
+- The demo page styles `<nota-capture>` with Tailwind classes, CSS variables, `::part`, and `data-state` as a reference for developers.
 
 ## Voice
 

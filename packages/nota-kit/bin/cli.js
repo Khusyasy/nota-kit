@@ -5,13 +5,13 @@ import {basename, dirname, join, resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import zlib from "node:zlib";
 import jpeg from "jpeg-js";
-import {createReceiptReader} from "../src/engine.js";
+import {createNotaReader} from "../src/engine.js";
 
 const req = createRequire(import.meta.url);
 const [cmd, ...args] = process.argv.slice(2);
 
 function usage() {
-  console.log("Usage:\n  receipt-kit assets <targetDir>\n  receipt-kit read <image.jpg | folder | glob> [--csv] [--models <dir>]");
+  console.log("Usage:\n  nota-kit assets <targetDir>\n  nota-kit read <image.jpg | folder | glob> [--csv] [--models <dir>]");
   process.exit(cmd ? 1 : 0);
 }
 
@@ -19,7 +19,7 @@ if (cmd === "assets") {
   const outArg = args[0];
   if (!outArg) usage();
   const out = resolve(outArg);
-  const modelsDir = dirname(req.resolve("@receipt-kit/models/package.json"));
+  const modelsDir = dirname(req.resolve("@nota-kit/models/package.json"));
   const ortDist = dirname(req.resolve("onnxruntime-web"));
   const brotliWasm = join(dirname(req.resolve("brotli-dec-wasm")), "pkg/brotli_dec_wasm_bg.wasm");
   mkdirSync(join(out, "ort"), {recursive: true});
@@ -43,7 +43,7 @@ if (cmd === "assets") {
     sizes["ort/ort-wasm-simd-threaded.jsep.wasm.br"] = statSync(destBr).size;
   }
   writeFileSync(join(out, "sizes.json"), JSON.stringify(sizes));
-  console.log(`Copied receipt-kit models & ORT WASM assets to ${out}`);
+  console.log(`Copied nota-kit models & ORT WASM assets to ${out}`);
 } else if (cmd === "read" && args.length) {
   let modelsDir;
   const inputs = [];
@@ -67,12 +67,12 @@ if (cmd === "assets") {
   };
   const files = inputs.flatMap(expand);
   if (!files.length) {
-    console.error("receipt-kit read: no JPEG photos found in " + inputs.join(" "));
+    console.error("nota-kit read: no JPEG photos found in " + inputs.join(" "));
     process.exit(1);
   }
   const csv = args.includes("--csv");
   const ortDist = pathToFileURL(dirname(req.resolve("onnxruntime-web"))).href + "/";
-  const reader = await createReceiptReader({modelsDir, wasmPaths: ortDist});
+  const reader = await createNotaReader({modelsDir, wasmPaths: ortDist});
   const cols = ["file", "merchant", "invoice", "datetime", "subtotal", "discount", "tax", "total", "paid", "change", "perlu_dicek", "receipt_score", "error"];
   const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   if (csv) console.log(cols.join(","));

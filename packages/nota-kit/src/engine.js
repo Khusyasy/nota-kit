@@ -4,7 +4,7 @@ import {tagAndAssemble} from "./l4.js";
 import {computeL5} from "./l5.js";
 
 export const VERSION = "0.1.0";
-const CACHE = `receipt-kit-${VERSION}`;
+const CACHE = `nota-kit-${VERSION}`;
 const FILES = {
   det: "det.onnx.br",
   rec: "rec.onnx.br",
@@ -81,7 +81,7 @@ async function loadAsset(base, name, sizes, onBytes = () => {}, unbrotli = null)
  * @param {number} [options.threads] WebAssembly threads (default up to 4 when crossOriginIsolated, else 1)
  * @param {(p: {loaded: number, total: number}) => void} [options.onProgress]
  */
-export async function createReceiptReader(options = {}) {
+export async function createNotaReader(options = {}) {
   const minReceiptScore = options.minReceiptScore ?? 0.5;
   const onProgress = options.onProgress ?? (() => {});
   const isolated = globalThis.crossOriginIsolated === true;
@@ -91,9 +91,9 @@ export async function createReceiptReader(options = {}) {
     const {createRequire} = await import("node:module");
     const {dirname} = await import("node:path");
     const req = createRequire(import.meta.url);
-    modelsDir = dirname(req.resolve("@receipt-kit/models/package.json"));
+    modelsDir = dirname(req.resolve("@nota-kit/models/package.json"));
   }
-  if (!modelsDir) modelsDir = "./receipt-kit";
+  if (!modelsDir) modelsDir = "./nota-kit";
   if (options.wasmPaths) ort.env.wasm.wasmPaths = options.wasmPaths;
 
   const sizes = isNode && !/^https?:\/\//i.test(modelsDir)
@@ -159,7 +159,7 @@ export async function createReceiptReader(options = {}) {
     .catch(e => { cornersPromise = undefined; throw e; });
 
   /**
-   * @typedef {object} ReceiptItem
+   * @typedef {object} NotaItem
    * @property {string|null} name
    * @property {string|null} qty
    * @property {string|null} unit_price
@@ -167,11 +167,11 @@ export async function createReceiptReader(options = {}) {
    * @property {string|null} price
    */
   /**
-   * @typedef {object} ReceiptResult
+   * @typedef {object} NotaResult
    * @property {string|null} merchant
    * @property {string|null} invoice
    * @property {string|null} datetime
-   * @property {ReceiptItem[]} items
+   * @property {NotaItem[]} items
    * @property {string|null} subtotal
    * @property {string|null} discount
    * @property {string|null} tax
@@ -193,7 +193,7 @@ export async function createReceiptReader(options = {}) {
      * Read a receipt image ({w, h, data} RGBA Uint8Array/Uint8ClampedArray).
      * @param {{w: number, h: number, data: Uint8Array|Uint8ClampedArray}} img
      * @param {{debug?: boolean, skip?: ("l4"|"l5")[], onStep?: (step: string) => void}} [opts]
-     * @returns {Promise<ReceiptResult|null>}
+     * @returns {Promise<NotaResult|null>}
      */
     async readImage(img, opts = {}) {
       const t0 = performance.now();

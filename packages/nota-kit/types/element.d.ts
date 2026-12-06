@@ -1,7 +1,7 @@
-declare const ReceiptCapture_base: {
+declare const NotaCapture_base: {
     new (): {};
 };
-export class ReceiptCapture extends ReceiptCapture_base {
+export class NotaCapture extends NotaCapture_base {
     static get observedAttributes(): string[];
     connectedCallback(): void;
     unsubscribe: () => boolean;

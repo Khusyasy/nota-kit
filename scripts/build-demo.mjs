@@ -9,11 +9,11 @@ fs.rmSync(dist, {recursive: true, force: true});
 fs.mkdirSync(path.join(dist, "lib"), {recursive: true});
 
 // 1. Library code and onnxruntime-web browser build
-fs.cpSync(path.join(root, "packages/receipt-kit/src"), path.join(dist, "lib/receipt-kit"), {recursive: true});
+fs.cpSync(path.join(root, "packages/nota-kit/src"), path.join(dist, "lib/nota-kit"), {recursive: true});
 fs.copyFileSync(path.join(root, "node_modules/onnxruntime-web/dist/ort.wasm.min.mjs"), path.join(dist, "lib/ort.wasm.min.mjs"));
 
-// 2. Models + runtime under /receipt-kit/
-execFileSync(process.execPath, [path.join(root, "packages/receipt-kit/bin/cli.js"), "assets", path.join(dist, "receipt-kit")], {stdio: "inherit"});
+// 2. Models + runtime under /nota-kit/
+execFileSync(process.execPath, [path.join(root, "packages/nota-kit/bin/cli.js"), "assets", path.join(dist, "nota-kit")], {stdio: "inherit"});
 
 // 3. Styles (Tailwind v4, minified) and self-hosted fonts
 execFileSync(process.execPath, [path.join(root, "node_modules/@tailwindcss/cli/dist/index.mjs"), "-i", path.join(root, "apps/demo/app.css"),
@@ -36,8 +36,8 @@ for (const [page, out, lang] of [
 ]) {
   const raw = fs.readFileSync(path.join(root, "apps/demo", page), "utf8");
   const html = (lang ? prefill(raw, lang) : raw)
-    .replaceAll("/receipt-kit/ort/ort.wasm.min.mjs", "/lib/ort.wasm.min.mjs")
-    .replaceAll("/packages/receipt-kit/src/", "/lib/receipt-kit/")
+    .replaceAll("/nota-kit/ort/ort.wasm.min.mjs", "/lib/ort.wasm.min.mjs")
+    .replaceAll("/packages/nota-kit/src/", "/lib/nota-kit/")
     .replaceAll("/apps/demo/app.build.css", "/app.css");
   fs.mkdirSync(path.dirname(path.join(dist, out)), {recursive: true});
   fs.writeFileSync(path.join(dist, out), html);
@@ -51,7 +51,7 @@ fs.writeFileSync(path.join(dist, "_headers"), `/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff
-/receipt-kit/*
+/nota-kit/*
   Cache-Control: public, max-age=86400
 `);
 

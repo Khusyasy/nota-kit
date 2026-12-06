@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dokumentasi receipt-kit - Install OCR struk offline di browser dan Node.js</title>
-<meta name="description" content="Panduan install receipt-kit, library JavaScript OCR struk belanja offline di browser dan Node.js. Format result JSON, perlu_dicek per field, contoh form, dan verifikasi server.">
-<link rel="canonical" href="https://receipt-kit.khusyasy.my.id/docs">
-<link rel="alternate" hreflang="id" href="https://receipt-kit.khusyasy.my.id/docs">
-<link rel="alternate" hreflang="en" href="https://receipt-kit.khusyasy.my.id/en/docs">
-<link rel="alternate" hreflang="x-default" href="https://receipt-kit.khusyasy.my.id/docs">
+<title>Dokumentasi nota-kit - Install OCR struk offline di browser dan Node.js</title>
+<meta name="description" content="Panduan install nota-kit, library JavaScript OCR struk belanja offline di browser dan Node.js. Format result JSON, perlu_dicek per field, contoh form, dan verifikasi server.">
+<link rel="canonical" href="https://nota-kit.khusyasy.my.id/docs">
+<link rel="alternate" hreflang="id" href="https://nota-kit.khusyasy.my.id/docs">
+<link rel="alternate" hreflang="en" href="https://nota-kit.khusyasy.my.id/en/docs">
+<link rel="alternate" hreflang="x-default" href="https://nota-kit.khusyasy.my.id/docs">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="receipt-kit">
-<meta property="og:url" content="https://receipt-kit.khusyasy.my.id/docs">
+<meta property="og:site_name" content="nota-kit">
+<meta property="og:url" content="https://nota-kit.khusyasy.my.id/docs">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="Dokumentasi receipt-kit - Install OCR struk offline di browser dan Node.js">
-<meta property="og:description" content="Panduan install receipt-kit, library JavaScript OCR struk belanja offline di browser dan Node.js. Format result JSON, perlu_dicek per field, contoh form, dan verifikasi server.">
-<meta property="og:image" content="https://receipt-kit.khusyasy.my.id/og-id.png">
+<meta property="og:title" content="Dokumentasi nota-kit - Install OCR struk offline di browser dan Node.js">
+<meta property="og:description" content="Panduan install nota-kit, library JavaScript OCR struk belanja offline di browser dan Node.js. Format result JSON, perlu_dicek per field, contoh form, dan verifikasi server.">
+<meta property="og:image" content="https://nota-kit.khusyasy.my.id/og-id.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="receipt-kit membaca struk belanja offline di browser dan memberi hasil JSON">
+<meta property="og:image:alt" content="nota-kit membaca struk belanja offline di browser dan memberi hasil JSON">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apa bedanya receipt-kit dengan Tesseract.js untuk OCR struk?","acceptedAnswer":{"@type":"Answer","text":"Tesseract.js hanya mengembalikan teks mentah sehingga Anda harus menulis sendiri pengelompokan baris, pemisahan nama item, qty, harga satuan, total, dan cek aritmatika. receipt-kit menyatukan deteksi baris, model baca struk khusus di WebAssembly, pengelompokan baris dan peran item, serta validasi aritmatika dengan penanda perlu_dicek."}},{"@type":"Question","name":"Apakah foto struk dikirim ke server pihak ketiga?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Seluruh inferensi berjalan lokal di perangkat user memakai ONNX Runtime Web tanpa API eksternal. Aplikasi Anda memilih sendiri field apa saja yang dikirim ke server."}},{"@type":"Question","name":"Apakah receipt-kit bisa dipakai di React, Vue, Next.js, atau Node.js?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Web component receipt-capture berjalan di HTML biasa, React, Vue, Svelte, Laravel Blade, atau Angular. Untuk headless atau backend tersedia createCapture, createReceiptReader, dan CLI receipt-kit."}},{"@type":"Question","name":"Berapa ukuran unduhan agar bisa jalan offline?","acceptedAnswer":{"@type":"Answer","text":"Total aset model int8 dan runtime sekitar 9,6 MB, diunduh sekali lalu disimpan di Cache API browser. Setelah tersimpan, pembacaan struk tetap berjalan tanpa koneksi internet."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apa bedanya nota-kit dengan Tesseract.js untuk OCR struk?","acceptedAnswer":{"@type":"Answer","text":"Tesseract.js hanya mengembalikan teks mentah sehingga Anda harus menulis sendiri pengelompokan baris, pemisahan nama item, qty, harga satuan, total, dan cek aritmatika. nota-kit menyatukan deteksi baris, model baca struk khusus di WebAssembly, pengelompokan baris dan peran item, serta validasi aritmatika dengan penanda perlu_dicek."}},{"@type":"Question","name":"Apakah foto struk dikirim ke server pihak ketiga?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Seluruh inferensi berjalan lokal di perangkat user memakai ONNX Runtime Web tanpa API eksternal. Aplikasi Anda memilih sendiri field apa saja yang dikirim ke server."}},{"@type":"Question","name":"Apakah nota-kit bisa dipakai di React, Vue, Next.js, atau Node.js?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Web component nota-capture berjalan di HTML biasa, React, Vue, Svelte, Laravel Blade, atau Angular. Untuk headless atau backend tersedia createCapture, createNotaReader, dan CLI nota-kit."}},{"@type":"Question","name":"Berapa ukuran unduhan agar bisa jalan offline?","acceptedAnswer":{"@type":"Answer","text":"Total aset model int8 dan runtime sekitar 9,6 MB, diunduh sekali lalu disimpan di Cache API browser. Setelah tersimpan, pembacaan struk tetap berjalan tanpa koneksi internet."}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3.5%205.25V1.75H7M17%201.75h3.5v3.5M20.5%2018.75v3.5H17M7%2022.25H3.5v-3.5%22%20fill%3D%22none%22%20stroke%3D%22%23579be8%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22square%22%2F%3E%3Cg%20fill%3D%22%23579be8%22%3E%3Crect%20x%3D%226%22%20y%3D%225.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2215.5%22%20width%3D%228%22%20height%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,11 +30,11 @@
 
 <header class="sticky top-0 z-20 border-b border-line/70 bg-bg/75 backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-6xl items-center gap-6 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))]">
-    <a href="/" class="flex items-center gap-2 font-mono text-[15px] font-medium"><svg class="size-7 text-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.25V1.75H7M17 1.75h3.5v3.5M20.5 18.75v3.5H17M7 22.25H3.5v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><g fill="currentColor"><rect x="6" y="5.5" width="12" height="3"/><rect x="6" y="10.5" width="12" height="3"/><rect x="10" y="15.5" width="8" height="3"/></g></svg>receipt-kit</a>
+    <a href="/" class="flex items-center gap-2 font-mono text-[15px] font-medium"><svg class="size-7 text-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.25V1.75H7M17 1.75h3.5v3.5M20.5 18.75v3.5H17M7 22.25H3.5v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><g fill="currentColor"><rect x="6" y="5.5" width="12" height="3"/><rect x="6" y="10.5" width="12" height="3"/><rect x="10" y="15.5" width="8" height="3"/></g></svg>nota-kit</a>
     <span class="text-sm text-muted">Docs</span>
     <a href="/#demo" class="ml-auto text-sm text-muted transition-colors hover:text-ink">Coba demo</a>
     <a href="/en/docs" class="text-sm font-medium text-muted transition-colors hover:text-ink" hreflang="en" aria-label="Read in English">EN</a>
-    <a href="https://github.com/Khusyasy/receipt-kit" class="text-sm text-muted transition-colors hover:text-ink">GitHub</a>
+    <a href="https://github.com/Khusyasy/nota-kit" class="text-sm text-muted transition-colors hover:text-ink">GitHub</a>
   </div>
 </header>
 
@@ -53,47 +53,47 @@
   </nav>
 
   <article class="docs max-w-4xl min-w-0">
-    <h1 class="text-4xl font-semibold tracking-tight">Dokumentasi receipt-kit</h1>
-    <p class="mt-4 text-lg text-muted">receipt-kit adalah library JavaScript OCR struk belanja offline yang membaca foto struk langsung di perangkat user dan mengembalikan hasil JSON. Form, validasi bisnis, dan penyimpanan tetap di app Anda. Dokumentasi ini membahas dari install sampai data masuk ke server.</p>
+    <h1 class="text-4xl font-semibold tracking-tight">Dokumentasi nota-kit</h1>
+    <p class="mt-4 text-lg text-muted">nota-kit adalah library JavaScript OCR struk belanja offline yang membaca foto struk langsung di perangkat user dan mengembalikan hasil JSON. Form, validasi bisnis, dan penyimpanan tetap di app Anda. Dokumentasi ini membahas dari install sampai data masuk ke server.</p>
 
     <h2 id="install">Install</h2>
     <ol>
       <li>Install package-nya:
-        <pre><code>npm install receipt-kit</code></pre></li>
+        <pre><code>npm install nota-kit</code></pre></li>
       <li>Copy tiga model int8 (<code>det.onnx</code>, <code>rec.onnx</code>, <code>l4.onnx</code>), metadata label (<code>l4_meta.json</code>), dan runtime WebAssembly (sekitar 9,6 MB total) ke folder public app Anda:
-        <pre><code>npx receipt-kit assets public/receipt-kit</code></pre>
-        Jalankan ulang setiap update receipt-kit. Path folder ini nanti dipakai sebagai <code>base</code> atau <code>modelsDir</code>.</li>
-      <li>Tambahkan dua header ini di halaman yang memakai receipt-kit, supaya WebAssembly bisa pakai beberapa thread dan berjalan lebih cepat di HP:
+        <pre><code>npx nota-kit assets public/nota-kit</code></pre>
+        Jalankan ulang setiap update nota-kit. Path folder ini nanti dipakai sebagai <code>base</code> atau <code>modelsDir</code>.</li>
+      <li>Tambahkan dua header ini di halaman yang memakai nota-kit, supaya WebAssembly bisa pakai beberapa thread dan berjalan lebih cepat di HP:
         <pre><code>Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp</code></pre>
-        Efek sampingnya, script, gambar, dan iframe dari domain lain harus mengizinkan cross-origin. Tanpa header ini receipt-kit tetap jalan, hanya lebih lambat.</li>
+        Efek sampingnya, script, gambar, dan iframe dari domain lain harus mengizinkan cross-origin. Tanpa header ini nota-kit tetap jalan, hanya lebih lambat.</li>
     </ol>
 
     <h2 id="usage">Cara pakai</h2>
     <p>Pilih salah satu. Result-nya sama.</p>
     <h3>HTML (Laravel Blade, PHP, Django, Rails, Svelte, React, Vue...)</h3>
-    <pre><code>&lt;script type="module"&gt;import "receipt-kit/element";&lt;/script&gt;
-&lt;receipt-capture base="/receipt-kit/" lang="id"&gt;&lt;/receipt-capture&gt;
+    <pre><code>&lt;script type="module"&gt;import "nota-kit/element";&lt;/script&gt;
+&lt;nota-capture base="/nota-kit/" lang="id"&gt;&lt;/nota-capture&gt;
 &lt;script&gt;
-  document.querySelector("receipt-capture").addEventListener("receipt-result", e =&gt; {
+  document.querySelector("nota-capture").addEventListener("nota-result", e =&gt; {
     console.log(e.detail);   // lihat bagian Result
   });
 &lt;/script&gt;</code></pre>
-    <p>Attribute: <code>base</code> (path dari langkah 2), <code>lang</code> (<code>id</code> atau <code>en</code>), <code>sample</code> (URL gambar contoh opsional), <code>upload="false"</code> untuk menyembunyikan tombol upload, <code>min-receipt-score</code> (0-1, default 0,5) untuk batas <code>receipt_score</code> sebelum diminta foto ulang, dan <code>unstyled</code> untuk memakai gaya sendiri. Event: <code>receipt-result</code>, <code>receipt-state</code>, <code>receipt-error</code>. Styling lewat CSS variable (<code>--rcp-accent</code>, <code>--rcp-ok</code>, <code>--rcp-warn</code>, <code>--rcp-surface</code>) dan <code>::part()</code>.</p>
+    <p>Attribute: <code>base</code> (path dari langkah 2), <code>lang</code> (<code>id</code> atau <code>en</code>), <code>sample</code> (URL gambar contoh opsional), <code>upload="false"</code> untuk menyembunyikan tombol upload, <code>min-receipt-score</code> (0-1, default 0,5) untuk batas <code>receipt_score</code> sebelum diminta foto ulang, dan <code>unstyled</code> untuk memakai gaya sendiri. Event: <code>nota-result</code>, <code>nota-state</code>, <code>nota-error</code>. Styling lewat CSS variable (<code>--rcp-accent</code>, <code>--rcp-ok</code>, <code>--rcp-warn</code>, <code>--rcp-surface</code>) dan <code>::part()</code>.</p>
 
     <h3>Browser tanpa web component (canvas / ImageData)</h3>
-    <pre><code>import { createReceiptReader } from "receipt-kit";
+    <pre><code>import { createNotaReader } from "nota-kit";
 
-const reader = await createReceiptReader({
-  modelsDir: "/receipt-kit",
-  wasmPaths: "/receipt-kit/ort/",
+const reader = await createNotaReader({
+  modelsDir: "/nota-kit",
+  wasmPaths: "/nota-kit/ort/",
 });
 const res = await reader.readImage({ w, h, data });</code></pre>
 
     <h3>Headless kamera (UI sendiri)</h3>
-    <pre><code>import { createCapture, createReceiptReader } from "receipt-kit";
+    <pre><code>import { createCapture, createNotaReader } from "nota-kit";
 
-const reader = createReceiptReader({ modelsDir: "/receipt-kit", wasmPaths: "/receipt-kit/ort/" });
+const reader = createNotaReader({ modelsDir: "/nota-kit", wasmPaths: "/nota-kit/ort/" });
 const cap = createCapture({ video: videoEl, reader });
 cap.subscribe(state =&gt; {
   // state.status: idle | starting | searching | adjust | hold | reading | done | error
@@ -102,8 +102,8 @@ cap.subscribe(state =&gt; {
 cap.start();</code></pre>
 
     <h3>Node.js dan CLI</h3>
-    <pre><code>npx receipt-kit read struk.jpg</code></pre>
-    <p>Di Node.js, <code>createReceiptReader()</code> otomatis memakai model dari <code>@receipt-kit/models</code> tanpa perlu mengisi <code>modelsDir</code> atau <code>wasmPaths</code>.</p>
+    <pre><code>npx nota-kit read struk.jpg</code></pre>
+    <p>Di Node.js, <code>createNotaReader()</code> otomatis memakai model dari <code>@nota-kit/models</code> tanpa perlu mengisi <code>modelsDir</code> atau <code>wasmPaths</code>.</p>
 
     <h2 id="result">Result</h2>
     <p>Field yang tidak terbaca bernilai <code>null</code>. Nominal uang dipertahankan sesuai teks yang tercetak di struk agar tidak mengubah pemisah ribuan atau desimal.</p>
@@ -123,7 +123,7 @@ cap.start();</code></pre>
           <tr><td><code>change</code></td><td><code>23,500</code></td><td>Kembalian</td></tr>
           <tr><td><code>perlu_dicek</code></td><td><code>{"total": ["arithmetic_items_sum"]}</code></td><td>Objek field yang perlu dicek ulang beserta kode alasannya. Kosong (<code>{}</code>) jika valid.</td></tr>
           <tr><td><code>info</code></td><td><code>{"receipt_score": 1, "checks": {"items_sum": true, "subtotal_discount": null, "paid_change": true}, "ms": 2034, "versi": "0.1.0"}</code></td><td>Skor konsistensi aritmatika (0-1), status tiap cek, waktu baca di perangkat, dan versi</td></tr>
-          <tr><td><code>card</code></td><td>Blob JPEG</td><td>Foto struk yang dibaca (di <code>&lt;receipt-capture&gt;</code> berupa Blob JPEG)</td></tr>
+          <tr><td><code>card</code></td><td>Blob JPEG</td><td>Foto struk yang dibaca (di <code>&lt;nota-capture&gt;</code> berupa Blob JPEG)</td></tr>
         </tbody>
       </table>
     </div>
@@ -163,7 +163,7 @@ cap.start();</code></pre>
 
     <h2 id="form">Contoh form</h2>
     <p>Pasang input untuk field yang Anda butuhkan saja. Selama <code>name</code> input sama dengan nama field di result, potongan kode ini sudah cukup untuk mengisinya dan menandai field yang ada di <code>perlu_dicek</code>.</p>
-    <pre><code>&lt;receipt-capture base="/receipt-kit/"&gt;&lt;/receipt-capture&gt;
+    <pre><code>&lt;nota-capture base="/nota-kit/"&gt;&lt;/nota-capture&gt;
 &lt;form id="pembukuan"&gt;
   &lt;input name="merchant"&gt; &lt;input name="invoice"&gt; &lt;input name="total"&gt;
   &lt;button&gt;Simpan&lt;/button&gt;
@@ -171,7 +171,7 @@ cap.start();</code></pre>
 &lt;script&gt;
   let struk = null;
   const form = document.getElementById("pembukuan");
-  document.querySelector("receipt-capture").addEventListener("receipt-result", e =&gt; {
+  document.querySelector("nota-capture").addEventListener("nota-result", e =&gt; {
     struk = e.detail;
     for (const [k, v] of Object.entries(struk)) {
       if (form.elements[k]) form.elements[k].value = v ?? "";
@@ -197,7 +197,7 @@ cap.start();</code></pre>
   });
 });</code></pre>
     <p>Di server Node.js, perlakukan data kiriman sebagai input user biasa karena user bisa mengedit form. Jalankan ulang <code>computeL5</code> dan <code>parseMoney</code> untuk memvalidasi konsistensi nominal sebelum disimpan ke database.</p>
-    <pre><code>import { computeL5, parseMoney } from "receipt-kit/l5";
+    <pre><code>import { computeL5, parseMoney } from "nota-kit/l5";
 
 app.post("/transaksi", (req, res) =&gt; {
   const { items = [], ...fields } = req.body;
@@ -210,18 +210,18 @@ app.post("/transaksi", (req, res) =&gt; {
 });</code></pre>
 
     <h2 id="offline">Offline</h2>
-    <p>Saat pertama dipakai, receipt-kit menyimpan model di device lewat Cache API. Setelah itu baca struk tetap jalan tanpa internet selama halaman terbuka. Supaya halaman juga bisa di-reload tanpa internet, app Anda butuh service worker yang meng-cache file aplikasinya (HTML, JS, CSS), contohnya ada di <code>apps/demo/sw.js</code>.</p>
+    <p>Saat pertama dipakai, nota-kit menyimpan model di device lewat Cache API. Setelah itu baca struk tetap jalan tanpa internet selama halaman terbuka. Supaya halaman juga bisa di-reload tanpa internet, app Anda butuh service worker yang meng-cache file aplikasinya (HTML, JS, CSS), contohnya ada di <code>apps/demo/sw.js</code>.</p>
 
     <h2 id="privasi">Privasi</h2>
-    <p>Foto dan isi struk tidak keluar dari perangkat sampai app Anda sendiri yang mengirimnya. Request network dari receipt-kit hanya untuk mengunduh model dan runtime WebAssembly. Kode dan model publik dirilis di bawah lisensi Apache-2.0 dan hanya dilatih memakai data sintetik serta dataset terbuka CORD v2 (CC-BY-4.0).</p>
+    <p>Foto dan isi struk tidak keluar dari perangkat sampai app Anda sendiri yang mengirimnya. Request network dari nota-kit hanya untuk mengunduh model dan runtime WebAssembly. Kode dan model publik dirilis di bawah lisensi Apache-2.0 dan hanya dilatih memakai data sintetik serta dataset terbuka CORD v2 (CC-BY-4.0).</p>
 
     <h2 id="faq">FAQ</h2>
     <h3>Apa bedanya dengan Tesseract.js?</h3>
-    <p>Tesseract.js hanya membaca teks mentah tanpa struktur struk. receipt-kit menyatukan deteksi baris, pengenalan teks khusus struk di WebAssembly, pengelompokan baris dan peran item, serta validasi aritmatika dengan penanda <code>perlu_dicek</code>.</p>
+    <p>Tesseract.js hanya membaca teks mentah tanpa struktur struk. nota-kit menyatukan deteksi baris, pengenalan teks khusus struk di WebAssembly, pengelompokan baris dan peran item, serta validasi aritmatika dengan penanda <code>perlu_dicek</code>.</p>
     <h3>Apakah aman untuk privasi data transaksi?</h3>
     <p>Pemrosesan gambar berjalan lokal di browser lewat ONNX Runtime Web tanpa mengirim foto struk ke API eksternal. Aplikasi Anda memilih sendiri field apa saja yang disimpan ke server sendiri.</p>
     <h3>Apakah bisa dipakai di React, Vue, Next.js, atau Nuxt?</h3>
-    <p>Bisa. Web component <code>&lt;receipt-capture&gt;</code> berjalan di HTML biasa, React, Vue, Svelte, Laravel Blade, dan Angular. Untuk server atau CLI tersedia <code>createReceiptReader</code> dan <code>npx receipt-kit</code>.</p>
+    <p>Bisa. Web component <code>&lt;nota-capture&gt;</code> berjalan di HTML biasa, React, Vue, Svelte, Laravel Blade, dan Angular. Untuk server atau CLI tersedia <code>createNotaReader</code> dan <code>npx nota-kit</code>.</p>
     <h3>Berapa ukuran unduhan agar jalan offline?</h3>
     <p>Total aset model int8 dan runtime sekitar 9,6 MB, diunduh sekali lalu disimpan di Cache API browser. Setelah tersimpan, pembacaan struk tetap berjalan tanpa koneksi internet.</p>
   </article>

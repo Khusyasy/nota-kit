@@ -1,10 +1,10 @@
 {
-  "name": "@receipt-kit/react",
+  "name": "@nota-kit/react",
   "version": "0.1.0",
-  "description": "React component and hook for receipt-kit: read Indonesian receipts on the user's device.",
+  "description": "React component and hook for nota-kit: read Indonesian receipts on the user's device.",
   "license": "Apache-2.0",
-  "homepage": "https://receipt-kit.khusyasy.my.id",
-  "repository": {"type": "git", "url": "git+https://github.com/Khusyasy/receipt-kit.git", "directory": "packages/react"},
+  "homepage": "https://nota-kit.khusyasy.my.id",
+  "repository": {"type": "git", "url": "git+https://github.com/Khusyasy/nota-kit.git", "directory": "packages/react"},
   "author": "Muhammad Luthfi Khusyasy",
   "type": "module",
   "exports": {
@@ -21,7 +21,7 @@
     "README.md"
   ],
   "dependencies": {
-    "receipt-kit": "0.1.0"
+    "nota-kit": "0.1.0"
   },
   "peerDependencies": {
     "react": ">=18"

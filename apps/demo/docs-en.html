@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>receipt-kit Docs - Offline receipt OCR in the browser and Node.js</title>
-<meta name="description" content="How to install and use receipt-kit, an offline JavaScript receipt OCR library for the browser and Node.js. JSON schema, per-field perlu_dicek flags, form recipe, and server checks.">
-<link rel="canonical" href="https://receipt-kit.khusyasy.my.id/en/docs">
-<link rel="alternate" hreflang="id" href="https://receipt-kit.khusyasy.my.id/docs">
-<link rel="alternate" hreflang="en" href="https://receipt-kit.khusyasy.my.id/en/docs">
-<link rel="alternate" hreflang="x-default" href="https://receipt-kit.khusyasy.my.id/docs">
+<title>nota-kit Docs - Offline receipt OCR in the browser and Node.js</title>
+<meta name="description" content="How to install and use nota-kit, an offline JavaScript receipt OCR library for the browser and Node.js. JSON schema, per-field perlu_dicek flags, form recipe, and server checks.">
+<link rel="canonical" href="https://nota-kit.khusyasy.my.id/en/docs">
+<link rel="alternate" hreflang="id" href="https://nota-kit.khusyasy.my.id/docs">
+<link rel="alternate" hreflang="en" href="https://nota-kit.khusyasy.my.id/en/docs">
+<link rel="alternate" hreflang="x-default" href="https://nota-kit.khusyasy.my.id/docs">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="receipt-kit">
-<meta property="og:url" content="https://receipt-kit.khusyasy.my.id/en/docs">
+<meta property="og:site_name" content="nota-kit">
+<meta property="og:url" content="https://nota-kit.khusyasy.my.id/en/docs">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="receipt-kit Docs - Offline receipt OCR in the browser and Node.js">
-<meta property="og:description" content="How to install and use receipt-kit, an offline JavaScript receipt OCR library for the browser and Node.js. JSON schema, per-field perlu_dicek flags, form recipe, and server checks.">
-<meta property="og:image" content="https://receipt-kit.khusyasy.my.id/og-en.png">
+<meta property="og:title" content="nota-kit Docs - Offline receipt OCR in the browser and Node.js">
+<meta property="og:description" content="How to install and use nota-kit, an offline JavaScript receipt OCR library for the browser and Node.js. JSON schema, per-field perlu_dicek flags, form recipe, and server checks.">
+<meta property="og:image" content="https://nota-kit.khusyasy.my.id/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="receipt-kit reading a receipt offline in the browser and returning JSON">
+<meta property="og:image:alt" content="nota-kit reading a receipt offline in the browser and returning JSON">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is receipt-kit different from Tesseract.js?","acceptedAnswer":{"@type":"Answer","text":"Tesseract.js only returns plain text, so you still have to write row grouping, line item extraction, totals parsing, and arithmetic checks yourself. receipt-kit bundles line detection, a receipt-trained WebAssembly reader, row and role assembly, and arithmetic checks with perlu_dicek flags."}},{"@type":"Question","name":"Are receipt photos uploaded to a third-party server?","acceptedAnswer":{"@type":"Answer","text":"No. All inference runs locally on the user's device using ONNX Runtime Web with zero external API calls. Your app controls which fields are sent to your own backend."}},{"@type":"Question","name":"Can I use receipt-kit with React, Vue, Next.js, or Node.js?","acceptedAnswer":{"@type":"Answer","text":"Yes. The receipt-capture web component works in plain HTML, React, Vue, Svelte, Laravel Blade, and Angular. For headless or backend usage, use createCapture, createReceiptReader, or the receipt-kit CLI."}},{"@type":"Question","name":"How big is the offline download?","acceptedAnswer":{"@type":"Answer","text":"The int8 models and WebAssembly runtime total about 9.6 MB, downloaded once and cached in the browser Cache API. Once cached, receipt reading works offline."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is nota-kit different from Tesseract.js?","acceptedAnswer":{"@type":"Answer","text":"Tesseract.js only returns plain text, so you still have to write row grouping, line item extraction, totals parsing, and arithmetic checks yourself. nota-kit bundles line detection, a receipt-trained WebAssembly reader, row and role assembly, and arithmetic checks with perlu_dicek flags."}},{"@type":"Question","name":"Are receipt photos uploaded to a third-party server?","acceptedAnswer":{"@type":"Answer","text":"No. All inference runs locally on the user's device using ONNX Runtime Web with zero external API calls. Your app controls which fields are sent to your own backend."}},{"@type":"Question","name":"Can I use nota-kit with React, Vue, Next.js, or Node.js?","acceptedAnswer":{"@type":"Answer","text":"Yes. The nota-capture web component works in plain HTML, React, Vue, Svelte, Laravel Blade, and Angular. For headless or backend usage, use createCapture, createNotaReader, or the nota-kit CLI."}},{"@type":"Question","name":"How big is the offline download?","acceptedAnswer":{"@type":"Answer","text":"The int8 models and WebAssembly runtime total about 9.6 MB, downloaded once and cached in the browser Cache API. Once cached, receipt reading works offline."}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3.5%205.25V1.75H7M17%201.75h3.5v3.5M20.5%2018.75v3.5H17M7%2022.25H3.5v-3.5%22%20fill%3D%22none%22%20stroke%3D%22%23579be8%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22square%22%2F%3E%3Cg%20fill%3D%22%23579be8%22%3E%3Crect%20x%3D%226%22%20y%3D%225.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2215.5%22%20width%3D%228%22%20height%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,11 +30,11 @@
 
 <header class="sticky top-0 z-20 border-b border-line/70 bg-bg/75 backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-6xl items-center gap-6 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))]">
-    <a href="/en" class="flex items-center gap-2 font-mono text-[15px] font-medium"><svg class="size-7 text-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.25V1.75H7M17 1.75h3.5v3.5M20.5 18.75v3.5H17M7 22.25H3.5v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><g fill="currentColor"><rect x="6" y="5.5" width="12" height="3"/><rect x="6" y="10.5" width="12" height="3"/><rect x="10" y="15.5" width="8" height="3"/></g></svg>receipt-kit</a>
+    <a href="/en" class="flex items-center gap-2 font-mono text-[15px] font-medium"><svg class="size-7 text-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.25V1.75H7M17 1.75h3.5v3.5M20.5 18.75v3.5H17M7 22.25H3.5v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><g fill="currentColor"><rect x="6" y="5.5" width="12" height="3"/><rect x="6" y="10.5" width="12" height="3"/><rect x="10" y="15.5" width="8" height="3"/></g></svg>nota-kit</a>
     <span class="text-sm text-muted">Docs</span>
     <a href="/en#demo" class="ml-auto text-sm text-muted transition-colors hover:text-ink">Try demo</a>
     <a href="/docs" class="text-sm font-medium text-muted transition-colors hover:text-ink" hreflang="id" aria-label="Baca dalam bahasa Indonesia">ID</a>
-    <a href="https://github.com/Khusyasy/receipt-kit" class="text-sm text-muted transition-colors hover:text-ink">GitHub</a>
+    <a href="https://github.com/Khusyasy/nota-kit" class="text-sm text-muted transition-colors hover:text-ink">GitHub</a>
   </div>
 </header>
 
@@ -53,47 +53,47 @@
   </nav>
 
   <article class="docs max-w-4xl min-w-0">
-    <h1 class="text-4xl font-semibold tracking-tight">receipt-kit Documentation</h1>
-    <p class="mt-4 text-lg text-muted">receipt-kit is an offline JavaScript receipt OCR library that reads receipt photos on the user's device and returns structured JSON. Your app keeps full control over forms, business rules, and storage. This guide covers everything from install to server validation.</p>
+    <h1 class="text-4xl font-semibold tracking-tight">nota-kit Documentation</h1>
+    <p class="mt-4 text-lg text-muted">nota-kit is an offline JavaScript receipt OCR library that reads receipt photos on the user's device and returns structured JSON. Your app keeps full control over forms, business rules, and storage. This guide covers everything from install to server validation.</p>
 
     <h2 id="install">Install</h2>
     <ol>
       <li>Install the package:
-        <pre><code>npm install receipt-kit</code></pre></li>
+        <pre><code>npm install nota-kit</code></pre></li>
       <li>Copy the three int8 models (<code>det.onnx</code>, <code>rec.onnx</code>, <code>l4.onnx</code>), label metadata (<code>l4_meta.json</code>), and WebAssembly runtime (~9.6 MB total) to your app's public folder:
-        <pre><code>npx receipt-kit assets public/receipt-kit</code></pre>
-        Re-run whenever you update receipt-kit. Pass this folder path as <code>base</code> or <code>modelsDir</code>.</li>
-      <li>Add these two headers on pages using receipt-kit so WebAssembly can run multi-threaded for faster phone reads:
+        <pre><code>npx nota-kit assets public/nota-kit</code></pre>
+        Re-run whenever you update nota-kit. Pass this folder path as <code>base</code> or <code>modelsDir</code>.</li>
+      <li>Add these two headers on pages using nota-kit so WebAssembly can run multi-threaded for faster phone reads:
         <pre><code>Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp</code></pre>
-        Note that third-party scripts, images, and iframes on the page must allow cross-origin embedding. Without these headers, receipt-kit still works, only slower.</li>
+        Note that third-party scripts, images, and iframes on the page must allow cross-origin embedding. Without these headers, nota-kit still works, only slower.</li>
     </ol>
 
     <h2 id="usage">Usage</h2>
     <p>Pick whichever integration fits your stack. The result JSON is identical.</p>
     <h3>HTML (Laravel Blade, PHP, Django, Rails, Svelte, React, Vue...)</h3>
-    <pre><code>&lt;script type="module"&gt;import "receipt-kit/element";&lt;/script&gt;
-&lt;receipt-capture base="/receipt-kit/" lang="en"&gt;&lt;/receipt-capture&gt;
+    <pre><code>&lt;script type="module"&gt;import "nota-kit/element";&lt;/script&gt;
+&lt;nota-capture base="/nota-kit/" lang="en"&gt;&lt;/nota-capture&gt;
 &lt;script&gt;
-  document.querySelector("receipt-capture").addEventListener("receipt-result", e =&gt; {
+  document.querySelector("nota-capture").addEventListener("nota-result", e =&gt; {
     console.log(e.detail);   // see Result below
   });
 &lt;/script&gt;</code></pre>
-    <p>Attributes: <code>base</code> (path from step 2), <code>lang</code> (<code>id</code> or <code>en</code>), <code>sample</code> (optional sample image URL), <code>upload="false"</code> to hide the upload button, <code>min-receipt-score</code> (0-1, default 0.5) threshold before asking for a retake, and <code>unstyled</code> to use your own styling. Events: <code>receipt-result</code>, <code>receipt-state</code>, <code>receipt-error</code>. Style via CSS variables (<code>--rcp-accent</code>, <code>--rcp-ok</code>, <code>--rcp-warn</code>, <code>--rcp-surface</code>) and <code>::part()</code>.</p>
+    <p>Attributes: <code>base</code> (path from step 2), <code>lang</code> (<code>id</code> or <code>en</code>), <code>sample</code> (optional sample image URL), <code>upload="false"</code> to hide the upload button, <code>min-receipt-score</code> (0-1, default 0.5) threshold before asking for a retake, and <code>unstyled</code> to use your own styling. Events: <code>nota-result</code>, <code>nota-state</code>, <code>nota-error</code>. Style via CSS variables (<code>--rcp-accent</code>, <code>--rcp-ok</code>, <code>--rcp-warn</code>, <code>--rcp-surface</code>) and <code>::part()</code>.</p>
 
     <h3>Browser without the web component (canvas / ImageData)</h3>
-    <pre><code>import { createReceiptReader } from "receipt-kit";
+    <pre><code>import { createNotaReader } from "nota-kit";
 
-const reader = await createReceiptReader({
-  modelsDir: "/receipt-kit",
-  wasmPaths: "/receipt-kit/ort/",
+const reader = await createNotaReader({
+  modelsDir: "/nota-kit",
+  wasmPaths: "/nota-kit/ort/",
 });
 const res = await reader.readImage({ w, h, data });</code></pre>
 
     <h3>Headless camera (custom UI)</h3>
-    <pre><code>import { createCapture, createReceiptReader } from "receipt-kit";
+    <pre><code>import { createCapture, createNotaReader } from "nota-kit";
 
-const reader = createReceiptReader({ modelsDir: "/receipt-kit", wasmPaths: "/receipt-kit/ort/" });
+const reader = createNotaReader({ modelsDir: "/nota-kit", wasmPaths: "/nota-kit/ort/" });
 const cap = createCapture({ video: videoEl, reader });
 cap.subscribe(state =&gt; {
   // state.status: idle | starting | searching | adjust | hold | reading | done | error
@@ -102,8 +102,8 @@ cap.subscribe(state =&gt; {
 cap.start();</code></pre>
 
     <h3>Node.js and CLI</h3>
-    <pre><code>npx receipt-kit read receipt.jpg</code></pre>
-    <p>In Node.js, <code>createReceiptReader()</code> automatically resolves models from <code>@receipt-kit/models</code> with no <code>modelsDir</code> or <code>wasmPaths</code> arguments required.</p>
+    <pre><code>npx nota-kit read receipt.jpg</code></pre>
+    <p>In Node.js, <code>createNotaReader()</code> automatically resolves models from <code>@nota-kit/models</code> with no <code>modelsDir</code> or <code>wasmPaths</code> arguments required.</p>
 
     <h2 id="result">Result</h2>
     <p>Unreadable fields are <code>null</code>. Money strings keep their original printed formatting without altering thousands or decimal separators.</p>
@@ -123,7 +123,7 @@ cap.start();</code></pre>
           <tr><td><code>change</code></td><td><code>23,500</code></td><td>Change returned</td></tr>
           <tr><td><code>perlu_dicek</code></td><td><code>{"total": ["arithmetic_items_sum"]}</code></td><td>Object mapping flagged field names to reason codes. Empty (<code>{}</code>) when valid.</td></tr>
           <tr><td><code>info</code></td><td><code>{"receipt_score": 1, "checks": {"items_sum": true, "subtotal_discount": null, "paid_change": true}, "ms": 2034, "versi": "0.1.0"}</code></td><td>Arithmetic consistency score (0-1), per-check states, device read time, and version</td></tr>
-          <tr><td><code>card</code></td><td>JPEG Blob</td><td>Receipt photo read (a JPEG Blob in <code>&lt;receipt-capture&gt;</code>)</td></tr>
+          <tr><td><code>card</code></td><td>JPEG Blob</td><td>Receipt photo read (a JPEG Blob in <code>&lt;nota-capture&gt;</code>)</td></tr>
         </tbody>
       </table>
     </div>
@@ -163,7 +163,7 @@ cap.start();</code></pre>
 
     <h2 id="form">Form example</h2>
     <p>Only render the inputs you need. As long as each input <code>name</code> matches a field in the result, this snippet fills them and highlights any flagged fields from <code>perlu_dicek</code>.</p>
-    <pre><code>&lt;receipt-capture base="/receipt-kit/"&gt;&lt;/receipt-capture&gt;
+    <pre><code>&lt;nota-capture base="/nota-kit/"&gt;&lt;/nota-capture&gt;
 &lt;form id="bookkeeping"&gt;
   &lt;input name="merchant"&gt; &lt;input name="invoice"&gt; &lt;input name="total"&gt;
   &lt;button&gt;Save&lt;/button&gt;
@@ -171,7 +171,7 @@ cap.start();</code></pre>
 &lt;script&gt;
   let receipt = null;
   const form = document.getElementById("bookkeeping");
-  document.querySelector("receipt-capture").addEventListener("receipt-result", e =&gt; {
+  document.querySelector("nota-capture").addEventListener("nota-result", e =&gt; {
     receipt = e.detail;
     for (const [k, v] of Object.entries(receipt)) {
       if (form.elements[k]) form.elements[k].value = v ?? "";
@@ -197,7 +197,7 @@ cap.start();</code></pre>
   });
 });</code></pre>
     <p>On a Node.js server, treat submitted fields as untrusted user input. Re-run <code>computeL5</code> and <code>parseMoney</code> to verify arithmetic consistency before saving to your database.</p>
-    <pre><code>import { computeL5, parseMoney } from "receipt-kit/l5";
+    <pre><code>import { computeL5, parseMoney } from "nota-kit/l5";
 
 app.post("/transactions", (req, res) =&gt; {
   const { items = [], ...fields } = req.body;
@@ -210,18 +210,18 @@ app.post("/transactions", (req, res) =&gt; {
 });</code></pre>
 
     <h2 id="offline">Offline</h2>
-    <p>On first run, receipt-kit caches the models and runtime in the browser Cache API so receipt reading keeps working offline while the page is open. To allow full page reloads offline, register a service worker that caches your HTML, JS, and CSS (see <code>apps/demo/sw.js</code>).</p>
+    <p>On first run, nota-kit caches the models and runtime in the browser Cache API so receipt reading keeps working offline while the page is open. To allow full page reloads offline, register a service worker that caches your HTML, JS, and CSS (see <code>apps/demo/sw.js</code>).</p>
 
     <h2 id="privacy">Privacy</h2>
-    <p>Photos and receipt data never leave the device unless your own app sends them. Network requests from receipt-kit only fetch the models and WebAssembly runtime. Code and public models are released under Apache-2.0 and trained solely on synthetic data plus the public CORD v2 dataset (CC-BY-4.0).</p>
+    <p>Photos and receipt data never leave the device unless your own app sends them. Network requests from nota-kit only fetch the models and WebAssembly runtime. Code and public models are released under Apache-2.0 and trained solely on synthetic data plus the public CORD v2 dataset (CC-BY-4.0).</p>
 
     <h2 id="faq">FAQ</h2>
     <h3>How is this different from Tesseract.js?</h3>
-    <p>Tesseract.js outputs unparsed text without receipt structure. receipt-kit includes line detection, a receipt-trained WebAssembly OCR model, row and role grouping, and arithmetic checks with <code>perlu_dicek</code>.</p>
+    <p>Tesseract.js outputs unparsed text without receipt structure. nota-kit includes line detection, a receipt-trained WebAssembly OCR model, row and role grouping, and arithmetic checks with <code>perlu_dicek</code>.</p>
     <h3>Is it safe for receipt privacy?</h3>
     <p>Yes. Inference runs locally in the browser via ONNX Runtime Web with zero external API calls, so your app controls what data is persisted to your server.</p>
     <h3>Can I use it with React, Vue, Next.js, or Nuxt?</h3>
-    <p>Yes. The <code>&lt;receipt-capture&gt;</code> web component works in plain HTML, React, Vue, Svelte, Laravel Blade, and Angular, and <code>createReceiptReader</code> runs in Node.js and CLI.</p>
+    <p>Yes. The <code>&lt;nota-capture&gt;</code> web component works in plain HTML, React, Vue, Svelte, Laravel Blade, and Angular, and <code>createNotaReader</code> runs in Node.js and CLI.</p>
     <h3>How large is the offline download?</h3>
     <p>The int8 models and WebAssembly runtime total about 9.6 MB, fetched once and cached in the browser Cache API for offline reads.</p>
   </article>

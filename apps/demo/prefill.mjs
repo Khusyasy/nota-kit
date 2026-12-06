@@ -3,7 +3,7 @@
 // in the page's T object; the script still sets it again on load and on a language switch.
 // lang "id" is served at /, "en" at /en. Used by serve.mjs and scripts/build-demo.mjs.
 const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
-const SITE = "https://receipt-kit.khusyasy.my.id";
+const SITE = "https://nota-kit.khusyasy.my.id";
 
 export function prefill(html, lang = "id") {
   const a = html.indexOf("const T = {"), b = html.indexOf("\n  };", a);
@@ -13,7 +13,7 @@ export function prefill(html, lang = "id") {
   const jsonld = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "receipt-kit",
+    name: "nota-kit",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Web, Node.js",
     inLanguage: lang,
@@ -21,8 +21,8 @@ export function prefill(html, lang = "id") {
     description: L.seoDesc,
     softwareVersion: "0.1.0",
     license: "https://www.apache.org/licenses/LICENSE-2.0",
-    codeRepository: "https://github.com/Khusyasy/receipt-kit",
-    downloadUrl: "https://www.npmjs.com/package/receipt-kit",
+    codeRepository: "https://github.com/Khusyasy/nota-kit",
+    downloadUrl: "https://www.npmjs.com/package/nota-kit",
     programmingLanguage: ["JavaScript", "TypeScript", "WebAssembly"],
     offers: {"@type": "Offer", price: "0", priceCurrency: "IDR"},
     author: {"@type": "Person", name: "Muhammad Luthfi Khusyasy"},

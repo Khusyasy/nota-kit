@@ -1,6 +1,6 @@
 import type {RefObject, CSSProperties, ReactElement} from "react";
 
-export interface ReceiptCaptureState {
+export interface NotaCaptureState {
   status: "idle" | "starting" | "searching" | "adjust" | "hold" | "reading" | "done" | "error";
   hint?: string;
   quality?: Record<string, number>;
@@ -9,7 +9,7 @@ export interface ReceiptCaptureState {
   result?: Record<string, unknown>;
   error?: string;
 }
-export interface ReceiptCaptureProps {
+export interface NotaCaptureProps {
   base?: string;
   lang?: "id" | "en";
   sample?: string;
@@ -20,13 +20,13 @@ export interface ReceiptCaptureProps {
   className?: string;
   style?: CSSProperties;
   onResult?: (result: Record<string, unknown> & {card: Blob}) => void;
-  onStateChange?: (state: ReceiptCaptureState) => void;
+  onStateChange?: (state: NotaCaptureState) => void;
   onError?: (error: {error: string; detail?: unknown}) => void;
 }
-export function ReceiptCapture(props: ReceiptCaptureProps): ReactElement;
-export function useReceiptCapture(options?: {base?: string; config?: Record<string, unknown>}): {
+export function NotaCapture(props: NotaCaptureProps): ReactElement;
+export function useNotaCapture(options?: {base?: string; config?: Record<string, unknown>}): {
   videoRef: RefObject<HTMLVideoElement | null>;
-  state: ReceiptCaptureState;
+  state: NotaCaptureState;
   reader: unknown;
   shoot(): Promise<Record<string, unknown> | null>;
   retake(): void;

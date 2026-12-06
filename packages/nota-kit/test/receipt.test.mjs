@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {dirname, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import jpeg from "jpeg-js";
-import {computeL5, createReceiptReader, parseMoney} from "../src/index.js";
+import {computeL5, createNotaReader, parseMoney} from "../src/index.js";
 import {assembleFields, splitMergedBoxes} from "../src/l4.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -44,9 +44,9 @@ test("computeL5 returns boolean|null checks and per-field perlu_dicek", () => {
   assert.deepEqual(missing.perlu_dicek, {total: ["missing_total"]});
 });
 
-test("createReceiptReader extracts sample receipt cleanly and supports debug mode", {skip: !hasModels && "ONNX models not present"}, async () => {
+test("createNotaReader extracts sample receipt cleanly and supports debug mode", {skip: !hasModels && "ONNX models not present"}, async () => {
   const raw = jpeg.decode(readFileSync(resolve(root, "apps/demo/sample-receipt.jpg")), {useTArray: true});
-  const reader = await createReceiptReader();
+  const reader = await createNotaReader();
   try {
     const res = await reader.readImage({w: raw.width, h: raw.height, data: raw.data});
     assert.ok(res);
@@ -90,7 +90,7 @@ test("CLI --csv includes error column and records per-file JPEG errors", {skip: 
   try {
     let out = "";
     try {
-      out = execFileSync(process.execPath, [resolve(root, "packages/receipt-kit/bin/cli.js"), "read", bad, "--csv"], {encoding: "utf8"});
+      out = execFileSync(process.execPath, [resolve(root, "packages/nota-kit/bin/cli.js"), "read", bad, "--csv"], {encoding: "utf8"});
     } catch (e) {
       assert.equal(e.status, 1);
       out = e.stdout;
