@@ -3,6 +3,22 @@
  * Mirrors receipt-system/scripts/eval_l5.py.
  */
 
+const SHADOW_OCR_MAP = {O: "0", o: "0", I: "1", l: "1", S: "5", B: "8"};
+const SHADOW_ALLOWED_RE = /^[0-9.,OoIlSB]+$/;
+
+function parseMoneyClean(s) {
+  if (!s || !/\d/.test(s)) return null;
+  if (/[.,]\d{2}$/.test(s) && !/[.,]\d{3}$/.test(s)) {
+    const dec = s[s.length - 3];
+    const thou = dec === "." ? "," : ".";
+    s = s.split(thou).join("").replace(dec, ".");
+  } else {
+    s = s.replace(/[.,]/g, "");
+  }
+  const v = Number(s);
+  return Number.isFinite(v) ? v : null;
+}
+
 /**
  * Parse a printed Indonesian/English money string to a number (or null if unreadable).
  * @param {string|null|undefined} raw
@@ -13,16 +29,16 @@ export function parseMoney(raw) {
   let s = String(raw).trim();
   const neg = s.startsWith("-") || s.endsWith("-") || (s.startsWith("(") && s.endsWith(")"));
   s = s.replace(/^[()\-=\sRpIDRrp.]+|[()\-=\sRpIDRrp.]+$/g, "");
-  if (!s || !/\d/.test(s)) return null;
-  if (/[.,]\d{2}$/.test(s) && !/[.,]\d{3}$/.test(s)) {
-    const dec = s[s.length - 3];
-    const thou = dec === "." ? "," : ".";
-    s = s.split(thou).join("").replace(dec, ".");
-  } else {
-    s = s.replace(/[.,]/g, "");
+  let v = parseMoneyClean(s);
+  if (v === null && s && SHADOW_ALLOWED_RE.test(s)) {
+    const digits = (s.match(/\d/g) || []).length;
+    const confs = (s.match(/[OoIlSB]/g) || []).length;
+    const hasSep = s.includes(".") || s.includes(",");
+    if (digits >= 2 && confs >= 1 && (hasSep || (s.length >= 4 && confs <= 1))) {
+      v = parseMoneyClean(s.replace(/[OoIlSB]/g, (c) => SHADOW_OCR_MAP[c]));
+    }
   }
-  const v = Number(s);
-  if (!Number.isFinite(v)) return null;
+  if (v === null) return null;
   return neg ? -v : v;
 }
 
