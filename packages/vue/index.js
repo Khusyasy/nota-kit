@@ -25,9 +25,9 @@ export const ReceiptCapture = defineComponent({
       upload: props.upload ? undefined : "false",
       unstyled: props.unstyled ? "" : undefined,
       "min-receipt-score": props.minReceiptScore,
-      onReceiptResult: e => emit("result", e.detail),
-      onReceiptState: e => emit("state", e.detail),
-      onReceiptError: e => emit("error", e.detail),
+      "onReceipt-result": e => emit("result", e.detail),
+      "onReceipt-state": e => emit("state", e.detail),
+      "onReceipt-error": e => emit("error", e.detail),
     });
   },
 });
@@ -46,7 +46,11 @@ export function useReceiptCapture({base = "/receipt-kit/", config} = {}) {
     off = capture.subscribe(s => { state.value = s; });
     capture.start();
   });
-  onBeforeUnmount(() => { off?.(); capture?.stop(); });
+  onBeforeUnmount(() => {
+    off?.();
+    capture?.stop();
+    Promise.resolve(reader).then(r => r?.dispose?.()).catch(() => {});
+  });
   return {
     videoRef, state, reader,
     shoot: () => capture?.shoot(),

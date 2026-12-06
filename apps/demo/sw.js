@@ -2,10 +2,12 @@
 // (Cache API, "receipt-kit-*"). This worker adds the page, its scripts, styles and fonts.
 // Network first, so a deploy shows at once. Cache second, so offline still works.
 const CACHE = "receipt-kit-demo-v1";
-const BIG = /\.(onnx|wasm|csv)(\.gz|\.br)?$/;  // kept by receipt-kit's own cache, not copied again here
+const BIG = /(\.(onnx|wasm|csv)(\.gz|\.br)?$|\/(l4_meta|sizes)\.json$)/;  // owned by receipt-kit's engine cache
 
 self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
+self.addEventListener("activate", e => e.waitUntil(
+  caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("receipt-kit-demo-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
+));
 
 // The page sends the files it already loaded (they were fetched before this worker took over).
 self.addEventListener("message", e => {

@@ -20,7 +20,7 @@ export class ReceiptCapture extends ReceiptCapture_base {
         notice: any;
     };
     readerPromise: Promise<{
-        ort: typeof import("onnxruntime-web");
+        ort: any;
         detector: () => any;
         clearCache: () => Promise<boolean>;
         readImage(img: {
@@ -32,34 +32,25 @@ export class ReceiptCapture extends ReceiptCapture_base {
             skip?: ("l4" | "l5")[];
             onStep?: (step: string) => void;
         }): Promise<{
-            debug: {
-                lines: any[] | {
-                    text: any;
-                    row: any;
-                    conf: any;
-                    role: string;
-                    start: boolean;
-                }[];
-            };
-            merchant: any;
-            invoice: any;
-            datetime: string;
-            items: any[] | {
-                name: string;
-                qty: any;
-                unit_price: any;
-                discount: any;
-                price: any;
+            merchant: string | null;
+            invoice: string | null;
+            datetime: string | null;
+            items: {
+                name: string | null;
+                qty: string | null;
+                unit_price: string | null;
+                discount: string | null;
+                price: string | null;
             }[];
-            subtotal: any;
-            discount: any;
-            tax: any;
-            total: any;
-            paid: any;
-            change: any;
+            subtotal: string | null;
+            discount: string | null;
+            tax: string | null;
+            total: string | null;
+            paid: string | null;
+            change: string | null;
             perlu_dicek: Record<string, string[]>;
             info: {
-                receipt_score: number;
+                receipt_score: number | null;
                 checks: {
                     items_sum: boolean | null;
                     subtotal_discount: boolean | null;
@@ -72,8 +63,17 @@ export class ReceiptCapture extends ReceiptCapture_base {
                 w: number;
                 h: number;
                 data: Uint8Array | Uint8ClampedArray;
+            } | Blob;
+            debug?: {
+                lines: Array<{
+                    text: string;
+                    row: number;
+                    conf: number;
+                    role?: string;
+                    start?: boolean;
+                }>;
             };
-        }>;
+        } | null>;
         status(): Promise<{
             ready: boolean;
             bytes: number;
@@ -141,6 +141,7 @@ export class ReceiptCapture extends ReceiptCapture_base {
     };
     render(s: any): void;
     previewed: any;
+    _retryTimer: NodeJS.Timeout;
     shown: any;
     notice(r: any): string;
     draw(q: any, ok: any): void;

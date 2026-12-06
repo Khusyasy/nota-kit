@@ -18,13 +18,14 @@ function homography(src, dst) {
     let p = c;
     for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
     [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+    if (Math.abs(A[c][c]) < 1e-12) return [1, 0, 0, 0, 1, 0, 0, 0, 1];
     for (let r = 0; r < 8; r++) if (r !== c) {
       const f = A[r][c] / A[c][c];
       for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k];
       b[r] -= f * b[c];
     }
   }
-  return [...b.map((v, i) => v / A[i][i]), 1];
+  return [...b.map((v, i) => (Math.abs(A[i][i]) < 1e-12 ? 0 : v / A[i][i])), 1];
 }
 
 function resize(src, sw, sh, W, H) {
@@ -107,7 +108,9 @@ function grow(corners, d) {
 }
 
 export async function findLines(img, det, ort) {
-  const {w, h} = img, ratio = Math.min(w, h) < 736 ? 736 / Math.min(w, h) : 1;
+  const {w, h} = img;
+  let ratio = Math.min(w, h) < 736 ? 736 / Math.min(w, h) : 1;
+  if (Math.max(w * ratio, h * ratio) > 2048) ratio = 2048 / Math.max(w, h);
   const W = Math.max(Math.round(Math.floor(w * ratio) / 32) * 32, 32);
   const H = Math.max(Math.round(Math.floor(h * ratio) / 32) * 32, 32);
   const x = new Float32Array(3 * W * H);

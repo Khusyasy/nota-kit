@@ -5,7 +5,6 @@
  *   <receipt-capture base="/receipt-kit/" lang="id"></receipt-capture>
  *   el.addEventListener("receipt-result", e => save(e.detail))
  */
-import * as ort from "#ort";
 import {createReceiptReader} from "./engine.js";
 import {createCapture, MESSAGES} from "./capture.js";
 
@@ -119,7 +118,12 @@ export class ReceiptCapture extends (globalThis.HTMLElement ?? class {}) {
     };
   }
 
-  disconnectedCallback() { this.unsubscribe?.(); this.capture?.stop(); }
+  disconnectedCallback() {
+    clearTimeout(this._retryTimer);
+    this.unsubscribe?.();
+    this.capture?.stop();
+    this.readerPromise?.then(r => r?.dispose?.()).catch(() => {});
+  }
   attributeChangedCallback() { if (this.capture) this.render(this.capture.state); }
   get messages() { return MESSAGES[this.getAttribute("lang") === "en" ? "en" : "id"]; }
 
@@ -146,7 +150,10 @@ export class ReceiptCapture extends (globalThis.HTMLElement ?? class {}) {
     }
     if (s.status === "error") {
       this.dispatchEvent(new CustomEvent("receipt-error", {detail: {error: s.error, detail: s.detail}}));
-      if (s.error !== "noCamera") setTimeout(() => this.capture.state.status === "error" && this.capture.retake(), 2500);
+      if (s.error === "noDoc" || s.error === "noDocPhoto") {
+        clearTimeout(this._retryTimer);
+        this._retryTimer = setTimeout(() => this.capture?.state.status === "error" && this.capture.retake(), 2500);
+      }
     }
     if (s.status === "done" && s.result !== this.shown) this.show((this.shown = s.result));
     else if (s.status === "done") ui.notice.textContent = this.notice(s.result);

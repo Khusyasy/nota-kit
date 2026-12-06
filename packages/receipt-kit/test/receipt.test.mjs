@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync, mkdtempSync, writeFileSync, rmSync} from "node:fs";
+import {existsSync, readFileSync, mkdtempSync, writeFileSync, rmSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {tmpdir} from "node:os";
 import {dirname, resolve} from "node:path";
@@ -10,6 +10,7 @@ import {computeL5, createReceiptReader, parseMoney} from "../src/index.js";
 import {assembleFields, splitMergedBoxes} from "../src/l4.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const hasModels = existsSync(resolve(root, "packages/models/det.onnx"));
 
 test("parseMoney parses Indonesian, English, negative, and invalid strings", () => {
   assert.equal(parseMoney("126,500"), 126500);
@@ -43,7 +44,7 @@ test("computeL5 returns boolean|null checks and per-field perlu_dicek", () => {
   assert.deepEqual(missing.perlu_dicek, {total: ["missing_total"]});
 });
 
-test("createReceiptReader extracts sample receipt cleanly and supports debug mode", async () => {
+test("createReceiptReader extracts sample receipt cleanly and supports debug mode", {skip: !hasModels && "ONNX models not present"}, async () => {
   const raw = jpeg.decode(readFileSync(resolve(root, "apps/demo/sample-receipt.jpg")), {useTArray: true});
   const reader = await createReceiptReader();
   try {
@@ -82,12 +83,18 @@ test("assembleFields strips label words from invoice and datetime without raw fa
   assert.equal(f2.datetime, null);
 });
 
-test("CLI --csv includes error column and records per-file JPEG errors", () => {
+test("CLI --csv includes error column and records per-file JPEG errors", {skip: !hasModels && "ONNX models not present"}, () => {
   const dir = mkdtempSync(resolve(tmpdir(), "rcp-cli-"));
   const bad = resolve(dir, "bad.jpg");
   writeFileSync(bad, "not a jpeg");
   try {
-    const out = execFileSync(process.execPath, [resolve(root, "packages/receipt-kit/bin/cli.js"), "read", bad, "--csv"], {encoding: "utf8"});
+    let out = "";
+    try {
+      out = execFileSync(process.execPath, [resolve(root, "packages/receipt-kit/bin/cli.js"), "read", bad, "--csv"], {encoding: "utf8"});
+    } catch (e) {
+      assert.equal(e.status, 1);
+      out = e.stdout;
+    }
     const lines = out.trim().split(/\r?\n/);
     assert.equal(lines.length, 2);
     assert.ok(lines[0].endsWith(",error"));
@@ -117,4 +124,21 @@ test("splitMergedBoxes splits fused money/qty boxes with proportional bbox and r
     {text: "2 pcs", row: 9},
   ]);
   assert.equal(s3.length, 7);
+});
+
+test("parseMoney handles currency tokens and leading/trailing I without eating digits", () => {
+  assert.equal(parseMoney("I0,000"), 10000);
+  assert.equal(parseMoney("10,00I"), 10001);
+  assert.equal(parseMoney("IDR 50,000"), 50000);
+  assert.equal(parseMoney("D1234"), null);
+  assert.equal(parseMoney("R5000"), null);
+});
+
+test("assembleFields extracts tax and split datetime.date / datetime.time", () => {
+  const f = assembleFields(
+    [{text: "PB1 5,000"}, {text: "06-12-2026"}, {text: "15:00"}],
+    ["tax", "datetime.date", "datetime.time"]
+  );
+  assert.equal(f.tax, "5,000");
+  assert.equal(f.datetime, "06-12-2026 15:00");
 });

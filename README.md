@@ -21,7 +21,7 @@ Read Indonesian shop receipts **offline in the browser or Node** with JavaScript
 - **Plug and play, or headless.** A styled `<receipt-capture>` web component, React and Vue adapters, or the headless controller for your own UI.
 - **Free and open source.** Apache-2.0, commercial use included (see [License](#license)).
 
-Status **0.1.0 (pre-release, local)**. Public benchmark numbers are in [benchmark/README.md](benchmark/README.md).
+Status **0.1.0 (pre-release, local)**. Strong on totals, payment fields, and arithmetic flagging (`perlu_dicek`); line-item parsing on real receipt photos is still experimental (20.7% exact on CORD v2). Public benchmark numbers are in [benchmark/README.md](benchmark/README.md).
 
 ## Install
 
@@ -85,7 +85,7 @@ const result = await reader.readImage({
 });
 ```
 
-`readImage` and `readFrame` take a last argument `{ debug: true }` to add detected lines under `debug.lines`, and `{ skip: ["l4"] }` or `{ skip: ["l5"] }` to bypass structure tagging or arithmetic checks.
+`readImage` takes a last argument `{ debug: true }` to add detected lines under `debug.lines`, and `{ skip: ["l4"] }` or `{ skip: ["l5"] }` to bypass structure tagging or arithmetic checks.
 
 TypeScript types are included (`ReceiptResult`, `ReceiptItem`, `ReceiptCaptureState`).
 
@@ -94,7 +94,7 @@ Server rendering (Next.js, Nuxt) works because the component renders as an empty
 **Node and command line**
 
 ```bash
-npx receipt-kit read photos/*.jpg          # one JSON line per photo
+npx receipt-kit read photos/*.jpg          # one JSON line per JPEG photo
 npx receipt-kit read photos/*.jpg --csv > receipts.csv
 ```
 
@@ -133,8 +133,9 @@ Unreadable fields are `null`. Monetary values keep their printed formatting, and
 |---|---|
 | `missing_total` | No total value was extracted. |
 | `arithmetic_items_sum` | Sum of item prices disagrees with subtotal or total. |
-| `arithmetic_subtotal_discount` | Subtotal minus discount plus tax disagrees with total. |
+| `arithmetic_subtotal_discount` | Subtotal minus discount disagrees with total. |
 | `arithmetic_paid_change` | Paid minus total disagrees with change. |
+| `low_receipt_score` | Share of passing arithmetic checks is below `minReceiptScore`. |
 
 `info.checks` stores `true`, `false`, or `null` (when an optional field such as `discount` or `paid`/`change` is absent). `info.receipt_score` (0 to 1) is the share of applicable checks that pass. Below `min-receipt-score` (default 0.5), `<receipt-capture>` asks for a retake.
 

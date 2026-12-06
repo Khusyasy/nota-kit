@@ -108,3 +108,20 @@ export namespace MESSAGES {
         export { retake_1 as retake };
     }
 }
+export type ReceiptCaptureState = {
+    status: "idle" | "starting" | "searching" | "adjust" | "hold" | "reading" | "done" | "error";
+    hint?: string;
+    step?: string;
+    corners?: Array<[number, number]> | null;
+    download?: {
+        loaded: number;
+        total: number;
+    };
+    offline?: {
+        ready: boolean;
+        bytes: number;
+    };
+    result?: import("./engine.js").ReceiptResult;
+    error?: string;
+    detail?: unknown;
+};

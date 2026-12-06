@@ -34,15 +34,13 @@ if (cmd === "assets") {
   sizes["l4_meta.json"] = statSync(join(out, "l4_meta.json")).size;
   writeFileSync(join(out, "brotli-dec.wasm.gz"), zlib.gzipSync(readFileSync(brotliWasm), {level: 9}));
   sizes["brotli-dec.wasm.gz"] = statSync(join(out, "brotli-dec.wasm.gz")).size;
-  for (const f of readdirSync(ortDist)) {
-    if (f.endsWith(".wasm") || f.endsWith(".mjs")) {
-      copyFileSync(join(ortDist, f), join(out, "ort", f));
-    }
-  }
-  const jsepWasm = join(out, "ort", "ort-wasm-simd-threaded.jsep.wasm");
-  if (existsSync(jsepWasm)) {
-    writeFileSync(`${jsepWasm}.br`, packBr(readFileSync(jsepWasm)));
-    sizes["ort/ort-wasm-simd-threaded.jsep.wasm.br"] = statSync(`${jsepWasm}.br`).size;
+  const jsepMjs = join(ortDist, "ort-wasm-simd-threaded.jsep.mjs");
+  if (existsSync(jsepMjs)) copyFileSync(jsepMjs, join(out, "ort", "ort-wasm-simd-threaded.jsep.mjs"));
+  const jsepWasmSrc = join(ortDist, "ort-wasm-simd-threaded.jsep.wasm");
+  if (existsSync(jsepWasmSrc)) {
+    const destBr = join(out, "ort", "ort-wasm-simd-threaded.jsep.wasm.br");
+    writeFileSync(destBr, packBr(readFileSync(jsepWasmSrc)));
+    sizes["ort/ort-wasm-simd-threaded.jsep.wasm.br"] = statSync(destBr).size;
   }
   writeFileSync(join(out, "sizes.json"), JSON.stringify(sizes));
   console.log(`Copied receipt-kit models & ORT WASM assets to ${out}`);
@@ -50,8 +48,10 @@ if (cmd === "assets") {
   let modelsDir;
   const inputs = [];
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === "--models") modelsDir = args[++i];
-    else if (!args[i].startsWith("--")) inputs.push(args[i]);
+    if (args[i] === "--models") {
+      if (i + 1 >= args.length || args[i + 1].startsWith("--")) usage();
+      modelsDir = args[++i];
+    } else if (!args[i].startsWith("--")) inputs.push(args[i]);
   }
   if (!inputs.length) usage();
   const JPEG = /\.jpe?g$/i;
@@ -76,12 +76,14 @@ if (cmd === "assets") {
   const cols = ["file", "merchant", "invoice", "datetime", "subtotal", "discount", "tax", "total", "paid", "change", "perlu_dicek", "receipt_score", "error"];
   const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   if (csv) console.log(cols.join(","));
+  let okCount = 0;
   for (const file of files) {
     let out;
     try {
       const raw = jpeg.decode(readFileSync(file), {useTArray: true});
       const r = await reader.readImage({w: raw.width, h: raw.height, data: raw.data});
       out = r ? {file, ...r, receipt_score: r.info.receipt_score, card: undefined} : {file, error: "no receipt found"};
+      if (r) okCount++;
     } catch (e) {
       out = {file, error: e.message.includes("SOI") ? "only JPEG photos are supported" : e.message};
     }
@@ -94,6 +96,7 @@ if (cmd === "assets") {
     }
   }
   await reader.dispose();
+  if (okCount === 0) process.exit(1);
 } else {
   usage();
 }

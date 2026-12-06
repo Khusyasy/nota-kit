@@ -5,6 +5,19 @@
  * or defaults to full-frame / center-ROI stability for receipts and general documents.
  */
 
+/**
+ * @typedef {object} ReceiptCaptureState
+ * @property {"idle"|"starting"|"searching"|"adjust"|"hold"|"reading"|"done"|"error"} status
+ * @property {string} [hint]
+ * @property {string} [step]
+ * @property {Array<[number, number]>|null} [corners]
+ * @property {{loaded: number, total: number}} [download]
+ * @property {{ready: boolean, bytes: number}} [offline]
+ * @property {import("./engine.js").ReceiptResult} [result]
+ * @property {string} [error]
+ * @property {unknown} [detail]
+ */
+
 export const DEFAULTS = {
   minConf: 0.3,        // heatmap peak needed for each corner (DocAligner)
   margin: 0.015,       // corners must be inside the frame (fraction of width/height)
@@ -261,12 +274,16 @@ export function createCapture({video, reader, config = {}}) {
   });
 
   const readBitmap = async bmp => {
-    const f = Math.min(1, 3000 / Math.max(bmp.width, bmp.height));
-    const w = Math.round(bmp.width * f), h = Math.round(bmp.height * f);
-    const cx = makeCanvas(w, h).getContext("2d");
-    cx.drawImage(bmp, 0, 0, w, h);
-    const img = {w, h, data: cx.getImageData(0, 0, w, h).data};
-    return finish((eng, onStep) => eng.readImage(img, {onStep}), img, "noDocPhoto");
+    try {
+      const f = Math.min(1, 3000 / Math.max(bmp.width, bmp.height));
+      const w = Math.round(bmp.width * f), h = Math.round(bmp.height * f);
+      const cx = makeCanvas(w, h).getContext("2d");
+      cx.drawImage(bmp, 0, 0, w, h);
+      const img = {w, h, data: cx.getImageData(0, 0, w, h).data};
+      return finish((eng, onStep) => eng.readImage(img, {onStep}), img, "noDocPhoto");
+    } finally {
+      bmp.close?.();
+    }
   };
 
   const readFile = once(async fileOrBlob => {
@@ -277,9 +294,15 @@ export function createCapture({video, reader, config = {}}) {
   });
 
   const readUrl = once(async url => {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`Failed to fetch ${url}`);
-    return readBitmap(await createImageBitmap(await res.blob()));
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Failed to fetch ${url}`);
+      const bmp = await createImageBitmap(await res.blob(), {imageOrientation: "from-image"});
+      return readBitmap(bmp);
+    } catch (e) {
+      set({status: "error", error: "failed", detail: e});
+      return null;
+    }
   });
 
   async function openCamera() {
@@ -319,7 +342,6 @@ export function createCapture({video, reader, config = {}}) {
     subscribe(fn) { listeners.add(fn); fn(state); return () => listeners.delete(fn); },
     async start() {
       set({status: "starting", hint: "loading"});
-      Promise.resolve(reader).then(() => set({offline: {ready: true, bytes: 6_700_000}}), () => {});
       document.addEventListener("visibilitychange", onVisibility);
       try {
         await openCamera();

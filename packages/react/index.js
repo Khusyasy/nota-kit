@@ -1,3 +1,4 @@
+"use client";
 // React adapter for receipt-kit.
 //   <ReceiptCapture base="/receipt-kit/" onResult={r => save(r)} />
 //   const {videoRef, state, shoot, retake, readFile} = useReceiptCapture()
@@ -35,6 +36,9 @@ export function useReceiptCapture({base = "/receipt-kit/", config} = {}) {
     return createReceiptReader({modelsDir: clean, wasmPaths: `${clean}/ort/`});
   }, [base]);
   const capture = useRef(null), configKey = JSON.stringify(config ?? {});
+  useEffect(() => {
+    return () => { Promise.resolve(reader).then(r => r?.dispose?.()).catch(() => {}); };
+  }, [reader]);
   useEffect(() => {
     const c = createCapture({video: videoRef.current, reader, config});
     capture.current = c;

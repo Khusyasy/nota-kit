@@ -5,7 +5,6 @@ import {computeL5} from "./l5.js";
 
 export const VERSION = "0.1.0";
 const CACHE = `receipt-kit-${VERSION}`;
-const MODEL_FILES = ["det.onnx", "rec.onnx", "l4.onnx", "l4_meta.json"];
 const FILES = {
   det: "det.onnx.br",
   rec: "rec.onnx.br",
@@ -43,15 +42,22 @@ async function loadAsset(base, name, sizes, onBytes = () => {}, unbrotli = null)
     onBytes(b.byteLength, b.byteLength);
     return unpack(b);
   }
+  let usedUrl = url;
   let res = await fetch(url);
-  if (!res.ok && name !== plain(name)) res = await fetch(assetUrl(base, plain(name)));
+  if (!res.ok && name !== plain(name)) {
+    usedUrl = assetUrl(base, plain(name));
+    res = await fetch(usedUrl);
+  }
   if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+  const finishLoad = usedUrl.endsWith(".br") || usedUrl.endsWith(".gz")
+    ? unpack
+    : (b => new Uint8Array(b));
   const known = sizes?.[name];
   if (!res.body) {
     const b = await res.arrayBuffer();
     onBytes(b.byteLength, b.byteLength);
-    await cache?.put(url, new Response(b)).catch(() => {});
-    return unpack(b);
+    await cache?.put(usedUrl, new Response(b)).catch(() => {});
+    return finishLoad(b);
   }
   const parts = [], rd = res.body.getReader();
   for (let got = 0; ;) {
@@ -62,8 +68,8 @@ async function loadAsset(base, name, sizes, onBytes = () => {}, unbrotli = null)
     onBytes(got, known || got);
   }
   const blob = new Blob(parts);
-  await cache?.put(url, new Response(blob)).catch(() => {});
-  return unpack(await blob.arrayBuffer());
+  await cache?.put(usedUrl, new Response(blob)).catch(() => {});
+  return finishLoad(await blob.arrayBuffer());
 }
 
 /**
@@ -122,10 +128,12 @@ export async function createReceiptReader(options = {}) {
     const wasmBin = await loadAsset(modelsDir, FILES.wasm, sizes, tick("wasm"), unbrotli).catch(() => null);
     if (wasmBin) {
       ort.env.wasm.wasmBinary = wasmBin.buffer;
-      ort.env.wasm.wasmPaths = {
-        mjs: assetUrl(modelsDir, "ort/ort-wasm-simd-threaded.jsep.mjs"),
-        wasm: assetUrl(modelsDir, "ort/ort-wasm-simd-threaded.jsep.wasm"),
-      };
+      if (!options.wasmPaths) {
+        ort.env.wasm.wasmPaths = {
+          mjs: assetUrl(modelsDir, "ort/ort-wasm-simd-threaded.jsep.mjs"),
+          wasm: assetUrl(modelsDir, "ort/ort-wasm-simd-threaded.jsep.wasm"),
+        };
+      }
     }
   }
 
@@ -150,7 +158,34 @@ export async function createReceiptReader(options = {}) {
     .then(buf => ort.InferenceSession.create(buf, {executionProviders: ["wasm"]}))
     .catch(e => { cornersPromise = undefined; throw e; });
 
+  /**
+   * @typedef {object} ReceiptItem
+   * @property {string|null} name
+   * @property {string|null} qty
+   * @property {string|null} unit_price
+   * @property {string|null} discount
+   * @property {string|null} price
+   */
+  /**
+   * @typedef {object} ReceiptResult
+   * @property {string|null} merchant
+   * @property {string|null} invoice
+   * @property {string|null} datetime
+   * @property {ReceiptItem[]} items
+   * @property {string|null} subtotal
+   * @property {string|null} discount
+   * @property {string|null} tax
+   * @property {string|null} total
+   * @property {string|null} paid
+   * @property {string|null} change
+   * @property {Record<string, string[]>} perlu_dicek
+   * @property {{receipt_score: number|null, checks: {items_sum: boolean|null, subtotal_discount: boolean|null, paid_change: boolean|null}, ms: number, versi: string}} info
+   * @property {{w: number, h: number, data: Uint8Array|Uint8ClampedArray}|Blob} card
+   * @property {{lines: Array<{text: string, row: number, conf: number, role?: string, start?: boolean}>}} [debug]
+   */
+
   return {
+    /** @type {any} */
     ort,
     detector,
     clearCache: () => globalThis.caches?.delete(CACHE),
@@ -158,6 +193,7 @@ export async function createReceiptReader(options = {}) {
      * Read a receipt image ({w, h, data} RGBA Uint8Array/Uint8ClampedArray).
      * @param {{w: number, h: number, data: Uint8Array|Uint8ClampedArray}} img
      * @param {{debug?: boolean, skip?: ("l4"|"l5")[], onStep?: (step: string) => void}} [opts]
+     * @returns {Promise<ReceiptResult|null>}
      */
     async readImage(img, opts = {}) {
       const t0 = performance.now();
@@ -198,7 +234,7 @@ export async function createReceiptReader(options = {}) {
       if (isNode || !globalThis.caches) return {ready: isNode, bytes: 0};
       const cache = await caches.open(CACHE).catch(() => null);
       if (!cache) return {ready: false, bytes: 0};
-      const tracked = [FILES.det, FILES.rec, FILES.l4, FILES.corners, FILES.meta, FILES.wasm];
+      const tracked = [FILES.det, FILES.rec, FILES.l4, FILES.meta, FILES.wasm];
       let n = 0, totalBytes = 0;
       for (const f of tracked) {
         const hit = await cache.match(assetUrl(modelsDir, f));

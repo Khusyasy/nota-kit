@@ -2,7 +2,7 @@ import {execFileSync} from "node:child_process";
 import {readdirSync, statSync} from "node:fs";
 import {join} from "node:path";
 
-const roots = ["packages/receipt-kit/src", "packages/receipt-kit/bin", "apps/demo"];
+const roots = ["packages/receipt-kit/src", "packages/receipt-kit/bin", "packages/react", "packages/vue", "packages/models", "apps/demo"];
 let count = 0;
 
 function walk(dir) {

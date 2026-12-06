@@ -218,8 +218,9 @@
           <tbody class="tabular-nums">
           <tr class="border-t border-line"><th scope="row" class="py-3 pr-4 text-left font-medium" data-t="tE0"></th><td class="py-3 pr-4 text-ink" data-pct="88.0"></td><td class="py-3 pr-4 text-muted" data-pct="79.4"></td><td class="py-3 text-muted" data-pct="50.8"></td></tr>
           <tr class="border-t border-line"><th scope="row" class="py-3 pr-4 text-left font-medium" data-t="tNom"></th><td class="py-3 pr-4 text-ink" data-pct="89.3"></td><td class="py-3 pr-4 text-muted" data-pct="76.6"></td><td class="py-3 text-muted" data-pct="43.6"></td></tr>
-          <tr class="border-t border-line"><th scope="row" class="py-3 pr-4 text-left font-medium" data-t="tTot"></th><td class="py-3 pr-4 text-ink" data-pct="63.2"></td><td class="py-3 pr-4 text-muted" data-pct="52.6"></td><td class="py-3 text-muted" data-pct="34.7"></td></tr>
-          <tr class="border-t border-line"><th scope="row" class="py-3 pr-4 text-left font-medium" data-t="tSize"></th><td class="py-3 pr-4 text-ink" data-mb="6.7"></td><td class="py-3 pr-4 text-muted" data-mb="15.0"></td><td class="py-3 text-muted" data-mb="15.0"></td></tr>
+          <tr class="border-t border-line"><th scope="row" class="py-3 pr-4 text-left font-medium" data-t="tTot"></th><td class="py-3 pr-4 text-ink" data-pct="69.5"></td><td class="py-3 pr-4 text-muted" data-pct="52.6"></td><td class="py-3 text-muted" data-pct="34.7"></td></tr>
+          <tr class="border-t border-line"><th scope="row" class="py-3 pr-4 text-left font-medium" data-t="tItm"></th><td class="py-3 pr-4 text-ink" data-pct="20.7"></td><td class="py-3 pr-4 text-muted" data-pct="13.0"></td><td class="py-3 text-muted" data-pct="0.0"></td></tr>
+          <tr class="border-t border-line"><th scope="row" class="py-3 pr-4 text-left font-medium" data-t="tSize"></th><td class="py-3 pr-4 text-ink" data-mb="9.6"></td><td class="py-3 pr-4 text-muted" data-mb="15.0"></td><td class="py-3 text-muted" data-mb="15.0"></td></tr>
           </tbody>
         </table>
       </div>
@@ -249,7 +250,7 @@
       seoDesc: "Library JavaScript OCR struk belanja offline di browser dan Node. Baca toko, invoice, item barang, harga, total dan cek aritmatika jadi JSON. Tanpa API, tanpa upload, Apache-2.0.",
       h1: "OCR struk offline di browser.", sub: "Baca struk belanja langsung di HP user dengan JavaScript dan WebAssembly. Tanpa upload, tanpa API berbayar, tetap jalan tanpa internet.",
       nDemo: "Demo", nPasang: "Install", nAkurasi: "Akurasi", nLisensi: "Lisensi", nDocs: "Docs", navLabel: "Bagian",
-      t1: mb => mb ? `Download model, ${mb} MB` : "Download model, 6,7 MB", t2: "Nyalakan mode pesawat", t3: "Foto atau pilih struk",
+      t1: mb => mb ? `Download model, ${mb} MB` : "Download model, 9,6 MB", t2: "Nyalakan mode pesawat", t3: "Foto atau pilih struk",
       saved: "Tersimpan di device", loading: "Memuat model...", offline: "Offline",
       read: (s, n) => `Selesai dalam ${s} detik, ${n} request network`, waiting: "Belum ada",
       dropHint: "Tarik foto struk ke sini, atau coba pakai struk contoh.", btnPick: "Pilih foto", btnSample: "Struk contoh",
@@ -264,19 +265,19 @@
       cNote: "Dicek 27 November 2026. Sumber:",
       vH: "Akurasi", v1: "Cek aritmatika ikut memeriksa isi struk", v1d: "Jumlah harga barang dibandingkan dengan subtotal dan total, serta bayar dikurangi kembalian. Kalau ada selisih atau total tidak terbaca, hasilnya ditandai perlu dicek.",
       v3: "Coba dengan struk Anda", v3d: "Fotonya tidak dikirim ke mana pun.",
-      vNum: "Data uji: 100 foto struk nyata CORD v2 test (CC-BY-4.0) di perangkat yang sama (~1,6 detik/foto di browser). Di 100 struk sintetik, akurasi kata & angka 99,8% dan total 100,0%.", vBench: "Data dan script benchmark di GitHub",
+      vNum: "Data uji: 100 foto struk nyata CORD v2 test (CC-BY-4.0) di perangkat yang sama (~2,3 detik/foto di browser). Di 100 struk sintetik, akurasi kata & angka 99,8% dan total 100,0%.", vBench: "Data dan script benchmark di GitHub",
       lisensi: "Gratis untuk dipakai siapa saja, termasuk komersial. Lisensi:",
       analitik: "Halaman ini tanpa analytics.", privasi: "Privasi", copy: "Copy", copied: "Copied",
       other: "EN", otherLabel: "Read in English", decimal: ",",
       hH: "Result", hIntro: "Result dikirim sekali sebagai JSON. Form di bawah contoh app: isi field pembukuan, tandai kalau perlu dicek.", hForm: "Contoh form pembukuan", hJson: "dari struk Anda", hSample: "data contoh", hDocs: "Docs lengkap: install, isi result, dan contoh kode",
       fMerchant: "Toko", fInvoice: "Invoice", fDatetime: "Waktu", fSubtotal: "Subtotal", fTotal: "Total", colItem: "Barang", colPrice: "Jumlah", fSimpan: "Simpan", fSent: "Ini contoh, tidak ada data yang dikirim.",
-      tE0: "Seluruh teks struk", tNom: "Nominal & harga", tTot: "Total belanja benar", tSize: "Ukuran aset",
+      tE0: "Seluruh teks struk", tNom: "Nominal & harga", tTot: "Total belanja benar", tItm: "Item baris cocok", tSize: "Ukuran aset",
       scoreOk: s => `Valid, skor ${s}%`, scoreWarn: (s, reasons) => reasons?.length ? `Perlu dicek, skor ${s}% (${reasons.join(", ")})` : `Perlu dicek, skor ${s}%`},
     en: {seoTitle: "receipt-kit - Offline Indonesian receipt OCR in the browser (JavaScript)",
       seoDesc: "Open-source JavaScript library for offline Indonesian receipt OCR in the browser and Node. Extract store, invoice, line items, totals and arithmetic checks as JSON with no API or upload.",
       h1: "Offline receipt OCR in the browser.", sub: "Read shop receipts on the user's phone with JavaScript and WebAssembly. No upload, no paid API, works offline.",
       nDemo: "Demo", nPasang: "Install", nAkurasi: "Accuracy", nLisensi: "License", nDocs: "Docs", navLabel: "Sections",
-      t1: mb => mb ? `Download the model, ${mb} MB` : "Download the model, 6.7 MB", t2: "Turn on airplane mode", t3: "Scan or pick a receipt",
+      t1: mb => mb ? `Download the model, ${mb} MB` : "Download the model, 9.6 MB", t2: "Turn on airplane mode", t3: "Scan or pick a receipt",
       saved: "Saved on this device", loading: "Loading models...", offline: "Offline",
       read: (s, n) => `Done in ${s} s, ${n} network requests`, waiting: "Not yet",
       dropHint: "Drop a receipt photo here, or try the sample receipt.", btnPick: "Choose photo", btnSample: "Sample receipt",
@@ -291,13 +292,13 @@
       cNote: "Checked on 27 November 2026. Sources:",
       vH: "Accuracy", v1: "Arithmetic checks verify the receipt", v1d: "Item sum is checked against subtotal and total, and paid minus change against total. Mismatches or missing totals trigger perlu_dicek.",
       v3: "Try it with your own receipt", v3d: "The photo goes nowhere.",
-      vNum: "Test data: 100 real receipt photos from CORD v2 test (CC-BY-4.0) on the same machine (~1.6 s/img in browser). On 100 synthetic receipts, token accuracy is 99.8% and total is 100.0%.", vBench: "Benchmark data and scripts on GitHub",
+      vNum: "Test data: 100 real receipt photos from CORD v2 test (CC-BY-4.0) on the same machine (~2.3 s/img in browser). On 100 synthetic receipts, token accuracy is 99.8% and total is 100.0%.", vBench: "Benchmark data and scripts on GitHub",
       lisensi: "Free for anyone, commercial use included. License:",
       analitik: "This page has no analytics.", privasi: "Privacy", copy: "Copy", copied: "Copied",
       other: "ID", otherLabel: "Baca dalam bahasa Indonesia", decimal: ".",
       hH: "The result", hIntro: "The result comes once, as JSON. The form below is an example bookkeeping app.", hForm: "Example bookkeeping form", hJson: "from your receipt", hSample: "sample data", hDocs: "Full docs: install, result schema, and code examples",
       fMerchant: "Store", fInvoice: "Invoice", fDatetime: "Date/time", fSubtotal: "Subtotal", fTotal: "Total", colItem: "Item", colPrice: "Amount", fSimpan: "Save", fSent: "Example only. Nothing was sent.",
-      tE0: "All receipt text", tNom: "Prices & amounts", tTot: "Grand total exact", tSize: "Asset size",
+      tE0: "All receipt text", tNom: "Prices & amounts", tTot: "Grand total exact", tItm: "Line items exact", tSize: "Asset size",
       scoreOk: s => `Valid, score ${s}%`, scoreWarn: (s, reasons) => reasons?.length ? `Needs review, score ${s}% (${reasons.join(", ")})` : `Needs review, score ${s}%`},
   };
 
@@ -365,9 +366,29 @@
     whyEl.textContent = hasFlag ? t().scoreWarn(sc, reasons) : t().scoreOk(sc);
     whyEl.className = hasFlag ? "font-mono text-xs text-warn" : "font-mono text-xs text-ok";
     for (const el of form.elements) if (el.name) el.classList.toggle("border-warn", Boolean(flags[el.name]?.length));
-    $("items-body").innerHTML = (r.items || []).map(it =>
-      `<tr><td class="px-3 py-2 text-ink">${it.name || "-"}</td><td class="px-3 py-2 text-muted">${it.qty || "-"}</td><td class="px-3 py-2 text-right text-ink">${it.price || "-"}</td></tr>`
-    ).join("") || `<tr><td colspan="3" class="px-3 py-3 text-center font-sans text-muted">-</td></tr>`;
+    const tbody = $("items-body");
+    tbody.replaceChildren();
+    const itemsList = r.items || [];
+    if (itemsList.length) {
+      for (const it of itemsList) {
+        const tr = document.createElement("tr");
+        for (const [val, cls] of [[it.name || "-", "px-3 py-2 text-ink"], [it.qty || "-", "px-3 py-2 text-muted"], [it.price || "-", "px-3 py-2 text-right text-ink"]]) {
+          const td = document.createElement("td");
+          td.className = cls;
+          td.textContent = String(val);
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+    } else {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 3;
+      td.className = "px-3 py-3 text-center font-sans text-muted";
+      td.textContent = "-";
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
   }
   fill(SAMPLE);
   form.addEventListener("submit", e => { e.preventDefault(); $("contoh-note").textContent = t().fSent; });

@@ -1,3 +1,6 @@
+export type ReceiptResult = import("./engine.js").ReceiptResult;
+export type ReceiptItem = import("./engine.js").ReceiptItem;
+export type ReceiptCaptureState = import("./capture.js").ReceiptCaptureState;
 export { createReceiptReader, VERSION } from "./engine.js";
 export { createCapture, DEFAULTS, MESSAGES } from "./capture.js";
 export { readReceiptLines, deskewQuads, groupRows } from "./reader.js";

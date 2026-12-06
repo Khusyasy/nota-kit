@@ -4,7 +4,7 @@ For developers and compliance teams evaluating receipt-kit. This describes what 
 
 ## What leaves the device
 
-**Nothing about the receipt.** The photo, detected lines, items, totals, and metadata are processed in the browser (or in your own Node process) and are only handed to your code through the `receipt-result` event or the return value of `readImage` / `readFrame`. What you do with them next is up to you.
+**Nothing about the receipt.** The photo, detected lines, items, totals, and metadata are processed in the browser (or in your own Node process) and are only handed to your code through the `receipt-result` event or the return value of `readImage`. What you do with them next is up to you.
 
 The only network requests receipt-kit makes are **downloads of its own files** from the `base` URL you configure (models and runtime), and only until they are stored on the device. There is no telemetry, no analytics, and no third-party calls. You can verify this in the browser's Network panel, or by reading a receipt in airplane mode.
 

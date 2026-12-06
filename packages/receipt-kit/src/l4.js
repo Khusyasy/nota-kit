@@ -251,6 +251,7 @@ function extractDatetime(dtLines) {
     }
   }
   if (bestPair) return `${bestPair[0]} ${bestPair[1]}`;
+  if (firstD !== null && firstT !== null) return `${firstD} ${firstT}`;
   if (firstD !== null) return firstD;
   if (firstT !== null) return firstT;
   return null;
@@ -276,10 +277,10 @@ export function assembleFields(L, roles, locked = {}) {
     ["change", "change.value"],
     ["subtotal", "subtotal.value"],
     ["discount", "discount.value"],
-    ["tax", "tax.value"],
+    ["tax", "tax"],
   ]) {
     if (k in locked) { out[k] = locked[k]; continue; }
-    const vs = pick(r).map((l) => shadowNumtok(l.text)).filter(Boolean);
+    const vs = (k === "tax" ? [...pick("tax"), ...pick("tax.value")] : pick(r)).map((l) => shadowNumtok(l.text)).filter(Boolean);
     out[k] = vs.length ? vs[0] : null;
   }
   const m = pick("merchant");
@@ -289,7 +290,7 @@ export function assembleFields(L, roles, locked = {}) {
   } else {
     out.merchant = null;
   }
-  out.datetime = extractDatetime(pick("datetime"));
+  out.datetime = extractDatetime([...pick("datetime"), ...pick("datetime.date"), ...pick("datetime.time")]);
   const inv = pick("invoice");
   const cand = [];
   for (const l of inv) {

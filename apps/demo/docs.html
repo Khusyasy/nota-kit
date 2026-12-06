@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="receipt-kit membaca struk belanja offline di browser dan memberi hasil JSON">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apa bedanya receipt-kit dengan Tesseract.js untuk OCR struk?","acceptedAnswer":{"@type":"Answer","text":"Tesseract.js hanya mengembalikan teks mentah sehingga Anda harus menulis sendiri pengelompokan baris, pemisahan nama item, qty, harga satuan, total, dan cek aritmatika. receipt-kit menyatukan deteksi baris, model baca struk khusus di WebAssembly, pengelompokan baris dan peran item, serta validasi aritmatika dengan penanda perlu_dicek."}},{"@type":"Question","name":"Apakah foto struk dikirim ke server pihak ketiga?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Seluruh inferensi berjalan lokal di perangkat user memakai ONNX Runtime Web tanpa API eksternal. Aplikasi Anda memilih sendiri field apa saja yang dikirim ke server."}},{"@type":"Question","name":"Apakah receipt-kit bisa dipakai di React, Vue, Next.js, atau Node.js?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Web component receipt-capture berjalan di HTML biasa, React, Vue, Svelte, Laravel Blade, atau Angular. Untuk headless atau backend tersedia createCapture, createReceiptReader, dan CLI receipt-kit."}},{"@type":"Question","name":"Berapa ukuran unduhan agar bisa jalan offline?","acceptedAnswer":{"@type":"Answer","text":"Total aset model int8 dan runtime sekitar 6,7 MB, diunduh sekali lalu disimpan di Cache API browser. Setelah tersimpan, pembacaan struk tetap berjalan tanpa koneksi internet."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apa bedanya receipt-kit dengan Tesseract.js untuk OCR struk?","acceptedAnswer":{"@type":"Answer","text":"Tesseract.js hanya mengembalikan teks mentah sehingga Anda harus menulis sendiri pengelompokan baris, pemisahan nama item, qty, harga satuan, total, dan cek aritmatika. receipt-kit menyatukan deteksi baris, model baca struk khusus di WebAssembly, pengelompokan baris dan peran item, serta validasi aritmatika dengan penanda perlu_dicek."}},{"@type":"Question","name":"Apakah foto struk dikirim ke server pihak ketiga?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Seluruh inferensi berjalan lokal di perangkat user memakai ONNX Runtime Web tanpa API eksternal. Aplikasi Anda memilih sendiri field apa saja yang dikirim ke server."}},{"@type":"Question","name":"Apakah receipt-kit bisa dipakai di React, Vue, Next.js, atau Node.js?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Web component receipt-capture berjalan di HTML biasa, React, Vue, Svelte, Laravel Blade, atau Angular. Untuk headless atau backend tersedia createCapture, createReceiptReader, dan CLI receipt-kit."}},{"@type":"Question","name":"Berapa ukuran unduhan agar bisa jalan offline?","acceptedAnswer":{"@type":"Answer","text":"Total aset model int8 dan runtime sekitar 9,6 MB, diunduh sekali lalu disimpan di Cache API browser. Setelah tersimpan, pembacaan struk tetap berjalan tanpa koneksi internet."}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3.5%205.25V1.75H7M17%201.75h3.5v3.5M20.5%2018.75v3.5H17M7%2022.25H3.5v-3.5%22%20fill%3D%22none%22%20stroke%3D%22%23579be8%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22square%22%2F%3E%3Cg%20fill%3D%22%23579be8%22%3E%3Crect%20x%3D%226%22%20y%3D%225.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2215.5%22%20width%3D%228%22%20height%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,7 +60,7 @@
     <ol>
       <li>Install package-nya:
         <pre><code>npm install receipt-kit</code></pre></li>
-      <li>Copy tiga model int8 (<code>det.onnx</code>, <code>rec.onnx</code>, <code>l4.onnx</code>), metadata label (<code>l4_meta.json</code>), dan runtime WebAssembly (sekitar 6,7 MB total) ke folder public app Anda:
+      <li>Copy tiga model int8 (<code>det.onnx</code>, <code>rec.onnx</code>, <code>l4.onnx</code>), metadata label (<code>l4_meta.json</code>), dan runtime WebAssembly (sekitar 9,6 MB total) ke folder public app Anda:
         <pre><code>npx receipt-kit assets public/receipt-kit</code></pre>
         Jalankan ulang setiap update receipt-kit. Path folder ini nanti dipakai sebagai <code>base</code> atau <code>modelsDir</code>.</li>
       <li>Tambahkan dua header ini di halaman yang memakai receipt-kit, supaya WebAssembly bisa pakai beberapa thread dan berjalan lebih cepat di HP:
@@ -96,7 +96,7 @@ const res = await reader.readImage({ w, h, data });</code></pre>
 const reader = createReceiptReader({ modelsDir: "/receipt-kit", wasmPaths: "/receipt-kit/ort/" });
 const cap = createCapture({ video: videoEl, reader });
 cap.subscribe(state =&gt; {
-  // state.status: idle | loading | searching | blur | glare | hold | reading | done | error
+  // state.status: idle | starting | searching | adjust | hold | reading | done | error
   if (state.status === "done") console.log(state.result);
 });
 cap.start();</code></pre>
@@ -143,7 +143,7 @@ cap.start();</code></pre>
           <tr><td><code>arithmetic_subtotal_discount</code></td><td><code>total</code></td><td>Subtotal dikurangi diskon tidak sama dengan total.</td></tr>
           <tr><td><code>arithmetic_paid_change</code></td><td><code>change</code></td><td>Nominal bayar dikurangi kembalian tidak sama dengan total.</td></tr>
           <tr><td><code>low_receipt_score</code></td><td><code>total</code></td><td><code>receipt_score</code> di bawah batas <code>minReceiptScore</code>.</td></tr>
-          <tr><td><code>no_text_detected</code></td><td><code>total</code></td><td>Tidak ada baris teks yang terdeteksi di gambar.</td></tr>
+          <tr><td><code>low_receipt_score</code></td><td><code>total</code></td><td>Tidak ada baris teks yang terdeteksi di gambar.</td></tr>
         </tbody>
       </table>
     </div>
@@ -223,7 +223,7 @@ app.post("/transaksi", (req, res) =&gt; {
     <h3>Apakah bisa dipakai di React, Vue, Next.js, atau Nuxt?</h3>
     <p>Bisa. Web component <code>&lt;receipt-capture&gt;</code> berjalan di HTML biasa, React, Vue, Svelte, Laravel Blade, dan Angular. Untuk server atau CLI tersedia <code>createReceiptReader</code> dan <code>npx receipt-kit</code>.</p>
     <h3>Berapa ukuran unduhan agar jalan offline?</h3>
-    <p>Total aset model int8 dan runtime sekitar 6,7 MB, diunduh sekali lalu disimpan di Cache API browser. Setelah tersimpan, pembacaan struk tetap berjalan tanpa koneksi internet.</p>
+    <p>Total aset model int8 dan runtime sekitar 9,6 MB, diunduh sekali lalu disimpan di Cache API browser. Setelah tersimpan, pembacaan struk tetap berjalan tanpa koneksi internet.</p>
   </article>
 </main>
 <script type="module">

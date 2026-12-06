@@ -28,7 +28,9 @@ export function parseMoney(raw) {
   if (!raw || raw.includes("■") || raw.includes("?")) return null;
   let s = String(raw).trim();
   const neg = s.startsWith("-") || s.endsWith("-") || (s.startsWith("(") && s.endsWith(")"));
-  s = s.replace(/^[()\-=\sRpIDRrp.]+|[()\-=\sRpIDRrp.]+$/g, "");
+  s = s.replace(/^[()\-=\s]+|[()\-=\s]+$/g, "");
+  s = s.replace(/^(?:rp\.?|idr)\s*/i, "").replace(/\s*(?:rp\.?|idr)$/i, "");
+  s = s.replace(/^[()\-=\s]+|[()\-=\s]+$/g, "");
   let v = parseMoneyClean(s);
   if (v === null && s && SHADOW_ALLOWED_RE.test(s)) {
     const digits = (s.match(/\d/g) || []).length;
