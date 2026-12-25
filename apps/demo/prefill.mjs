@@ -2,8 +2,11 @@
 // runs (which would shift the layout), and so search engines and link previews see it. The copy stays defined once,
 // in the page's T object; the script still sets it again on load and on a language switch.
 // lang "id" is served at /, "en" at /en. Used by serve.mjs and scripts/build-demo.mjs.
+import fs from "node:fs";
+
 const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
 const SITE = "https://nota-kit.khusyasy.my.id";
+const VERSION = JSON.parse(fs.readFileSync(new URL("../../packages/nota-kit/package.json", import.meta.url), "utf8")).version;
 
 export function prefill(html, lang = "id") {
   const a = html.indexOf("const T = {"), b = html.indexOf("\n  };", a);
@@ -19,7 +22,7 @@ export function prefill(html, lang = "id") {
     inLanguage: lang,
     url,
     description: L.seoDesc,
-    softwareVersion: "0.1.0",
+    softwareVersion: VERSION,
     license: "https://www.apache.org/licenses/LICENSE-2.0",
     codeRepository: "https://github.com/Khusyasy/nota-kit",
     downloadUrl: "https://www.npmjs.com/package/nota-kit",
@@ -31,6 +34,8 @@ export function prefill(html, lang = "id") {
     // per-language values in the head: <html lang>, canonical and og:url, og:locale, og:image, structured data
     .replaceAll("%LANG%", lang).replaceAll("%URL%", url)
     .replaceAll("%LOCALE%", lang === "en" ? "en_US" : "id_ID")
+    .replaceAll("%OTHER_URL%", lang === "en" ? "/" : "/en")
+    .replaceAll("%OTHER_LANG%", lang === "en" ? "id" : "en")
     .replace("%JSONLD%", jsonld)
     // meta tags with data-t-content="key": the string goes in their content attribute
     .replace(/(<meta\b[^>]*\bdata-t-content="(\w+)"[^>]*\bcontent=")[^"]*(")/g, (m, open, key, close) =>
@@ -45,7 +50,7 @@ export function prefill(html, lang = "id") {
     .replace(/(<span\b[^>]*\bdata-why="total"[^>]*>)(<\/span>)/, (m, open, close) => open + "" + close)
     // links to the docs go to the docs in the same language
     .replaceAll('href="/docs"', lang === "en" ? 'href="/en/docs"' : 'href="/docs"')
-    // the language button shows the other language
-    .replace(/(<button\b[^>]*\bid="lang"[^>]*\baria-label=")[^"]*(">)[^<]*(<\/button>)/, (m, open, mid, close) =>
+    // the language link shows the other language
+    .replace(/(<a\b[^>]*\bid="lang"[^>]*\baria-label=")[^"]*(">)[^<]*(<\/a>)/, (m, open, mid, close) =>
       open + esc(L.otherLabel) + mid + esc(L.other) + close);
 }

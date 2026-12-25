@@ -83,9 +83,9 @@ test("assembleFields strips label words from invoice and datetime without raw fa
   assert.equal(f2.datetime, null);
 });
 
-test("CLI --csv includes error column and records per-file JPEG errors", {skip: !hasModels && "ONNX models not present"}, () => {
+test("CLI --csv includes error column, escapes formula prefixes, and records per-file JPEG errors", {skip: !hasModels && "ONNX models not present"}, () => {
   const dir = mkdtempSync(resolve(tmpdir(), "rcp-cli-"));
-  const bad = resolve(dir, "bad.jpg");
+  const bad = resolve(dir, "=cmd.jpg");
   writeFileSync(bad, "not a jpeg");
   try {
     let out = "";

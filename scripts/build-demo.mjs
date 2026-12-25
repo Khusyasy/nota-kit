@@ -33,6 +33,7 @@ for (const [page, out, lang] of [
   ["index.html", "en.html", "en"],
   ["docs.html", "docs.html", null],
   ["docs-en.html", "en/docs.html", null],
+  ["ocr-struk-javascript.html", "docs/ocr-struk-javascript.html", null],
 ]) {
   const raw = fs.readFileSync(path.join(root, "apps/demo", page), "utf8");
   const html = (lang ? prefill(raw, lang) : raw)
@@ -52,7 +53,7 @@ fs.writeFileSync(path.join(dist, "_headers"), `/*
   Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff
 /nota-kit/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 `);
 
 const files = fs.readdirSync(dist, {recursive: true}).filter(f => fs.statSync(path.join(dist, f)).isFile());

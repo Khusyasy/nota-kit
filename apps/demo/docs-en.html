@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="nota-kit reading a receipt offline in the browser and returning JSON">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is nota-kit different from Tesseract.js?","acceptedAnswer":{"@type":"Answer","text":"Tesseract.js only returns plain text, so you still have to write row grouping, line item extraction, totals parsing, and arithmetic checks yourself. nota-kit bundles line detection, a receipt-trained WebAssembly reader, row and role assembly, and arithmetic checks with perlu_dicek flags."}},{"@type":"Question","name":"Are receipt photos uploaded to a third-party server?","acceptedAnswer":{"@type":"Answer","text":"No. All inference runs locally on the user's device using ONNX Runtime Web with zero external API calls. Your app controls which fields are sent to your own backend."}},{"@type":"Question","name":"Can I use nota-kit with React, Vue, Next.js, or Node.js?","acceptedAnswer":{"@type":"Answer","text":"Yes. The nota-capture web component works in plain HTML, React, Vue, Svelte, Laravel Blade, and Angular. For headless or backend usage, use createCapture, createNotaReader, or the nota-kit CLI."}},{"@type":"Question","name":"How big is the offline download?","acceptedAnswer":{"@type":"Answer","text":"The int8 models and WebAssembly runtime total about 9.6 MB, downloaded once and cached in the browser Cache API. Once cached, receipt reading works offline."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is nota-kit different from Tesseract.js?","acceptedAnswer":{"@type":"Answer","text":"Tesseract.js only returns plain text, so you still have to write row grouping, line item extraction, totals parsing, and arithmetic checks yourself. nota-kit bundles line detection, a receipt-trained WebAssembly reader, row and role assembly, and arithmetic checks with perlu_dicek flags."}},{"@type":"Question","name":"Are receipt photos uploaded to a third-party server?","acceptedAnswer":{"@type":"Answer","text":"No. All inference runs locally on the user's device using ONNX Runtime Web with zero external API calls. Your app controls which fields are sent to your own backend."}},{"@type":"Question","name":"Can I use nota-kit with React, Vue, Next.js, or Node.js?","acceptedAnswer":{"@type":"Answer","text":"Yes. The nota-capture web component works in plain HTML, React, Vue, Svelte, Laravel Blade, and Angular. For headless or backend usage, use createCapture, createNotaReader, or the nota-kit CLI."}},{"@type":"Question","name":"How big is the offline download?","acceptedAnswer":{"@type":"Answer","text":"The int8 models and WebAssembly runtime total about 8.4 MB, downloaded once and cached in the browser Cache API. Once cached, receipt reading works offline."}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3.5%205.25V1.75H7M17%201.75h3.5v3.5M20.5%2018.75v3.5H17M7%2022.25H3.5v-3.5%22%20fill%3D%22none%22%20stroke%3D%22%23579be8%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22square%22%2F%3E%3Cg%20fill%3D%22%23579be8%22%3E%3Crect%20x%3D%226%22%20y%3D%225.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2215.5%22%20width%3D%228%22%20height%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,7 +60,7 @@
     <ol>
       <li>Install the package:
         <pre><code>npm install nota-kit</code></pre></li>
-      <li>Copy the three int8 models (<code>det.onnx</code>, <code>rec.onnx</code>, <code>l4.onnx</code>), label metadata (<code>l4_meta.json</code>), and WebAssembly runtime (~9.6 MB total) to your app's public folder:
+      <li>Copy the int8 models (<code>det.onnx</code>, <code>rec.onnx</code>, <code>l4.onnx</code>, <code>corners.onnx</code>), label metadata (<code>l4_meta.json</code>), and WebAssembly runtime (~8.4 MB total) to your app's public folder:
         <pre><code>npx nota-kit assets public/nota-kit</code></pre>
         Re-run whenever you update nota-kit. Pass this folder path as <code>base</code> or <code>modelsDir</code>.</li>
       <li>Add these two headers on pages using nota-kit so WebAssembly can run multi-threaded for faster phone reads:
@@ -80,6 +80,26 @@ Cross-Origin-Embedder-Policy: require-corp</code></pre>
   });
 &lt;/script&gt;</code></pre>
     <p>Attributes: <code>base</code> (path from step 2), <code>lang</code> (<code>id</code> or <code>en</code>), <code>sample</code> (optional sample image URL), <code>upload="false"</code> to hide the upload button, <code>min-receipt-score</code> (0-1, default 0.5) threshold before asking for a retake, and <code>unstyled</code> to use your own styling. Events: <code>nota-result</code>, <code>nota-state</code>, <code>nota-error</code>. Style via CSS variables (<code>--rcp-accent</code>, <code>--rcp-ok</code>, <code>--rcp-warn</code>, <code>--rcp-surface</code>) and <code>::part()</code>.</p>
+
+    <h3>Next.js App Router (React)</h3>
+    <pre><code>// next.config.mjs
+export default {
+  async headers() {
+    return [{
+      source: "/:path*",
+      headers: [
+        { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+        { key: "Cross-Origin-Embedder-Policy", value: "require-corp" },
+      ],
+    }];
+  },
+};</code></pre>
+    <pre><code>"use client";
+import { NotaCapture } from "@nota-kit/react";
+
+export function ReceiptForm({ onFill }) {
+  return &lt;NotaCapture base="/nota-kit/" lang="en" onResult={r =&gt; onFill(r)} /&gt;;
+}</code></pre>
 
     <h3>Browser without the web component (canvas / ImageData)</h3>
     <pre><code>import { createNotaReader } from "nota-kit";
@@ -122,7 +142,7 @@ cap.start();</code></pre>
           <tr><td><code>paid</code></td><td><code>150,000</code></td><td>Amount paid</td></tr>
           <tr><td><code>change</code></td><td><code>23,500</code></td><td>Change returned</td></tr>
           <tr><td><code>perlu_dicek</code></td><td><code>{"total": ["arithmetic_items_sum"]}</code></td><td>Object mapping flagged field names to reason codes. Empty (<code>{}</code>) when valid.</td></tr>
-          <tr><td><code>info</code></td><td><code>{"receipt_score": 1, "checks": {"items_sum": true, "subtotal_discount": null, "paid_change": true}, "ms": 2034, "versi": "0.1.0"}</code></td><td>Arithmetic consistency score (0-1), per-check states, device read time, and version</td></tr>
+          <tr><td><code>info</code></td><td><code>{"receipt_score": 1, "checks": {"items_sum": true, "subtotal_discount": null, "paid_change": true}, "ms": 2034, "versi": "0.1.1"}</code></td><td>Arithmetic consistency score (0-1), per-check states, device read time, and version</td></tr>
           <tr><td><code>card</code></td><td>JPEG Blob</td><td>Receipt photo read (a JPEG Blob in <code>&lt;nota-capture&gt;</code>)</td></tr>
         </tbody>
       </table>
@@ -223,7 +243,9 @@ app.post("/transactions", (req, res) =&gt; {
     <h3>Can I use it with React, Vue, Next.js, or Nuxt?</h3>
     <p>Yes. The <code>&lt;nota-capture&gt;</code> web component works in plain HTML, React, Vue, Svelte, Laravel Blade, and Angular, and <code>createNotaReader</code> runs in Node.js and CLI.</p>
     <h3>How large is the offline download?</h3>
-    <p>The int8 models and WebAssembly runtime total about 9.6 MB, fetched once and cached in the browser Cache API for offline reads.</p>
+    <p>The int8 models and WebAssembly runtime total about 8.4 MB, fetched once and cached in the browser Cache API for offline reads.</p>
+
+    <p class="mt-10 border-t border-line pt-6">Need offline Indonesian ID card (KTP) OCR in the browser too? See <a class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href="https://ktp-kit.khusyasy.my.id/en">ktp-kit</a>.</p>
   </article>
 </main>
 <script type="module">

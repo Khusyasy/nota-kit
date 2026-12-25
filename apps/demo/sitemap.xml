@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nota-kit.khusyasy.my.id/</loc></url>
-  <url><loc>https://nota-kit.khusyasy.my.id/en</loc></url>
-  <url><loc>https://nota-kit.khusyasy.my.id/docs</loc></url>
-  <url><loc>https://nota-kit.khusyasy.my.id/en/docs</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://nota-kit.khusyasy.my.id/</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://nota-kit.khusyasy.my.id/"/><xhtml:link rel="alternate" hreflang="en" href="https://nota-kit.khusyasy.my.id/en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://nota-kit.khusyasy.my.id/"/></url>
+  <url><loc>https://nota-kit.khusyasy.my.id/en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://nota-kit.khusyasy.my.id/"/><xhtml:link rel="alternate" hreflang="en" href="https://nota-kit.khusyasy.my.id/en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://nota-kit.khusyasy.my.id/"/></url>
+  <url><loc>https://nota-kit.khusyasy.my.id/docs</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://nota-kit.khusyasy.my.id/docs"/><xhtml:link rel="alternate" hreflang="en" href="https://nota-kit.khusyasy.my.id/en/docs"/><xhtml:link rel="alternate" hreflang="x-default" href="https://nota-kit.khusyasy.my.id/docs"/></url>
+  <url><loc>https://nota-kit.khusyasy.my.id/en/docs</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://nota-kit.khusyasy.my.id/docs"/><xhtml:link rel="alternate" hreflang="en" href="https://nota-kit.khusyasy.my.id/en/docs"/><xhtml:link rel="alternate" hreflang="x-default" href="https://nota-kit.khusyasy.my.id/docs"/></url>
+  <url><loc>https://nota-kit.khusyasy.my.id/docs/ocr-struk-javascript</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

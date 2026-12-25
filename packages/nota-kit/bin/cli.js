@@ -74,13 +74,16 @@ if (cmd === "assets") {
   const ortDist = pathToFileURL(dirname(req.resolve("onnxruntime-web"))).href + "/";
   const reader = await createNotaReader({modelsDir, wasmPaths: ortDist});
   const cols = ["file", "merchant", "invoice", "datetime", "subtotal", "discount", "tax", "total", "paid", "change", "perlu_dicek", "receipt_score", "error"];
-  const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const cell = v => {
+    const s = String(v ?? "");
+    return `"${(/^[=+\t\r@]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
+  };
   if (csv) console.log(cols.join(","));
   let okCount = 0;
   for (const file of files) {
     let out;
     try {
-      const raw = jpeg.decode(readFileSync(file), {useTArray: true});
+      const raw = jpeg.decode(readFileSync(file), {useTArray: true, formatAsRGBA: true, maxMemoryUsageInMB: 1024});
       const r = await reader.readImage({w: raw.width, h: raw.height, data: raw.data});
       out = r ? {file, ...r, receipt_score: r.info.receipt_score, card: undefined} : {file, error: "no receipt found"};
       if (r) okCount++;

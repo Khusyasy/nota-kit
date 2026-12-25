@@ -4,7 +4,8 @@ import {tagAndAssemble} from "./l4.js";
 import {computeL5} from "./l5.js";
 
 export const VERSION = "0.1.1";
-const CACHE = `nota-kit-${VERSION}`;
+// Bump only when model or runtime asset bytes change, so JS patch releases keep cached assets.
+const CACHE = "nota-kit-v1";
 const FILES = {
   det: "det.onnx.br",
   rec: "rec.onnx.br",
@@ -44,12 +45,16 @@ async function loadAsset(base, name, sizes, onBytes = () => {}, unbrotli = null)
     return unpack(b);
   }
   let usedUrl = url;
-  let res = await fetch(url);
+  let res = await fetch(url, {cache: "no-cache"});
   if (!res.ok && name !== plain(name)) {
     usedUrl = assetUrl(base, plain(name));
-    res = await fetch(usedUrl);
+    res = await fetch(usedUrl, {cache: "no-cache"});
   }
   if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+  const ct = res.headers.get("content-type") || "";
+  if (/\btext\/html\b/i.test(ct)) {
+    throw new Error(`nota-kit: ${usedUrl} returned HTML instead of asset (check "base" / "modelsDir" path)`);
+  }
   const finishLoad = usedUrl.endsWith(".br") || usedUrl.endsWith(".gz")
     ? unpack
     : (b => new Uint8Array(b));
@@ -99,7 +104,7 @@ export async function createNotaReader(options = {}) {
 
   const sizes = isNode && !/^https?:\/\//i.test(modelsDir)
     ? {}
-    : await fetch(assetUrl(modelsDir, "sizes.json")).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+    : await fetch(assetUrl(modelsDir, "sizes.json"), {cache: "no-cache"}).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
   let decoder;
   const unbrotli = async b => {
     const u = new Uint8Array(b);
@@ -146,6 +151,10 @@ export async function createNotaReader(options = {}) {
     loadAsset(modelsDir, FILES.l4, sizes, tick("l4"), unbrotli),
     loadAsset(modelsDir, FILES.meta, sizes, tick("meta"), unbrotli),
   ]);
+  // Warm corners.onnx.br into Cache API in the browser without creating a WASM session until the camera opens.
+  const cornersBufPromise = !useNodeFs
+    ? loadAsset(modelsDir, FILES.corners, sizes, tick("corners"), unbrotli).catch(() => null)
+    : null;
   await globalThis.navigator?.storage?.persist?.().catch(() => {});
 
   const l4Meta = JSON.parse(new TextDecoder().decode(metaBuf));
@@ -157,9 +166,10 @@ export async function createNotaReader(options = {}) {
   ]);
 
   let cornersPromise;
-  const detector = () => cornersPromise ??= loadAsset(modelsDir, FILES.corners, sizes, tick("corners"), unbrotli)
-    .then(buf => ort.InferenceSession.create(buf, {executionProviders: ["wasm"]}))
-    .catch(e => { cornersPromise = undefined; throw e; });
+  const detector = () => cornersPromise ??= (async () => {
+    const buf = (await cornersBufPromise) || await loadAsset(modelsDir, FILES.corners, sizes, tick("corners"), unbrotli);
+    return ort.InferenceSession.create(buf, {executionProviders: ["wasm"]});
+  })().catch(e => { cornersPromise = undefined; throw e; });
 
   /**
    * @typedef {object} NotaItem
@@ -237,7 +247,7 @@ export async function createNotaReader(options = {}) {
       if (isNode || !globalThis.caches) return {ready: isNode, bytes: 0};
       const cache = await caches.open(CACHE).catch(() => null);
       if (!cache) return {ready: false, bytes: 0};
-      const tracked = [FILES.det, FILES.rec, FILES.l4, FILES.meta, FILES.wasm];
+      const tracked = [FILES.det, FILES.rec, FILES.l4, FILES.meta, FILES.wasm, FILES.corners];
       let n = 0, totalBytes = 0;
       for (const f of tracked) {
         const hit = await cache.match(assetUrl(modelsDir, f));

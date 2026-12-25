@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perbandingan OCR Struk Belanja di JavaScript - nota-kit, Tesseract.js dan API</title>
+<meta name="description" content="Perbandingan opsi OCR struk dan nota belanja di JavaScript, mulai dari Tesseract.js dengan regex, OCR Python di server, API komersial, sampai nota-kit yang jalan offline di browser.">
+<link rel="canonical" href="https://nota-kit.khusyasy.my.id/docs/ocr-struk-javascript">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="nota-kit">
+<meta property="og:url" content="https://nota-kit.khusyasy.my.id/docs/ocr-struk-javascript">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Perbandingan OCR Struk Belanja di JavaScript - nota-kit, Tesseract.js dan API">
+<meta property="og:description" content="Perbandingan opsi OCR struk dan nota belanja di JavaScript, mulai dari Tesseract.js dengan regex, OCR Python di server, API komersial, sampai nota-kit yang jalan offline di browser.">
+<meta property="og:image" content="https://nota-kit.khusyasy.my.id/og-id.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nota-kit membaca struk belanja offline di browser dan memberi hasil JSON">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Perbandingan OCR Struk Belanja di JavaScript - nota-kit, Tesseract.js dan API","description":"Perbandingan opsi OCR struk dan nota belanja di JavaScript, mulai dari Tesseract.js dengan regex, OCR Python di server, API komersial, sampai nota-kit yang jalan offline di browser.","inLanguage":"id","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Person","name":"Muhammad Luthfi Khusyasy"},"mainEntityOfPage":"https://nota-kit.khusyasy.my.id/docs/ocr-struk-javascript"}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3.5%205.25V1.75H7M17%201.75h3.5v3.5M20.5%2018.75v3.5H17M7%2022.25H3.5v-3.5%22%20fill%3D%22none%22%20stroke%3D%22%23579be8%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22square%22%2F%3E%3Cg%20fill%3D%22%23579be8%22%3E%3Crect%20x%3D%226%22%20y%3D%225.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2215.5%22%20width%3D%228%22%20height%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/apps/demo/app.build.css">
+</head>
+<body class="min-h-dvh font-sans text-ink antialiased">
+
+<header class="sticky top-0 z-20 border-b border-line/70 bg-bg/75 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-6 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))]">
+    <a href="/" class="flex items-center gap-2 font-mono text-[15px] font-medium"><svg class="size-7 text-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.25V1.75H7M17 1.75h3.5v3.5M20.5 18.75v3.5H17M7 22.25H3.5v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><g fill="currentColor"><rect x="6" y="5.5" width="12" height="3"/><rect x="6" y="10.5" width="12" height="3"/><rect x="10" y="15.5" width="8" height="3"/></g></svg>nota-kit</a>
+    <a href="/docs" class="text-sm text-muted transition-colors hover:text-ink">Docs</a>
+    <a href="/#demo" class="ml-auto text-sm text-muted transition-colors hover:text-ink">Coba demo</a>
+    <a href="https://github.com/Khusyasy/nota-kit" class="text-sm text-muted transition-colors hover:text-ink">GitHub</a>
+  </div>
+</header>
+
+<main class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 pt-10 pb-24 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] lg:grid-cols-[12rem_minmax(0,1fr)]">
+  <nav class="hidden text-sm lg:block" aria-label="Isi panduan">
+    <ol class="sticky top-24 grid gap-2 text-muted">
+      <li><a class="hover:text-ink" href="#ringkasan">Ringkasan</a></li>
+      <li><a class="hover:text-ink" href="#perbandingan">Perbandingan</a></li>
+      <li><a class="hover:text-ink" href="#tesseract">Batas Tesseract.js</a></li>
+      <li><a class="hover:text-ink" href="#benchmark">Hasil CORD v2</a></li>
+      <li><a class="hover:text-ink" href="#tutorial">Pasang di Next.js &amp; Laravel</a></li>
+      <li><a class="hover:text-ink" href="#kapan-api">Kapan pakai API</a></li>
+    </ol>
+  </nav>
+
+  <article class="docs max-w-4xl min-w-0">
+    <h1 id="ringkasan" class="text-4xl font-semibold tracking-tight">Perbandingan OCR struk belanja di JavaScript</h1>
+    <p class="mt-4 text-lg text-muted">Membaca struk dan nota belanja dari kamera HP jauh lebih menantang daripada memindai dokumen PDF rata. Kertas termal mudah pudar dan melengkung, setiap toko mencetak tata letak yang berbeda, sementara aplikasi klaim biaya atau pembukuan butuh angka total, tanggal, dan validasi hitung dalam bentuk JSON. Panduan ini membandingkan empat pendekatan yang biasa dipakai developer web di Indonesia.</p>
+
+    <h2 id="perbandingan">Empat pendekatan utama</h2>
+    <p>Setiap opsi memiliki kompromi antara privasi transaksi, biaya per struk, kebutuhan server, dan kelengkapan struktur output.</p>
+    <div class="mt-4 overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>nota-kit</th><th>Tesseract.js + regex</th><th>PaddleOCR Python</th><th>API receipt komersial</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tempat proses</td><td>Browser (WebAssembly) atau Node.js</td><td>Browser atau Node.js</td><td>Server Python sendiri</td><td>Server vendor pihak ketiga</td></tr>
+          <tr><td>Jalan offline</td><td>Ya, setelah unduh model 8,4 MB</td><td>Ya, bila file bahasa disimpan lokal</td><td>Tidak di browser</td><td>Tidak</td></tr>
+          <tr><td>Panduan kamera</td><td>Sudah termasuk (deteksi kertas, blur, silau)</td><td>Tidak ada</td><td>Tidak ada</td><td>Tergantung SDK vendor</td></tr>
+          <tr><td>Struktur JSON &amp; cek hitung</td><td>Toko, invoice, waktu, item, total, plus cek aritmatika</td><td>Teks mentah, harus tulis parser sendiri</td><td>Teks dan kotak baris, harus tulis tagger sendiri</td><td>JSON siap pakai dari server</td></tr>
+          <tr><td>Biaya per scan</td><td>Rp0 (Apache-2.0)</td><td>Rp0 (Apache-2.0)</td><td>Biaya server CPU atau GPU</td><td>Sekitar US$0,06-0,10 per struk</td></tr>
+          <tr><td>Cocok untuk</td><td>Form reimbursement, kasir, dan pencatatan pengeluaran privat</td><td>Eksperimen cepat pada struk rata beresolusi tinggi</td><td>Pemrosesan batch di backend internal</td><td>Pembukuan detail lintas format struk rumit</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="tesseract">Kenapa Tesseract.js dan regex cepat mentok di struk termal</h2>
+    <p>Banyak tutorial JavaScript memulai OCR struk dengan Tesseract.js lalu mencari baris <code>TOTAL</code> memakai ekspresi reguler. Pada foto struk nyata dari kamera HP, tiga kendala ini langsung muncul.</p>
+    <ol>
+      <li><strong>Cetakan termal tipis dan miring.</strong> Ketika foto sedikit miring, label di kiri dan angka rupiah di kanan sering terpisah ke baris teks yang berbeda sehingga regex satu baris gagal menangkap nilai total.</li>
+      <li><strong>Banyak angka mirip total.</strong> Sebuah struk memuat subtotal, diskon, pajak, total belanja, tunai, kembalian, hingga nomor referensi pembayaran. Tanpa model penanda struktur dan pengecekan hubungan <code>paid - change = total</code>, regex mudah mengambil nominal yang salah.</li>
+      <li><strong>Tidak ada sinyal kapan hasil harus dicek manusia.</strong> Di nota-kit, modul aritmatika membandingkan jumlah item, subtotal, diskon, total, bayar, dan kembalian lalu mengisi <code>perlu_dicek</code> saat ada selisih.</li>
+    </ol>
+
+    <h2 id="benchmark">Perbandingan angka di dataset publik CORD v2</h2>
+    <p>Pengujian publik di repositori nota-kit menjalankan 100 foto struk nyata dari dataset terbuka CORD v2 test (CC-BY-4.0) pada pipeline pengelompokan baris dan cek aritmatika yang sama.</p>
+    <div class="mt-4 overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th>Metrik pada CORD v2 test (100 struk)</th><th>nota-kit (WASM)</th><th>PP-OCRv5 Mobile</th><th>Tesseract.js</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Seluruh kata struk terbaca</td><td>88,0%</td><td>79,4%</td><td>50,8%</td></tr>
+          <tr><td>Nominal &amp; harga terbaca</td><td>89,3%</td><td>76,6%</td><td>43,6%</td></tr>
+          <tr><td>Total akhir tepat</td><td>69,5%</td><td>52,6%</td><td>34,7%</td></tr>
+          <tr><td>Baris item tepat (masih eksperimental)</td><td>20,7%</td><td>13,0%</td><td>0,0%</td></tr>
+          <tr><td>Lolos cek konsistensi aritmatika</td><td>53,0%</td><td>37,0%</td><td>10,0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Angka 20,7% pada baris item menunjukkan batas model penanda struktur v0.1 saat ini pada foto struk bebas. Untuk kebutuhan klaim biaya yang mengutamakan nominal total, tanggal, pembayaran, dan penandaan otomatis saat angka tidak sinkron, nota-kit sudah jauh melampaui Tesseract.js tanpa mengirim foto transaksi ke luar perangkat.</p>
+
+    <h2 id="tutorial">Cara pasang di Next.js atau Laravel Blade</h2>
+    <p>Salin aset model sekali ke folder statis publik aplikasi Anda terlebih dulu.</p>
+    <pre><code>npm install nota-kit @nota-kit/react
+npx nota-kit assets public/nota-kit</code></pre>
+    <p>Di Next.js App Router, tambahkan header COOP dan COEP di <code>next.config.mjs</code> agar WebAssembly berjalan multi-thread di HP user, lalu panggil komponen React.</p>
+    <pre><code>import { NotaCapture } from "@nota-kit/react";
+
+export function KlaimStruk({ onFill }) {
+  return (
+    &lt;NotaCapture
+      base="/nota-kit/"
+      lang="id"
+      onResult={(r) =&gt; onFill(r)}
+    /&gt;
+  );
+}</code></pre>
+    <p>Di Laravel Blade atau halaman HTML biasa, cukup muat custom element <code>&lt;nota-capture&gt;</code> dan isi input form dari event <code>nota-result</code>.</p>
+    <pre><code>&lt;script type="module"&gt;import "/build/nota-kit-element.js";&lt;/script&gt;
+&lt;nota-capture base="/nota-kit/" lang="id"&gt;&lt;/nota-capture&gt;
+&lt;script&gt;
+  document.querySelector("nota-capture").addEventListener("nota-result", e =&gt; {
+    document.querySelector("[name=merchant]").value = e.detail.merchant ?? "";
+    document.querySelector("[name=total]").value = e.detail.total ?? "";
+  });
+&lt;/script&gt;</code></pre>
+
+    <h2 id="kapan-api">Kapan Anda sebaiknya memakai API server atau VLM</h2>
+    <p>Gunakan API receipt komersial seperti Google Document AI Expense Parser atau model vision di server bila bisnis Anda membutuhkan ekstraksi rincian setiap baris barang dengan tingkat kecocokan sangat tinggi di ratusan format struk minimarket, restoran, dan marketplace.</p>
+    <p>Gunakan nota-kit bila Anda ingin pre-fill form pengeluaran secara instan di perangkat user tanpa biaya per struk, menjaga privasi foto transaksi sesuai prinsip minimisasi data UU PDP, atau membutuhkan aplikasi yang tetap berfungsi di area minim sinyal.</p>
+
+    <p class="mt-10 border-t border-line pt-6">Langkah berikutnya, coba langsung <a class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href="/#demo">demo pembaca struk offline</a>, baca <a class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href="/docs">dokumentasi lengkap nota-kit</a>, atau lihat <a class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href="https://ktp-kit.khusyasy.my.id">ktp-kit untuk OCR KTP offline di browser</a>.</p>
+  </article>
+</main>
+<script type="module">
+  const TOKENS = /(#[^\n]*|\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|(<\/?[A-Za-z][\w-]*|\/?>)|\b(import|from|export|default|function|return|const|let|new|async|await|if|for|of|npm|npx)\b|(@?[A-Za-z][\w-]*)(?==)|([A-Za-z_]\w*)(?=\()/g;
+  const esc = s => s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"})[c]);
+  const highlight = src => {
+    let out = "", last = 0;
+    for (const m of src.matchAll(TOKENS)) {
+      const cls = ["c", "s", "t", "k", "a", "f"][m.slice(1).findIndex(Boolean)];
+      out += esc(src.slice(last, m.index)) + `<span class="tok-${cls}">${esc(m[0])}</span>`;
+      last = m.index + m[0].length;
+    }
+    return out + esc(src.slice(last));
+  };
+  document.querySelectorAll(".docs pre code").forEach(c => { c.innerHTML = highlight(c.textContent); });
+</script>
+</body>
+</html>

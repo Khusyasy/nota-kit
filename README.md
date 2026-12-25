@@ -9,10 +9,10 @@ Read Indonesian shop receipts **offline in the browser or Node** with JavaScript
 > **Bahasa Indonesia.** nota-kit adalah library JavaScript OCR struk belanja offline yang jalan langsung di browser. Ambil nama toko, nomor nota, waktu, daftar item (`name`, `qty`, `unit_price`, `discount`, `price`), subtotal, diskon, pajak, total, bayar, kembalian, serta cek aritmetika dari foto langsung di HP atau laptop user. Hasilnya JSON.
 >
 > - **Privasi.** Foto struk tidak diupload ke server mana pun, tanpa API dan tanpa pihak ketiga. Lebih mudah sesuai UU PDP karena data tidak berpindah tangan.
-> - **Offline.** Setelah model diunduh sekali (9,6 MB), tetap jalan tanpa internet.
+> - **Offline.** Setelah model diunduh sekali (8,4 MB), tetap jalan tanpa internet.
 > - **Gratis.** Tanpa biaya per scan, Apache-2.0, boleh untuk komersial.
 >
-> Baca [docs](https://nota-kit.khusyasy.my.id/docs) dalam bahasa Indonesia.
+> Coba [demo](https://nota-kit.khusyasy.my.id), baca [docs](https://nota-kit.khusyasy.my.id/docs), atau lihat [perbandingan OCR struk di JavaScript](https://nota-kit.khusyasy.my.id/docs/ocr-struk-javascript). Untuk pembaca KTP offline di browser, lihat [ktp-kit](https://ktp-kit.khusyasy.my.id).
 
 - **Private by design.** No API, no third party, nothing to send. Your users' receipts never leave their device, which keeps you out of cross-border transfers and processor contracts under UU PDP.
 - **Guided capture.** Live page outline detection, checks for distance, contrast, blur and glare, then auto-capture.
@@ -21,14 +21,14 @@ Read Indonesian shop receipts **offline in the browser or Node** with JavaScript
 - **Plug and play, or headless.** A styled `<nota-capture>` web component, React and Vue adapters, or the headless controller for your own UI.
 - **Free and open source.** Apache-2.0, commercial use included (see [License](#license)).
 
-Status **0.1.0**. Strong on totals, payment fields, and arithmetic flagging (`perlu_dicek`); line-item parsing on real receipt photos is still experimental (20.7% exact on CORD v2). Public benchmark numbers are in [benchmark/README.md](benchmark/README.md).
+Status **0.1.1**. Strong on totals, payment fields, and arithmetic flagging (`perlu_dicek`), while line-item parsing on real receipt photos is still experimental (20.7% exact on CORD v2). Public benchmark numbers are in [benchmark/README.md](benchmark/README.md).
 
 ## Install
 
 ```bash
 npm install nota-kit                 # web component, engine, CLI
 npm install @nota-kit/react          # or @nota-kit/vue
-npx nota-kit assets public/nota-kit   # copy the models + runtime (9.6 MB, pre-compressed) to where your app serves static files
+npx nota-kit assets public/nota-kit   # copy the models + runtime (8.4 MB, pre-compressed) to where your app serves static files
 ```
 
 ## Use
@@ -121,7 +121,7 @@ Unreadable fields are `null`. Monetary values keep their printed formatting, and
     "receipt_score": 1,
     "checks": { "items_sum": true, "subtotal_discount": null, "paid_change": true },
     "ms": 2223,
-    "versi": "0.1.0"
+    "versi": "0.1.1"
   },
   "card": "Blob (image/jpeg)"
 }
@@ -160,7 +160,7 @@ Cross-Origin-Embedder-Policy: require-corp
 
 ## Offline
 
-`nota-kit` stores the models and runtime on the device (Cache API, persistent storage requested) the first time. The download is 9.6 MB because the CLI compresses the files with brotli and the browser unpacks them. The element shows the download progress and then "Siap offline". `engine.clearCache()` clears stored assets.
+`nota-kit` stores the models and runtime on the device (Cache API, persistent storage requested) the first time. The download is 8.4 MB because the CLI compresses the files with brotli and the browser unpacks them. The element shows the download progress and then "Siap offline". `engine.clearCache()` clears stored assets.
 
 Reading keeps working offline while the page is open. For the page to reload offline, your app needs a service worker such as `apps/demo/sw.js`.
 
@@ -177,6 +177,10 @@ All public models were trained on synthetic receipts and open CORD v2 (CC-BY-4.0
 ## Limitations
 
 The structure tagger (`l4.onnx`) is currently trained only on CORD v2 and synthetic receipts. On real Indonesian POS and minimarket layouts, footer, payment method, and phone lines can still leak into `items`, and some real items on long receipts are missed. Improving `l4.onnx` and post-processing on Indonesian layouts is the main focus for upcoming releases.
+
+## Related project
+
+Need offline Indonesian ID card (KTP) OCR in the browser or Node? Check out [ktp-kit](https://github.com/Khusyasy/ktp-kit) ([live demo](https://ktp-kit.khusyasy.my.id)).
 
 ## License
 

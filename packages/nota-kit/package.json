@@ -3,6 +3,11 @@
   "version": "0.1.1",
   "description": "Offline Indonesian receipt OCR in the browser and Node (JavaScript/WebAssembly). Line items, totals, payment fields, and arithmetic checks, no upload.",
   "keywords": [
+    "nota",
+    "nota-ocr",
+    "struk",
+    "struk-belanja",
+    "ocr-struk",
     "receipt",
     "receipt-ocr",
     "ocr",
@@ -16,7 +21,10 @@
     "javascript",
     "wasm",
     "webassembly",
-    "onnx"
+    "onnx",
+    "scanner",
+    "web-component",
+    "uu-pdp"
   ],
   "license": "Apache-2.0",
   "homepage": "https://nota-kit.khusyasy.my.id",
