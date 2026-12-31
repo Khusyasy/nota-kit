@@ -21,7 +21,7 @@ Read Indonesian shop receipts **offline in the browser or Node** with JavaScript
 - **Plug and play, or headless.** A styled `<nota-capture>` web component, React and Vue adapters, or the headless controller for your own UI.
 - **Free and open source.** Apache-2.0, commercial use included (see [License](#license)).
 
-Status **0.1.1**. Strong on totals, payment fields, and arithmetic flagging (`perlu_dicek`), while line-item parsing on real receipt photos is still experimental (20.7% exact on CORD v2). Public benchmark numbers are in [benchmark/README.md](benchmark/README.md).
+Status **0.1.2**. Strong on totals, payment fields, and arithmetic flagging (`perlu_dicek`), while line-item parsing on real receipt photos is still experimental (20.7% exact on CORD v2). Public benchmark numbers are in [benchmark/README.md](benchmark/README.md).
 
 ## Install
 
@@ -121,7 +121,7 @@ Unreadable fields are `null`. Monetary values keep their printed formatting, and
     "receipt_score": 1,
     "checks": { "items_sum": true, "subtotal_discount": null, "paid_change": true },
     "ms": 2223,
-    "versi": "0.1.1"
+    "versi": "0.1.2"
   },
   "card": "Blob (image/jpeg)"
 }

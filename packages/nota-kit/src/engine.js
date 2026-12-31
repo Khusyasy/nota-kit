@@ -3,7 +3,7 @@ import {readReceiptLines} from "./reader.js";
 import {tagAndAssemble} from "./l4.js";
 import {computeL5} from "./l5.js";
 
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 // Bump only when model or runtime asset bytes change, so JS patch releases keep cached assets.
 const CACHE = "nota-kit-v1";
 const FILES = {

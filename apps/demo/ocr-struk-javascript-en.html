@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JavaScript Receipt OCR Comparison - nota-kit, Tesseract.js and Cloud APIs</title>
+<meta name="description" content="Compare JavaScript receipt OCR options across Tesseract.js with regex, Python PaddleOCR on a server, paid cloud APIs, and nota-kit running offline in the browser.">
+<link rel="canonical" href="https://nota-kit.khusyasy.my.id/en/docs/ocr-struk-javascript">
+<link rel="alternate" hreflang="id" href="https://nota-kit.khusyasy.my.id/docs/ocr-struk-javascript">
+<link rel="alternate" hreflang="en" href="https://nota-kit.khusyasy.my.id/en/docs/ocr-struk-javascript">
+<link rel="alternate" hreflang="x-default" href="https://nota-kit.khusyasy.my.id/docs/ocr-struk-javascript">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="nota-kit">
+<meta property="og:url" content="https://nota-kit.khusyasy.my.id/en/docs/ocr-struk-javascript">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="JavaScript Receipt OCR Comparison - nota-kit, Tesseract.js and Cloud APIs">
+<meta property="og:description" content="Compare JavaScript receipt OCR options across Tesseract.js with regex, Python PaddleOCR on a server, paid cloud APIs, and nota-kit running offline in the browser.">
+<meta property="og:image" content="https://nota-kit.khusyasy.my.id/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nota-kit reading a receipt offline in the browser and returning JSON">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"JavaScript Receipt OCR Comparison - nota-kit, Tesseract.js and Cloud APIs","description":"Compare JavaScript receipt OCR options across Tesseract.js with regex, Python PaddleOCR on a server, paid cloud APIs, and nota-kit running offline in the browser.","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Person","name":"Muhammad Luthfi Khusyasy"},"mainEntityOfPage":"https://nota-kit.khusyasy.my.id/en/docs/ocr-struk-javascript"}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3.5%205.25V1.75H7M17%201.75h3.5v3.5M20.5%2018.75v3.5H17M7%2022.25H3.5v-3.5%22%20fill%3D%22none%22%20stroke%3D%22%23579be8%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22square%22%2F%3E%3Cg%20fill%3D%22%23579be8%22%3E%3Crect%20x%3D%226%22%20y%3D%225.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210.5%22%20width%3D%2212%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2215.5%22%20width%3D%228%22%20height%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/apps/demo/app.build.css">
+</head>
+<body class="min-h-dvh font-sans text-ink antialiased">
+
+<header class="sticky top-0 z-20 border-b border-line/70 bg-bg/75 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-6 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))]">
+    <a href="/en" class="flex items-center gap-2 font-mono text-[15px] font-medium"><svg class="size-7 text-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.25V1.75H7M17 1.75h3.5v3.5M20.5 18.75v3.5H17M7 22.25H3.5v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><g fill="currentColor"><rect x="6" y="5.5" width="12" height="3"/><rect x="6" y="10.5" width="12" height="3"/><rect x="10" y="15.5" width="8" height="3"/></g></svg>nota-kit</a>
+    <a href="/en/docs" class="text-sm text-muted transition-colors hover:text-ink">Docs</a>
+    <a href="/en#demo" class="ml-auto text-sm text-muted transition-colors hover:text-ink">Try demo</a>
+    <a href="/docs/ocr-struk-javascript" class="text-sm font-medium text-muted transition-colors hover:text-ink" hreflang="id" aria-label="Baca dalam bahasa Indonesia">ID</a>
+    <a href="https://github.com/Khusyasy/nota-kit" class="text-sm text-muted transition-colors hover:text-ink">GitHub</a>
+  </div>
+</header>
+
+<main class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 pt-10 pb-24 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] lg:grid-cols-[12rem_minmax(0,1fr)]">
+  <nav class="hidden text-sm lg:block" aria-label="Guide sections">
+    <ol class="sticky top-24 grid gap-2 text-muted">
+      <li><a class="hover:text-ink" href="#overview">Overview</a></li>
+      <li><a class="hover:text-ink" href="#approaches">Four approaches</a></li>
+      <li><a class="hover:text-ink" href="#tesseract">Tesseract.js limits</a></li>
+      <li><a class="hover:text-ink" href="#benchmark">CORD v2 results</a></li>
+      <li><a class="hover:text-ink" href="#setup">Next.js &amp; Laravel</a></li>
+      <li><a class="hover:text-ink" href="#when-api">When to use an API</a></li>
+    </ol>
+  </nav>
+
+  <article class="docs max-w-4xl min-w-0">
+    <h1 id="overview" class="text-4xl font-semibold tracking-tight">JavaScript receipt OCR comparison</h1>
+    <p class="mt-4 text-lg text-muted">Reading shop receipts from a phone camera is much harder than scanning flat PDF pages. Thermal paper fades and curls, every store prints its own layout, and expense or bookkeeping forms need clean totals, dates, and math checks in JSON. This guide compares four practical setups for JavaScript web apps.</p>
+
+    <h2 id="approaches">Four main approaches</h2>
+    <p>Each option trades off receipt privacy, per-scan cost, server setup, and output structure.</p>
+    <div class="mt-4 overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th>Aspect</th><th>nota-kit</th><th>Tesseract.js + regex</th><th>Python PaddleOCR</th><th>Commercial receipt API</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Where it runs</td><td>Browser (WebAssembly) or Node.js</td><td>Browser or Node.js</td><td>Your own Python server</td><td>Third-party vendor server</td></tr>
+          <tr><td>Works offline</td><td>Yes, after an 8.4 MB model download</td><td>Yes, if language data is self-hosted</td><td>Not in the browser</td><td>No</td></tr>
+          <tr><td>Camera guidance</td><td>Included (paper outline, blur, glare)</td><td>Not included</td><td>Not included</td><td>Depends on vendor SDK</td></tr>
+          <tr><td>JSON &amp; math checks</td><td>Merchant, invoice, time, items, total, plus math validation</td><td>Plain text, requires custom parser</td><td>Text and boxes, requires custom tagger</td><td>Ready-made JSON from server</td></tr>
+          <tr><td>Cost per scan</td><td>$0 (Apache-2.0)</td><td>$0 (Apache-2.0)</td><td>CPU or GPU server bill</td><td>Around US$0.06-0.10 per receipt</td></tr>
+          <tr><td>Best fit</td><td>Expense forms, POS helpers, and private spending logs</td><td>Quick prototypes on flat high-res scans</td><td>Internal backend batch jobs</td><td>Detailed item accounting across arbitrary shops</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="tesseract">Why Tesseract.js and regex break on thermal receipts</h2>
+    <p>Many JavaScript tutorials start with Tesseract.js and match the <code>TOTAL</code> line using regular expressions. Three common problems appear right away on real phone photos.</p>
+    <ol>
+      <li><strong>Faded and tilted thermal print.</strong> A slight camera tilt splits the left label and the right price onto separate text lines, so a single-line regex misses the total.</li>
+      <li><strong>Several numbers look like the total.</strong> One receipt prints subtotal, discount, tax, grand total, cash paid, change, and payment reference numbers. Without a structure tagger and a <code>paid - change = total</code> check, regex rules often pick the wrong amount.</li>
+      <li><strong>No signal when a human should double-check.</strong> In nota-kit, the arithmetic checker compares item sum, subtotal, discount, total, paid, and change, then populates <code>perlu_dicek</code> whenever numbers disagree.</li>
+    </ol>
+
+    <h2 id="benchmark">CORD v2 public benchmark results</h2>
+    <p>The reproducible benchmark in the nota-kit repository runs 100 real receipt photos from the public CORD v2 test split (CC-BY-4.0) through the exact same row grouping, structure tagger, and arithmetic checks.</p>
+    <div class="mt-4 overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th>Metric on CORD v2 test (100 receipts)</th><th>nota-kit (WASM)</th><th>PP-OCRv5 Mobile</th><th>Tesseract.js</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>All receipt words read</td><td>88.0%</td><td>79.4%</td><td>50.8%</td></tr>
+          <tr><td>Prices &amp; amounts read</td><td>89.3%</td><td>76.6%</td><td>43.6%</td></tr>
+          <tr><td>Grand total exact</td><td>69.5%</td><td>52.6%</td><td>34.7%</td></tr>
+          <tr><td>Full line items exact (experimental)</td><td>20.7%</td><td>13.0%</td><td>0.0%</td></tr>
+          <tr><td>Passing arithmetic consistency checks</td><td>53.0%</td><td>37.0%</td><td>10.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The 20.7% full line-item score shows the limit of the current 0.80 MB sequence tagger on arbitrary multi-line store layouts. For reimbursement and expense forms that prioritize totals, dates, payment amounts, and flagging mismatched math without uploading user photos, nota-kit significantly outperforms Tesseract.js.</p>
+
+    <h2 id="setup">Quick setup in Next.js or Laravel Blade</h2>
+    <p>Copy the pre-compressed models and WebAssembly runtime once into your public static folder.</p>
+    <pre><code>npm install nota-kit @nota-kit/react
+npx nota-kit assets public/nota-kit</code></pre>
+    <p>In Next.js App Router, add COOP and COEP headers in <code>next.config.mjs</code> so WebAssembly can use multiple CPU threads on mobile devices, then render the React component.</p>
+    <pre><code>import { NotaCapture } from "@nota-kit/react";
+
+export function ReceiptClaim({ onFill }) {
+  return (
+    &lt;NotaCapture
+      base="/nota-kit/"
+      lang="en"
+      onResult={(r) =&gt; onFill(r)}
+    /&gt;
+  );
+}</code></pre>
+    <p>In Laravel Blade or plain HTML, load the <code>&lt;nota-capture&gt;</code> custom element and populate your form fields from the <code>nota-result</code> event.</p>
+    <pre><code>&lt;script type="module"&gt;import "/build/nota-kit-element.js";&lt;/script&gt;
+&lt;nota-capture base="/nota-kit/" lang="en"&gt;&lt;/nota-capture&gt;
+&lt;script&gt;
+  document.querySelector("nota-capture").addEventListener("nota-result", e =&gt; {
+    document.querySelector("[name=merchant]").value = e.detail.merchant ?? "";
+    document.querySelector("[name=total]").value = e.detail.total ?? "";
+  });
+&lt;/script&gt;</code></pre>
+
+    <h2 id="when-api">When to pick a cloud API or vision model</h2>
+    <p>Pick a commercial receipt API such as Google Document AI Expense Parser or a server vision model when your product requires high exactness on every individual line item across hundreds of unfamiliar retail and restaurant formats.</p>
+    <p>Pick nota-kit when you want zero-cost client-side form prefill, local data minimization for user privacy laws such as Indonesia's UU PDP, or offline scanning in low-connectivity field environments.</p>
+
+    <p class="mt-10 border-t border-line pt-6">Next, try the <a class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href="/en#demo">live offline receipt demo</a>, read the <a class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href="/en/docs">full nota-kit documentation</a>, or check <a class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href="https://ktp-kit.khusyasy.my.id/en">ktp-kit for offline Indonesian ID card OCR</a>.</p>
+  </article>
+</main>
+<script type="module">
+  const TOKENS = /(#[^\n]*|\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|(<\/?[A-Za-z][\w-]*|\/?>)|\b(import|from|export|default|function|return|const|let|new|async|await|if|for|of|npm|npx)\b|(@?[A-Za-z][\w-]*)(?==)|([A-Za-z_]\w*)(?=\()/g;
+  const esc = s => s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"})[c]);
+  const highlight = src => {
+    let out = "", last = 0;
+    for (const m of src.matchAll(TOKENS)) {
+      const cls = ["c", "s", "t", "k", "a", "f"][m.slice(1).findIndex(Boolean)];
+      out += esc(src.slice(last, m.index)) + `<span class="tok-${cls}">${esc(m[0])}</span>`;
+      last = m.index + m[0].length;
+    }
+    return out + esc(src.slice(last));
+  };
+  document.querySelectorAll(".docs pre code").forEach(c => { c.innerHTML = highlight(c.textContent); });
+</script>
+</body>
+</html>

@@ -50,6 +50,7 @@ export function prefill(html, lang = "id") {
     .replace(/(<span\b[^>]*\bdata-why="total"[^>]*>)(<\/span>)/, (m, open, close) => open + "" + close)
     // links to the docs go to the docs in the same language
     .replaceAll('href="/docs"', lang === "en" ? 'href="/en/docs"' : 'href="/docs"')
+    .replaceAll('href="/docs/ocr-struk-javascript"', lang === "en" ? 'href="/en/docs/ocr-struk-javascript"' : 'href="/docs/ocr-struk-javascript"')
     // the language link shows the other language
     .replace(/(<a\b[^>]*\bid="lang"[^>]*\baria-label=")[^"]*(">)[^<]*(<\/a>)/, (m, open, mid, close) =>
       open + esc(L.otherLabel) + mid + esc(L.other) + close);

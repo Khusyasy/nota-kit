@@ -32,6 +32,7 @@
   <div class="mx-auto flex h-16 max-w-6xl items-center gap-6 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))]">
     <a href="/en" class="flex items-center gap-2 font-mono text-[15px] font-medium"><svg class="size-7 text-accent" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.25V1.75H7M17 1.75h3.5v3.5M20.5 18.75v3.5H17M7 22.25H3.5v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><g fill="currentColor"><rect x="6" y="5.5" width="12" height="3"/><rect x="6" y="10.5" width="12" height="3"/><rect x="10" y="15.5" width="8" height="3"/></g></svg>nota-kit</a>
     <span class="text-sm text-muted">Docs</span>
+    <a href="/en/docs/ocr-struk-javascript" class="text-sm text-muted transition-colors hover:text-ink">OCR comparison</a>
     <a href="/en#demo" class="ml-auto text-sm text-muted transition-colors hover:text-ink">Try demo</a>
     <a href="/docs" class="text-sm font-medium text-muted transition-colors hover:text-ink" hreflang="id" aria-label="Baca dalam bahasa Indonesia">ID</a>
     <a href="https://github.com/Khusyasy/nota-kit" class="text-sm text-muted transition-colors hover:text-ink">GitHub</a>
@@ -142,7 +143,7 @@ cap.start();</code></pre>
           <tr><td><code>paid</code></td><td><code>150,000</code></td><td>Amount paid</td></tr>
           <tr><td><code>change</code></td><td><code>23,500</code></td><td>Change returned</td></tr>
           <tr><td><code>perlu_dicek</code></td><td><code>{"total": ["arithmetic_items_sum"]}</code></td><td>Object mapping flagged field names to reason codes. Empty (<code>{}</code>) when valid.</td></tr>
-          <tr><td><code>info</code></td><td><code>{"receipt_score": 1, "checks": {"items_sum": true, "subtotal_discount": null, "paid_change": true}, "ms": 2034, "versi": "0.1.1"}</code></td><td>Arithmetic consistency score (0-1), per-check states, device read time, and version</td></tr>
+          <tr><td><code>info</code></td><td><code>{"receipt_score": 1, "checks": {"items_sum": true, "subtotal_discount": null, "paid_change": true}, "ms": 2034, "versi": "0.1.2"}</code></td><td>Arithmetic consistency score (0-1), per-check states, device read time, and version</td></tr>
           <tr><td><code>card</code></td><td>JPEG Blob</td><td>Receipt photo read (a JPEG Blob in <code>&lt;nota-capture&gt;</code>)</td></tr>
         </tbody>
       </table>
@@ -245,7 +246,7 @@ app.post("/transactions", (req, res) =&gt; {
     <h3>How large is the offline download?</h3>
     <p>The int8 models and WebAssembly runtime total about 8.4 MB, fetched once and cached in the browser Cache API for offline reads.</p>
 
-    <p class="mt-10 border-t border-line pt-6">Need offline Indonesian ID card (KTP) OCR in the browser too? See <a class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href="https://ktp-kit.khusyasy.my.id/en">ktp-kit</a>.</p>
+    <p class="mt-10 border-t border-line pt-6">See also the <a class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href="/en/docs/ocr-struk-javascript">JavaScript receipt OCR comparison</a>, or <a class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href="https://ktp-kit.khusyasy.my.id/en">ktp-kit for offline Indonesian ID card (KTP) OCR</a>.</p>
   </article>
 </main>
 <script type="module">

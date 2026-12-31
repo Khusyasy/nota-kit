@@ -24,7 +24,7 @@ fs.mkdirSync(logDir, {recursive: true});
 
 http.createServer((req, res) => {
   const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  const file = url === "/" || url === "/en" ? path.join(root, "apps/demo/index.html") : url === "/docs" ? path.join(root, "apps/demo/docs.html") : url === "/en/docs" ? path.join(root, "apps/demo/docs-en.html") : url === "/docs/ocr-struk-javascript" ? path.join(root, "apps/demo/ocr-struk-javascript.html")
+  const file = url === "/" || url === "/en" ? path.join(root, "apps/demo/index.html") : url === "/docs" ? path.join(root, "apps/demo/docs.html") : url === "/en/docs" ? path.join(root, "apps/demo/docs-en.html") : url === "/docs/ocr-struk-javascript" ? path.join(root, "apps/demo/ocr-struk-javascript.html") : url === "/en/docs/ocr-struk-javascript" ? path.join(root, "apps/demo/ocr-struk-javascript-en.html")
     : ["/sw.js", "/favicon.ico", "/og-id.png", "/og-en.png", "/sitemap.xml", "/robots.txt", "/sample-receipt.jpg"].includes(url) ? path.join(root, "apps/demo", url)
     : url.startsWith("/fonts/") ? font(path.basename(url)) ?? ""
     : url.startsWith("/nota-kit/") ? path.join(assets, url.slice(13))

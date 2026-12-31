@@ -238,7 +238,7 @@
       <span>© 2026 Muhammad Luthfi Khusyasy</span>
       <span data-t="analitik">Halaman ini tanpa analytics.</span>
       <a class="underline underline-offset-4 transition-colors hover:text-ink" href="https://github.com/Khusyasy/nota-kit/blob/main/PRIVACY.md" data-t="privasi">Privasi</a>
-      <a class="underline underline-offset-4 transition-colors hover:text-ink" href="/docs/ocr-struk-javascript">Perbandingan OCR</a>
+      <a class="underline underline-offset-4 transition-colors hover:text-ink" href="/docs/ocr-struk-javascript" data-t="compareGuide">Perbandingan OCR</a>
       <a class="underline underline-offset-4 transition-colors hover:text-ink" href="https://ktp-kit.khusyasy.my.id" data-t="sister">OCR KTP (ktp-kit)</a>
     </footer>
   </div>
@@ -271,7 +271,7 @@
       v3: "Coba dengan struk Anda", v3d: "Fotonya tidak dikirim ke mana pun.",
       vNum: "Data uji: 100 foto struk nyata CORD v2 test (CC-BY-4.0) di perangkat yang sama (~2,3 detik/foto di browser). Di 100 struk sintetik, akurasi kata & angka 99,8% dan total 100,0%.", vBench: "Data dan script benchmark di GitHub",
       lisensi: "Gratis untuk dipakai siapa saja, termasuk komersial. Lisensi:",
-      analitik: "Halaman ini tanpa analytics.", privasi: "Privasi", sister: "OCR KTP (ktp-kit)", copy: "Copy", copied: "Copied",
+      analitik: "Halaman ini tanpa analytics.", privasi: "Privasi", compareGuide: "Perbandingan OCR", sister: "OCR KTP (ktp-kit)", copy: "Copy", copied: "Copied",
       other: "EN", otherLabel: "Read in English", decimal: ",",
       hH: "Result", hIntro: "Result dikirim sekali sebagai JSON. Form di bawah contoh app: isi field pembukuan, tandai kalau perlu dicek.", hForm: "Contoh form pembukuan", hJson: "dari struk Anda", hSample: "data contoh", hDocs: "Docs lengkap: install, isi result, dan contoh kode",
       fMerchant: "Toko", fInvoice: "Invoice", fDatetime: "Waktu", fSubtotal: "Subtotal", fTotal: "Total", colItem: "Barang", colPrice: "Jumlah", fSimpan: "Simpan", fSent: "Ini contoh, tidak ada data yang dikirim.",
@@ -299,7 +299,7 @@
       v3: "Try it with your own receipt", v3d: "The photo goes nowhere.",
       vNum: "Test data: 100 real receipt photos from CORD v2 test (CC-BY-4.0) on the same machine (~2.3 s/img in browser). On 100 synthetic receipts, token accuracy is 99.8% and total is 100.0%.", vBench: "Benchmark data and scripts on GitHub",
       lisensi: "Free for anyone, commercial use included. License:",
-      analitik: "This page has no analytics.", privasi: "Privacy", sister: "KTP OCR (ktp-kit)", copy: "Copy", copied: "Copied",
+      analitik: "This page has no analytics.", privasi: "Privacy", compareGuide: "OCR comparison", sister: "KTP OCR (ktp-kit)", copy: "Copy", copied: "Copied",
       other: "ID", otherLabel: "Baca dalam bahasa Indonesia", decimal: ".",
       hH: "The result", hIntro: "The result comes once, as JSON. The form below is an example bookkeeping app.", hForm: "Example bookkeeping form", hJson: "from your receipt", hSample: "sample data", hDocs: "Full docs: install, result schema, and code examples",
       fMerchant: "Store", fInvoice: "Invoice", fDatetime: "Date/time", fSubtotal: "Subtotal", fTotal: "Total", colItem: "Item", colPrice: "Amount", fSimpan: "Save", fSent: "Example only. Nothing was sent.",
@@ -352,7 +352,7 @@
       receipt_score: 0.5,
       checks: {items_sum: false, subtotal_discount: null, paid_change: true},
       ms: 1450,
-      versi: "0.1.1",
+      versi: "0.1.2",
     },
   };
   let result = SAMPLE;
@@ -469,6 +469,7 @@ npx nota-kit read struk.jpg`,
     document.querySelectorAll("[data-mb]").forEach(el => { el.textContent = el.dataset.mb.replace(".", t().decimal) + " MB"; });
     $("cli-note").innerHTML = t().cli.replace(/<code>/g, '<code class="font-mono text-ink">');
     document.querySelectorAll("a[href$='/docs']").forEach(a => a.setAttribute("href", lang === "en" ? "/en/docs" : "/docs"));
+    document.querySelectorAll("a[href$='/ocr-struk-javascript']").forEach(a => a.setAttribute("href", lang === "en" ? "/en/docs/ocr-struk-javascript" : "/docs/ocr-struk-javascript"));
     document.querySelectorAll("[data-t-content]").forEach(el => el.setAttribute("content", t()[el.dataset.tContent]));
     document.querySelectorAll("[data-t-aria]").forEach(el => el.setAttribute("aria-label", t()[el.dataset.tAria]));
     $("lang").textContent = t().other; $("lang").setAttribute("aria-label", t().otherLabel);

@@ -34,6 +34,7 @@ for (const [page, out, lang] of [
   ["docs.html", "docs.html", null],
   ["docs-en.html", "en/docs.html", null],
   ["ocr-struk-javascript.html", "docs/ocr-struk-javascript.html", null],
+  ["ocr-struk-javascript-en.html", "en/docs/ocr-struk-javascript.html", null],
 ]) {
   const raw = fs.readFileSync(path.join(root, "apps/demo", page), "utf8");
   const html = (lang ? prefill(raw, lang) : raw)
